@@ -252,7 +252,7 @@ body{background:#000}
 </style>
 </head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.8</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.9</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -260,7 +260,7 @@ body{background:#000}
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.8</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.9</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -1196,7 +1196,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.8 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.9 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3579,6 +3579,61 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #cdtag{position:absolute;left:12px;bottom:12px;z-index:4;font-size:12px;padding:5px 9px;background:rgba(0,0,0,.72);border:1px solid #3a4046;border-radius:3px;color:#b9c1c6;opacity:0;transition:opacity .4s;pointer-events:none}
 #cdtag b{color:#eceff1;font-weight:500}
 #cdtag.on{opacity:1}
+</style>`);
+
+
+/* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
+/* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
+   instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
+const BVVER='0.6.9',BVSITE='https://vision.botina.co/';
+const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
+var BVINST=null,BVNEW=null;
+if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
+ const reg=()=>{try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}};if(document.readyState==='complete')reg();else addEventListener('load',reg)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BVINST=e;bvRefresh()});
+addEventListener('appinstalled',()=>{BVINST=null;try{note('Botinavision quedó instalada como app. La encuentras en el menú Inicio y en el escritorio.')}catch(e){}bvRefresh()});
+function bvStandalone(){try{return matchMedia('(display-mode: standalone)').matches||!!navigator.standalone}catch(e){return false}}
+function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+async function bvCheck(){if(BVWEB&&!bvStandalone())return;try{const r=await fetch(BVSITE+'version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+ if(j&&j.version&&verCmp(j.version,BVVER)>0){BVNEW=j.version;note('Hay una versión nueva de Botinavision: '+j.version+'. '+(BVFILE?'Descárgala desde el logo › «Descargar el archivo».':'Se cargará la próxima vez que abras la app con conexión.'));bvRefresh()}}catch(e){}}
+setTimeout(bvCheck,9000);
+function bvRefresh(){try{if(document.querySelector('.bvget'))setRender()}catch(e){}}
+
+function bvGetHTML(){const st=bvStandalone();
+ let inst;if(st)inst='<div class="bvok">Ya la estás usando como app.</div>';
+ else if(BVINST)inst='<button class="bvb pri" id="bvinst">Instalar Botinavision</button>';
+ else if(BVWEB)inst='<div class="bvsm">Si el botón no aparece, en Chrome o Edge usa el ícono de instalar al final de la barra de direcciones, o el menú ⋮ del navegador. Safari y Firefox no instalan apps así.</div>';
+ else inst=`<a class="bvb" href="${BVSITE}" target="_blank" rel="noopener">Abrir vision.botina.co para instalarla</a>`;
+ let dl;if(BVWEB)dl=`<a class="bvb" id="bvdl" href="index.html" download="Botinavision-${BVVER}.html">Descargar Botinavision-${BVVER}.html</a>`;
+ else if(BVFILE)dl=BVNEW?`<div class="bvnew">Hay una versión nueva: ${BVNEW}.</div><a class="bvb pri" href="${BVSITE}" target="_blank" rel="noopener">Descargarla en vision.botina.co</a>`:`<div class="bvsm">Estás usando una copia descargada (versión ${BVVER}). Para otra copia o una versión nueva: <a href="${BVSITE}" target="_blank" rel="noopener">vision.botina.co</a>.</div>`;
+ else dl=`<a class="bvb" href="${BVSITE}" target="_blank" rel="noopener">Descargar en vision.botina.co</a>`;
+ return `<div class="bvget"><h3>Llevar Botinavision contigo</h3>
+ <div class="bvo"><div class="bvt"><b>Instalar como app</b><span class="rec">Recomendado</span></div><p>Queda como una app en tu computador, con su ícono y su propia ventana. Funciona sin internet y se actualiza sola cuando hay una versión nueva.</p>${inst}</div>
+ <div class="bvo"><div class="bvt"><b>Descargar el archivo</b><span>versión ${BVVER}</span></div><p>Una copia que abres con doble clic en Chrome o Edge, sin internet y en cualquier computador. No se actualiza sola: si hay una versión nueva y tienes conexión, te avisará.</p>${dl}</div>
+ <div class="bvo bvw"><div class="bvt"><b>Dónde quedan tus presets</b></div><p>Se guardan en este navegador, no en el archivo ni en su carpeta. Usa siempre el mismo navegador y exporta un respaldo de vez en cuando: así puedes recuperarlos en otro navegador, en otro computador o si borras los datos de navegación. Te recomendamos una carpeta solo para Botinavision, con el archivo y tus respaldos.</p>
+  <div class="bvr"><button class="bvb" id="bvexp">Exportar mis presets y ajustes</button><button class="bvb" id="bvimp">Importar un respaldo</button><input type="file" id="bvimpf" accept=".json,application/json" hidden></div><div class="bvsm">El respaldo incluye presets, escenas, asignaciones MIDI, teclas, perillas e imágenes.</div></div></div>`}
+function bvGetBind(){const i=$('#bvinst');if(i)i.onclick=async()=>{if(!BVINST)return;BVINST.prompt();try{const r=await BVINST.userChoice;if(r&&r.outcome==='accepted')BVINST=null}catch(e){}bvRefresh()};
+ const d=$('#bvdl');if(d)d.addEventListener('click',()=>{try{note('Descargando Botinavision-'+BVVER+'.html. Guárdalo en una carpeta solo para Botinavision.')}catch(e){}});
+ const x=$('#bvexp');if(x)x.onclick=()=>bakExport();const m=$('#bvimp'),f=$('#bvimpf');if(m&&f){m.onclick=()=>f.click();f.onchange=()=>{if(f.files&&f.files[0])bakImport(f.files[0]);f.value=''}}}
+{const o=setRender;setRender=function(){o.apply(this,arguments);try{const lk=document.querySelector('#cset2 .lk2');if(!lk||document.querySelector('#cset2 .bvget'))return;lk.insertAdjacentHTML('afterend',bvGetHTML());bvGetBind()}catch(e){console.warn(e)}}}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.bvget{margin-top:22px;border-top:1px solid #24282c;padding-top:16px}
+.bvget h3{margin:0 0 10px}
+.bvo{border:1px solid #24282c;border-radius:3px;padding:12px 14px;margin:0 0 8px;background:#0b0d0f}
+.bvo p{margin:4px 0 10px;color:#b9c1c6;font-size:12.5px;line-height:1.5}
+.bvt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bvt b{font-weight:600;font-size:13.5px;color:#eceff1}
+.bvt span{font:11.5px 'Geist Mono',monospace;color:#7f888e}
+.bvt .rec{font:500 11px Geist,system-ui,sans-serif;color:#000;background:#3cc8f5;padding:2px 7px;border-radius:3px}
+.bvb{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border:1px solid #3a4046;border-radius:3px;background:transparent;color:#eceff1;font:500 12.5px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.bvb:hover{border-color:#7f888e}
+.bvb.pri{background:#3cc8f5;border-color:#3cc8f5;color:#000}
+.bvr{display:flex;gap:8px;flex-wrap:wrap}
+.bvsm{font-size:11.5px;color:#7f888e;margin-top:6px;line-height:1.45}
+.bvsm a{color:#b9c1c6}
+.bvok{font-size:12.5px;color:#4ee6c8}
+.bvnew{font-size:12.5px;color:#3cc8f5;margin-bottom:6px}
+.bvw{border-color:#3a4046}
 </style>`);
 
 </script>
