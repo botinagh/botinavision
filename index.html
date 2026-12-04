@@ -250,9 +250,18 @@ body{background:#000}
 #cs #csc .strip{border:0!important;border-radius:0!important;background:var(--pn)!important}
 
 </style>
-<script>var I18O=new WeakMap();function i18es(el){if(!el)return'';let s='';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=I18O.get(n);s+=o&&o.en===n.nodeValue?o.es:n.nodeValue}return s}function I18T(s){try{if(window.LANG=='en'&&typeof i18t=='function'){const t=i18t(String(s).trim());if(t!=null)return t}}catch(e){}return s}</script></head><body>
+<script>var I18O=new WeakMap();function i18es(el){if(!el)return'';let s='';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=I18O.get(n);s+=o&&o.en===n.nodeValue?o.es:n.nodeValue}return s}function I18T(s){try{if(window.LANG=='en'&&typeof i18t=='function'){const t=i18t(String(s).trim());if(t!=null)return t}}catch(e){}return s}
+/* 0.6.11 · teclado numérico: escenas al instante (opción: vistas como en Blender) */
+window.NUMPAD=(function(){try{return localStorage.getItem('bviz_numpad')||'scn'}catch(e){return 'scn'}})();
+addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('Numpad'))return;const t=e.target;if(t&&(t.tagName=='TEXTAREA'||(t.tagName=='INPUT'&&!['range','checkbox','file'].includes(t.type))))return;
+ try{if(typeof learnA!='undefined'&&learnA)return}catch(x){}if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const m=e.code.match(/^Numpad([1-8])$/);if(m){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)scnGo(+m[1]-1);return}
+ if(e.code=='NumpadEnter'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)launch(false);return}
+ if(e.code=='NumpadDecimal'){e.preventDefault();e.stopImmediatePropagation();try{goView(null,null,true)}catch(x){}return}},true);
+
+</script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.10</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.11</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -260,7 +269,7 @@ body{background:#000}
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.10</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.11</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -776,10 +785,10 @@ $('#nvr').onclick=()=>goView(null,null,true);
 let drag=null;
 cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
 cv.addEventListener('contextmenu',e=>{if(drag||e.altKey||e.ctrlKey)e.preventDefault()});
-cv.addEventListener('pointerdown',e=>{if(e.button===1||(e.button===0&&e.altKey)){e.preventDefault();enterManual();drag={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.style.cursor='grabbing'}});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(e.shiftKey)navPan(dx,dy);else if(e.ctrlKey||e.metaKey)navZoom(dy*.01);else navOrbit(dx,dy)});
+cv.addEventListener('pointerdown',e=>{if(e.button===1||(e.button===0&&e.altKey)){e.preventDefault();enterManual();drag={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.style.cursor='grabbing';try{navUsed()}catch(x){}}else if(e.button===0&&!e.ctrlKey&&!e.metaKey){drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pend:true,pid:e.pointerId}}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;if(drag.pend){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<5)return;drag.pend=false;drag.x=e.clientX;drag.y=e.clientY;enterManual();try{navUsed()}catch(x){}try{cv.setPointerCapture(drag.pid)}catch(x){}cv.style.cursor='grabbing';return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(e.shiftKey)navPan(dx,dy);else if(e.ctrlKey||e.metaKey)navZoom(dy*.01);else navOrbit(dx,dy)});
 const endDrag=()=>{if(drag){drag=null;cv.style.cursor=''}};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
-const isWheel=e=>e.deltaMode!==0||(e.deltaX===0&&Math.abs(e.deltaY)>=50&&Math.abs(e.deltaY)%1===0);
+const NWS={t:0,tp:false};const isWheel=e=>{const now=performance.now(),tp=e.deltaMode===0&&(e.deltaX!==0||Math.abs(e.deltaY)%1!==0||Math.abs(e.deltaY)<50);if(now-NWS.t>350){NWS.tp=tp;try{navUsed()}catch(x){}}else if(tp)NWS.tp=true;NWS.t=now;return !NWS.tp};
 cv.addEventListener('wheel',e=>{e.preventDefault();enterManual();const m=e.deltaMode===1?16:e.deltaMode===2?400:1,dx=e.deltaX*m,dy=e.deltaY*m;
 if(e.ctrlKey){navZoom(dy*.01);return}
 const mouse=NAVD==='mouse'||(NAVD==='auto'&&isWheel(e));
@@ -1196,7 +1205,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.10 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.11 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3585,7 +3594,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.10',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.11',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -3653,33 +3662,6 @@ var TRORG=null;
  for(const id in org.tv)if(meta[id]&&id!=='tfa')V[id]=org.tv[id];for(const id in M)if(org.tm[id]){M[id].s=org.tm[id].s;M[id].a=org.tm[id].a}
  if(dst)NEXT=dst;try{tpAutoApply(NOW)}catch(e){}try{imgPreset(NOW)}catch(e){}LTFA=V.tfa;syncAll();try{uiSync()}catch(e){}try{consUI()}catch(e){}
  try{note(L('Transición cancelada: sigues en «'+(org.name||'')+'» y «'+(dst&&dst.name||'')+'» sigue listo.','Transition cancelled: you stay on “'+(org.name||'')+'” and “'+(dst&&dst.name||'')+'” is still ready.'))}catch(e){}}}
-
-/* 0.6.10 · reparto de la automatización: solo lo visible, fader primero, memoria, calma con pulsos lentos */
-var AGE7={},STK7={};
-const SAL7={tper:1.6,tdur:1.3,xfo:1.3,gbl:1.3,cml:1.2,lcr:1.2,xlu:1.1,cmr:1.2};
-function tpOK7(id){return id=='cmr'?!!meta.cmr:tpOK(id)}
-function chVis7(c,mx){if(c.cam)return true;const i=CHN.indexOf(c);try{if(i>=0&&chIsOff(i))return false}catch(e){}
- if(c.mods&&c.mods.length&&c.mods.every(m=>MA[m]===false))return false;if(c.solo&&mx&&mx[c.solo])return false;return true}
-function lvl7(c){if(!c.solo)return 1;try{const g=mxGain(c.solo);return g==null||isNaN(g)?1:Math.max(0,Math.min(1,g))}catch(e){return 1}}
-function ids7(){const l=[];for(const c of CHN){if(c.n=='TRANSICIÓN'||c.n=='SALIDA'||c.n=='IMAGEN')continue;for(const id of[c.f,...(c.k||[])])if(id&&meta[id])l.push([c,id,id==c.f])}return l}
-tpPick=function(e,mx){
- const n=e<.38?1+(Math.random()<.35?1:0):e<.6?2+(Math.random()<.5?1:0):3+(Math.random()*3|0);
- const cand=[];for(const[c,id,f]of ids7()){if(TP_NO.test(id)||!tpOK7(id)||idLocked(id))continue;if(!chVis7(c,mx))continue;const L=lvl7(c);if(L<.05)continue;
-  const age=AGE7[id]||0;cand.push({id,f,age,w:(f?2:1)*(.35+.65*L)*(1+.6*Math.min(age,5))*(STK7[id]>=2?.3:1)})}
- const pick=cand.filter(x=>x.f&&x.age>=2).sort((a,b)=>b.age-a.age).slice(0,e<.38?1:2).map(x=>x.id);
- const kn=cand.filter(x=>!x.f&&x.age>=5&&!pick.includes(x.id)).sort((a,b)=>b.age-a.age)[0];if(kn&&e>=.38)pick.push(kn.id);
- const pool=cand.filter(x=>!pick.includes(x.id));
- while(pick.length<n&&pool.length){let s=0;for(const x of pool)s+=x.w;let r=Math.random()*s,j=0;for(;j<pool.length-1;j++){r-=pool[j].w;if(r<=0)break}pick.push(pool[j].id);pool.splice(j,1)}
- const o={};for(const id of pick){const d=e<.38?(Math.random()<.5?3:4):e<.6?(Math.random()<.5?2:3):[0,1,1,2][Math.random()*4|0];
-  let a=(e<.38?rr(.12,.22):e<.6?rr(.18,.35):rr(.25,.5))*(SAL7[id]||1);if(/^(xca|gci|gbr|gbl|olen|xve)$/.test(id))a=Math.min(a,.3);o[id]={a:+Math.min(a,.6).toFixed(2),d}}
- return o};
-/* el Haz entra en la modulación por audio: brillo con los golpes, persistencia con los graves */
-try{for(const id of['cmi'])if(meta[id]&&!RM.includes(id))RM.push(id)}catch(e){}
-try{const H=PROT.find(p=>p.k=='kH');if(H&&!H.c.some(c=>c[0]=='tper'))H.c.push(['tper',1,.3,.55])}catch(e){}
-{const o=prep;prep=function(id,g){const r=o(id,g);try{if(g&&GX[g.name]&&g.tm){const x=GX[g.name];
- for(const k of['tper','tgh'])if(g.tm[k]&&g.tm[k].a&&!(x.prot&&/Haz/.test(x.prot)))g.tm[k].a=Math.sign(g.tm[k].a)*Math.min(Math.abs(g.tm[k].a),.25);
- const on=new Set([...Object.keys(x.tp||{}),...Object.keys(g.tm).filter(k=>g.tm[k]&&g.tm[k].a)]);
- for(const[c,k]of ids7()){if(on.has(k)){AGE7[k]=0;STK7[k]=(STK7[k]||0)+1}else{AGE7[k]=(AGE7[k]||0)+1;STK7[k]=0}}}}catch(e){}return r}}
 
 /* 0.6.10 · idioma: capa de traducción sobre lo visible; nunca toca claves internas */
 var LANG=(function(){try{const s=localStorage.getItem('bviz_lang');if(s==='es'||s==='en')return s}catch(e){}return /^es/i.test(navigator.language||'es')?'es':'en'})();
@@ -3821,6 +3803,42 @@ try{const sp=document.getElementById('bvsplash');if(sp){sp.style.flexDirection='
  box.querySelector('#bvwel').onclick=()=>{try{setClose()}catch(e){}bvOpen(0)};box.querySelector('#bvhlp').onclick=()=>bvHelp(true)}catch(e){}}}
 
 try{const st=document.createElement('style');st.textContent="#bvsplash .bvver{font-family:'Geist Mono','Cascadia Mono',Consolas,monospace;font-size:13px;letter-spacing:.06em;color:#7f888e;opacity:0;animation:bvvin .7s .9s ease forwards}@keyframes bvvin{to{opacity:1}}";document.head.appendChild(st)}catch(e){}
+
+/* 0.6.11 · excluir = congelar */
+function lkFreeze(){try{for(const id in meta){if(!idLocked(id)||USERM[id])continue;if(M[id]&&M[id].a){M[id].a=0}if(TP[id])delete TP[id];try{TPAUTO.delete(id)}catch(e){}
+ if(TR&&TR.tm&&TR.tm[id])TR.tm[id].a=0;if(TR&&TR.fm&&TR.fm[id])TR.fm[id].a=0;if(NEXT&&NEXT.tm&&NEXT.tm[id])NEXT.tm[id].a=0}}catch(e){}}
+{const o=lockSave;lockSave=function(){o();lkFreeze()}}
+setTimeout(lkFreeze,1500);
+{const o=launch;launch=function(){const r=o.apply(this,arguments);lkFreeze();return r}}
+try{const o=dirOn;dirOn=function(){try{if(chLocked(CHN.find(c=>c.cam)))return false}catch(e){}return o()}}catch(e){}
+
+/* 0.6.11 · gestos sobre la salida: mensaje al pasar el puntero y vuelta a la cámara automática */
+var NAVPREV=null;{const o=enterManual;enterManual=function(){if(!VIEW)NAVPREV={o:MA[CAMS[0]]!==false,l:MA[CAMS[1]]!==false};o();navChip()}}
+function navAuto(){if(!VIEW)return;const p=NAVPREV||{o:true,l:false};const orb=p.o||!p.l;exitManual(orb);MA[CAMS[0]]=orb;MA[CAMS[1]]=!orb&&p.l;try{modUI()}catch(e){}navChip()}
+var NAVN=(function(){try{return +localStorage.getItem('bviz_navn')||0}catch(e){return 0}})();
+function navUsed(){NAVN++;try{localStorage.setItem('bviz_navn',NAVN)}catch(e){}}
+function navEls(){const so=document.getElementById('cso');if(!so)return null;let h=document.getElementById('cnvh'),c=document.getElementById('cnva');
+ if(!h){const st=document.createElement('style');st.textContent=`#cnvh{position:absolute;left:12px;top:34px;z-index:6;background:rgba(10,11,12,.9);border:1px solid #3a4046;border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.55;color:#c7cdd1;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;max-width:calc(100% - 24px)}
+ #cnvh.on{opacity:1;transform:none}#cnvh b{color:#eceff1;font-weight:600;display:inline-block;min-width:66px}#cnvh i{font-style:normal;color:#a6e6fb}#cnvh .sm{color:#7f888e;font-size:11px;margin-top:3px}
+ #cnva{position:absolute;right:12px;bottom:12px;z-index:6;display:none;background:rgba(10,11,12,.92);border:1px solid #3cc8f5;color:#eceff1;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+ #cnva.on{display:block}#cnva:hover{background:#0b2a36}`;document.head.appendChild(st);
+  h=document.createElement('div');h.id='cnvh';h.setAttribute('aria-hidden','true');so.appendChild(h);c=document.createElement('button');c.id='cnva';c.onclick=e=>{e.stopPropagation();navAuto()};so.appendChild(c)}
+ return{h,c}}
+function navHintHTML(){return L(`<div><b>Mouse</b> <i>arrastrar</i> gira · <i>Shift + arrastrar</i> desplaza · <i>rueda</i> acerca</div><div><b>Trackpad</b> <i>dos dedos</i> giran · <i>Shift + dos dedos</i> desplaza · <i>pellizcar</i> acerca</div><div><b>Doble clic</b> vuelve al encuadre</div><div class="sm">Al mover la vista, la cámara pasa a manual. «↺ Cámara automática» la devuelve.</div>`,
+ `<div><b>Mouse</b> <i>drag</i> rotates · <i>Shift + drag</i> pans · <i>wheel</i> zooms</div><div><b>Trackpad</b> <i>two fingers</i> rotate · <i>Shift + two fingers</i> pan · <i>pinch</i> zooms</div><div><b>Double-click</b> reframes</div><div class="sm">Moving the view switches the camera to manual. “↺ Auto camera” brings it back.</div>`)}
+function navChip(){const e=navEls();if(!e)return;e.c.textContent=L('↺ Cámara automática','↺ Auto camera');e.c.classList.toggle('on',!!VIEW)}
+setInterval(navChip,800);
+(function(){const cv=document.getElementById('c');if(!cv)return;let t=null,hid=null;
+ cv.addEventListener('pointerenter',()=>{if(NAVN>=4)return;clearTimeout(t);t=setTimeout(()=>{const e=navEls();if(!e)return;e.h.innerHTML=navHintHTML();e.h.classList.add('on');clearTimeout(hid);hid=setTimeout(()=>e.h.classList.remove('on'),6000)},700)});
+ cv.addEventListener('pointerleave',()=>{clearTimeout(t);const e=navEls();if(e)e.h.classList.remove('on')});
+ const used=()=>{const e=navEls();if(e)e.h.classList.remove('on')};
+ cv.addEventListener('wheel',()=>{used()},{passive:true});
+ cv.addEventListener('dblclick',e=>{e.preventDefault();try{goView(null,null,true);navUsed()}catch(x){}});})();
+
+/* Ajustes › Ayudas: teclado numérico */
+{const o=setRender;setRender=function(){o();try{if(SETTAB!=='help')return;const box=document.querySelector('#cset2');if(!box||box.querySelector('#bvnp'))return;const ref=box.querySelector('#bvlg');if(!ref)return;
+ const d=document.createElement('div');d.innerHTML=`<div class="card" id="bvnp"><div class="ck"><i>🔢</i><span>${L('Teclado numérico','Numeric keypad')}</span></div><div class="seg3"><button data-np="scn" class="${NUMPAD=='scn'?'on':''}">${L('Escenas 1–8','Scenes 1–8')}</button><button data-np="view" class="${NUMPAD=='view'?'on':''}">${L('Vistas (como Blender)','Views (Blender style)')}</button></div><div class="sm" style="margin-top:6px">${L('Escenas: 1–8 disparan la escena al instante, Enter lanza el siguiente y el punto encuadra.','Scenes: 1–8 fire the scene instantly, Enter launches the next one and the period reframes.')}</div></div>`;
+ ref.after(...d.children);box.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{NUMPAD=b.dataset.np;try{localStorage.setItem('bviz_numpad',NUMPAD)}catch(e){}box.querySelectorAll('[data-np]').forEach(x=>x.classList.toggle('on',x==b))})}catch(e){}}}
 
 </script>
 </body></html>
