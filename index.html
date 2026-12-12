@@ -250,7 +250,7 @@ body{background:#000}
 #cs #csc .strip{border:0!important;border-radius:0!important;background:var(--pn)!important}
 
 </style>
-<script>var bgNow=c=>c,silC=c=>c,harU=()=>{},owIJ=(i,j)=>[i,j];var I18O=new WeakMap();function i18es(el){if(!el)return'';let s='';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=I18O.get(n);s+=o&&o.en===n.nodeValue?o.es:n.nodeValue}return s}function I18T(s){try{if(window.LANG=='en'&&typeof i18t=='function'){const t=i18t(String(s).trim());if(t!=null)return t}}catch(e){}return s}
+<script>var bgNow=c=>c,silC=c=>c,harU=()=>{},owIJ=(i,j)=>[i,j],owNow=()=>({m:0}),owCell=()=>0;var I18O=new WeakMap();function i18es(el){if(!el)return'';let s='';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=I18O.get(n);s+=o&&o.en===n.nodeValue?o.es:n.nodeValue}return s}function I18T(s){try{if(window.LANG=='en'&&typeof i18t=='function'){const t=i18t(String(s).trim());if(t!=null)return t}}catch(e){}return s}
 /* 0.6.11 · teclado numérico: escenas al instante (opción: vistas como en Blender) */
 window.NUMPAD=(function(){try{return localStorage.getItem('bviz_numpad')||'scn'}catch(e){return 'scn'}})();
 addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('Numpad'))return;const t=e.target;if(t&&(t.tagName=='TEXTAREA'||(t.tagName=='INPUT'&&!['range','checkbox','file'].includes(t.type))))return;
@@ -261,7 +261,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.18</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.19</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -269,7 +269,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.18</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.19</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -624,7 +624,7 @@ if(tP<.5){r=floor(vD*nc+.5);s=(r+(mod(r,2.)<.5?vU:1.-vU))/n;}else if(tP<1.5){r=f
 if(tM<.5)return s<=tB?1.:tW;
 float ag=tB-s;if(ag<0.){if(tWr<.5)return 0.;ag+=1.;}return exp(-ag/tT);}
 vec3 cpCol(vec2 cc){if(owM>.5)return owCol(owX(cc/max(nc-1.,1.)));float hs=fract(sin(dot(cc,vec2(12.9898,78.233)))*43758.5453);if(cpOn<.5)return mix(c1,c2,hs);float N=floor(cpN+.5),k=0.;if(cpM<.5){k=N<1.5?0.:N<2.5?step(.67,hs):(hs<.6?0.:hs<.9?1.:2.);}else{vec2 u=cc/max(nc-1.,1.);float x;if(cpM<1.5)x=min(1.,length(u-.5)/.7071)/max(.05,cpF);else{float s=cpS<.5?u.x:cpS<1.5?1.-u.x:cpS<2.5?u.y:1.-u.y;x=1.-s/max(.05,cpF);}k=floor(clamp(x,0.,.999)*N);}return k<.5?c1:k<1.5?c2:c3;}
-void main(){if(mode>1.5){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;gl_FragColor=vec4((vec3(1.)*exp(-d*22.)*1.3+cB*exp(-d*4.5)*(1.-d))*tBr,1.);if(uTrIn>.5)gl_FragColor.rgb=trT(gl_FragColor.rgb);return;}vec3 c=mix(cA,cB,clamp(vH*cmx,0.,1.))*br*(1.-vD*dep);if(owA>.5&&owM>.5){float lq=max(max(c.r,c.g),c.b);c=mix(c,owCol(owX(vec2(vU,vD)))*lq,.8);}c=pow(clamp((c-.35)*con+.35,0.,4.),vec3(gam));c*=mix(1.,vLit,max(lgt,step(.01,vRim)*0.));c+=(cB*.55+.45)*vRim*br*1.1;c+=vec3(vSp)*lgt*.6*br;vec3 HO=vec3(0.);if(hoI+hoP+hoG>.001){float lm=dot(c,vec3(.299,.587,.114)),mk=smoothstep(.01,.2,lm);float kk=hoS<.5?2.2:(hoS<1.5?1.1:3.4),sa=hoS<.5?.85:(hoS<1.5?.35:1.);float hh=vIh*kk*.5+hoT*.03;vec3 rb=mix(vec3(1.),hoHue(fract(hh)),sa);if(hoS>1.5)rb=vec3(hoHue(fract(hh+.05)).r,hoHue(fract(hh)).g,hoHue(fract(hh-.05)).b);
+void main(){if(mode>1.5){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;gl_FragColor=vec4((vec3(1.)*exp(-d*22.)*1.3+cB*exp(-d*4.5)*(1.-d))*tBr,1.);if(uTrIn>.5)gl_FragColor.rgb=trT(gl_FragColor.rgb);return;}vec3 c=mix(cA,cB,clamp(vH*cmx,0.,1.))*br*(1.-vD*dep);if(owM>.5){if(owA>.5){float lq=max(max(c.r,c.g),c.b);c=mix(c,owCol(owX(vec2(vU,vD)))*lq,.8);}else{c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,.55)*.5;}}c=pow(clamp((c-.35)*con+.35,0.,4.),vec3(gam));c*=mix(1.,vLit,max(lgt,step(.01,vRim)*0.));c+=(cB*.55+.45)*vRim*br*1.1;c+=vec3(vSp)*lgt*.6*br;vec3 HO=vec3(0.);if(hoI+hoP+hoG>.001){float lm=dot(c,vec3(.299,.587,.114)),mk=smoothstep(.01,.2,lm);float kk=hoS<.5?2.2:(hoS<1.5?1.1:3.4),sa=hoS<.5?.85:(hoS<1.5?.35:1.);float hh=vIh*kk*.5+hoT*.03;vec3 rb=mix(vec3(1.),hoHue(fract(hh)),sa);if(hoS>1.5)rb=vec3(hoHue(fract(hh+.05)).r,hoHue(fract(hh)).g,hoHue(fract(hh-.05)).b);
 float imq=hoI*vIr*mk;c*=mix(vec3(1.),rb*1.9,imq*(hoO>.5&&uTrIn>.5?.35:1.));HO=rb*imq*(hoS<1.5?.6:.8)*sqrt(lm)*(hoO>.5&&uTrIn>.5?2.:1.);
 vec2 sp=(gl_FragCoord.xy/hoR-.5)*vec2(hoR.x/hoR.y,1.);float pd=dot(sp,vec2(.55,.83))-(-1.2+hoB*2.6);float gp=exp(-pd*pd/(hoS>1.5?.012:.025))*smoothstep(0.,.08,hoB)*(1.-smoothstep(.85,1.,hoB));HO+=(rb*.6+.5)*gp*hoP*(.35+.65*mk)*(hoS<1.5?.9:1.3);
 float rq=hoH2(floor(gl_FragCoord.xy/2.)),tw=.5+.5*sin(hoT*(5.+rq*9.)+rq*40.);float spk=step(1.-.06*hoG*(.5+hoX),rq)*pow(tw,6.)*smoothstep(.06,.3,lm)*(.25+.75*vIr);HO+=hoHue(fract(rq*3.+hoT*.1))*spk*1.6+vec3(spk*.6);}float q=lor>.5?vU:vD,d=q-lp,pw=lw0(q),u=d/pw,v2=d/(pw*sqrt(1.+lgl*40.));float core=exp(-u*u),glw=lgl*exp(-v2*v2),tr=d>0.?ltr*exp(-d/(.02+ltr*.6)):0.;vec3 la=lc*lbr*(core*2.+glw*.8+tr*.5)*(1.-ldp*ldq),ad=vec3(0.);if(lext<.999){float lo=abs((lor>.5?vD:vU)-.5),hl=max(lext*.5,lth*1.6);la*=1.-smoothstep(hl,hl+max(lth*1.5+.004,1.15/max(nc,1.)),lo);}vec2 cc=min(floor(vec2(vU,vD)*nc+.001),vec2(nc-1.));float ci=texture2D(ct,(cc+.5)/128.).r,gs=0.;vec2 pc=vec2(vU,vD)*nc;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 nn=cc+vec2(float(a),float(b));if(nn.x>=0.&&nn.y>=0.&&nn.x<nc&&nn.y<nc){vec2 dd=pc-nn-.5;gs+=texture2D(ct,(nn+.5)/128.).r*exp(-1.6*dot(dd,dd));}}ad+=cpCol(cc)*(ci*2.+gs*cgl*1.4)*cbr;
@@ -671,14 +671,14 @@ if(h2(cid+tq)<bl*k*.2)uv+=(vec2(h2(cid+3.7+tq),h2(cid+9.1+tq))-.5)*.1*bl*k;
 float off=ca*k*.01*(1.+2.*h1(ry+tq*1.3));vec2 u0=vec2(fract(uv.x),clamp(uv.y,0.,1.));
 vec3 col=vec3(texture2D(img,vec2(fract(u0.x+off),clamp(u0.y+off*.2,0.,1.))).r,texture2D(img,u0).g,texture2D(img,vec2(fract(u0.x-off),clamp(u0.y-off*.2,0.,1.))).b);
 float CI=0.,CA=9.,CD=2.,CX=8.;
-for(int l=0;l<3;l++){float s2=l==0?.45:(l==1?1.:2.1);vec2 kg=vec2(36.,20.)*mix(1.,.4,bs)*s2;vec2 kc=floor(uv*kg);vec2 f=fract(uv*kg)-.5;float sd=float(l)*31.7;float dn=l==0?.05:(l==1?.07:.06);
- for(int j=0;j<6;j++){float bk=cbi-float(j);float a=cph+float(j)*cP;
-  if(h2(kc+bk*1.7+sd)<co*k*dn){vec2 r=vec2(.35+.65*h2(kc+bk+sd+.3),.35+.65*h2(kc+bk+sd+.9));vec2 o=(vec2(h2(kc+bk+sd+2.1),h2(kc+bk+sd+4.3))-.5)*(1.-r);
+for(int l=0;l<3;l++){float s2=l==0?.45:(l==1?1.:2.1);vec2 kg=vec2(36.,20.)*mix(1.,.4,bs)*s2;float sd=float(l)*31.7;float dn=l==0?.05:(l==1?.07:.06);
+ for(int j=0;j<6;j++){float bk=cbi-float(j);float a=cph+float(j)*cP;vec2 go=vec2(h1(bk*.731+sd),h1(bk*1.37+sd+7.));vec2 kc=floor(uv*kg+go);vec2 f=fract(uv*kg+go)-.5;
+  if(h2(kc+bk*1.7+sd)<min(co*k,1.)*dn){vec2 r=vec2(.35+.65*h2(kc+bk+sd+.3),.35+.65*h2(kc+bk+sd+.9));vec2 o=(vec2(h2(kc+bk+sd+2.1),h2(kc+bk+sd+4.3))-.5)*(1.-r);
    vec2 dq=abs(f-o)/(r*.5);float d=max(dq.x,dq.y);if(d<1.15){float w=exp(-a/max(.03,ces));if(w>CI){CI=w;CA=a;CD=d;CX=mix(6.,24.,bs)*(1.25/s2)*(.6+.3*(r.x+r.y));}}}}}
 if(CI>.003){float px=CX*res.y/360.;vec2 pq=(floor(gl_FragCoord.xy/px)+.5)*px/res;vec3 q=floor(texture2D(img,pq).rgb*4.+.5)/4.;
  float hot=exp(-CA*9.),inb=1.-smoothstep(.92,1.,CD),halo=exp(-max(0.,CD-.95)*12.)*(1.-inb);
- if(cst<.5){vec3 m2=min(q*1.75+vec3(.04),vec3(1.2));col=mix(col,m2,inb*CI);}
- else{vec3 m2=min(q*1.8+vec3(.05),vec3(1.3));col=mix(col,m2+lc*.35*CI+vec3(1.)*hot*.6,inb*CI)+lc*halo*CI*(.6+hot);}}
+ float CJ=CI*smoothstep(.015,.2,lum7(q));if(cst<.5){vec3 m2=min(q*1.75+vec3(.04),vec3(1.2));col=mix(col,m2,inb*CJ);}
+ else{vec3 m2=min(q*1.8+vec3(.05),vec3(1.3));col=mix(col,m2+lc*.35*CJ+vec3(1.)*hot*.6,inb*CJ)+lc*halo*CJ*(.6+hot);}}
 float ir=h1(floor(uv.y*mix(36.,5.,bs))+tq*3.3),ith=ci*k*.22;
 if(ir<ith){vec3 pc=ir<ith*.33?vec3(1.,.12,.06):ir<ith*.66?vec3(1.,.55,.05):vec3(.05,.9,1.);col=mix(col,pc*(.35+dot(col,vec3(.4))),.6);}
 float kk=min(k,1.);
@@ -729,11 +729,11 @@ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,ctx2);gl.texImage2D(g
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
 gl.uniform1i(gl.getUniformLocation(pr,'ct'),1);gl.activeTexture(gl.TEXTURE0);
 function cells(dt,t){const V=E;if(V.ldp<.001&&!hot)return false;
-const nc=Math.max(1,nGeo-1),hw=Math.floor(V.lth/60*nc*.12),jr=Math.round(V.lp*(nc-1)),ic=0,dec=Math.pow(.5,dt/(.015+V.cts*1.5)),rt=Math.floor(t*V.lcr*8);let mx=0;
+const nc=Math.max(1,nGeo-1),hw=Math.floor(V.lth/60*nc*.12),jr=Math.round(V.lp*(nc-1)),ic=0,OWM=owNow().m>0,dec=Math.pow(.5,dt/(.015+(OWM?Math.min(V.cts,.4)*.12:V.cts*1.5))),rt=Math.floor(t*V.lcr*8);let mx=0;
 for(let j=0;j<nc;j++){const dr=Math.abs(j-jr),rv=0;
 for(let i=0;i<nc;i++){const dc=Math.abs(i-ic),cy=0,[I,J]=owIJ(i,j,nc),Ii=Math.round(I)%nc,Ji=Math.round(J)%nc,o=CO.m?cellOrd(I,J,nc):(Ii*.754877+Ji*.56984)%1;let h=Math.sin(Ii*12.9898+Ji*78.233+rt*37.719)*43758.5453;h-=Math.floor(h);
-const s=o+(h-o)*V.lcr*(CO.m?.6:1),rz=cellLit(s,V.lcn,V.lcz),k=j*CT+i;
-cf[k]=Math.max(Math.max(rv,cy,rz)*Math.min(1,V.ldp*2),cf[k]*dec);if(cf[k]>mx)mx=cf[k];cb[k]=Math.min(255,cf[k]*255)}}
+const s=o+(h-o)*V.lcr*(CO.m?.6:1),rz=OWM?owCell(Ii,Ji,V.ldp,V.lcz):cellLit(s,V.lcn,V.lcz),k=j*CT+i;
+cf[k]=OWM?Math.max(rz,cf[k]*dec):Math.max(Math.max(rv,cy,rz)*Math.min(1,V.ldp*2),cf[k]*dec);if(cf[k]>mx)mx=cf[k];cb[k]=Math.min(255,cf[k]*255)}}
 hot=mx>.003;return true}
 const vb=gl.createBuffer(),tb=gl.createBuffer(),lb=gl.createBuffer();let nT=0,nL=0;
 let nGeo=2,nBT=0;function build(){const n=Math.min(PLV().nmax,Math.max(8,Math.round(E.n??V.n),typeof imNeed=='function'?imNeed():0));nBT=performance.now();nGeo=n;const a=new Float32Array(n*n*2),T=[],L=[];
@@ -1209,7 +1209,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.18 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.19 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3545,7 +3545,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.18',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.19',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4098,7 +4098,7 @@ setInterval(bgRows,400);
 Object.assign(TIP,{bgm:'Clásico: como siempre (oscuro, con el tono A). Negro: negro puro. De la armonía: el fondo ocupa un lugar en la armonía de color. Libre: cualquier color, sin tope de claridad.',bgh:'Tono del fondo en modo Libre.',bgl:'Claridad del fondo, de negro a blanco. Con un fondo claro, la malla pasa a silueta (si el contraste está en Auto).',bgi:'Cuánto color tiene el fondo: de gris a intenso.',bgc:'Auto: sobre un fondo claro la malla se vuelve silueta oscura y los acentos se pintan encima en vez de sumar luz. Luz: la malla siempre es luz. Silueta: siempre oscura.',bg:'Luminosidad del fondo en el modo Clásico.'});
 setTimeout(()=>{for(const id of['bgm','bgh','bgl','bgi','bgc','bg']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}},800);
 
-/* ────────── 0.6.18 · ola de color · azar del glitch estable ────────── */
+/* ────────── 0.6.19 · ola de color · azar del glitch estable ────────── */
 Object.assign(SEG7,{owm:[L('Apagada','Off'),L('Ondas','Ripples'),L('Barrido','Sweep'),L('Historial','History'),L('Vaivén','Sway')],owd:[L('1 compás','1 bar'),'2','4','8'],owa:[L('Celdas','Tiles'),L('Celdas y malla','Tiles and mesh')]});
 try{Object.assign(I18D,{"Ola de color":"Colour wave","Ola: un ciclo dura":"Wave: one cycle lasts","Ola: qué se mueve":"Wave: what moves"})}catch(e){}
 Object.assign(TIP,{owm:'Las celdas encendidas y sus colores viajan por el espectrograma como una ola y vuelven a su sitio. Ondas: salen del centro hacia el borde. Barrido: cruzan de lado a lado. Historial: avanzan como el sonido. Vaivén: van y regresan. La energía sigue decidiendo cuántas celdas se encienden.',owd:'Cuánto tarda la ola en volver al punto de partida, en compases. Siempre sincronizada con el compás.',owa:'Celdas: solo las celdas y su color viajan. Celdas y malla: la malla también toma los colores de la ola.'});
@@ -4118,6 +4118,12 @@ function owIJ(i,j,nc){const o=owNow();if(!o.m)return[i,j];const n=Math.max(1,nc-
  const busy=(t.hoI??0)>.4||(MA['Glitch']!==false&&(t.gco??0)>.5);const pr=[.15,.3,.4][cls];
  if(!busy&&Math.random()<pr){const r=Math.random();t.owm=r<.35?1:r<.6?2:r<.8?3:4;t.owd=cls==0?(Math.random()<.5?2:3):cls==1?(Math.random()<.5?1:2):(Math.random()<.5?0:1);t.owa=Math.random()<.3?1:0}else t.owm=0}}catch(e){}return o(id,g)}}
 setTimeout(()=>{for(const id of['owm','owd','owa']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}},800);
+
+/* ────────── 0.6.19 · la ola manda sobre las celdas · glitch sin retícula · plegar módulos ────────── */
+/* con la ola activa, el aspecto de las celdas lo decide la ola: pocas celdas (más con la energía), dibujo disperso que viaja, estela corta */
+function owCell(Ii,Ji,ldp,lcz){const hs=(()=>{let x=Math.sin(Ii*127.1+Ji*311.7)*43758.5453;return x-Math.floor(x)})(),e=ENR&&ENR.on?Math.max(0,Math.min(1,ENR.e)):.5,kk=Math.max(0,Math.min(1,+PUN||0)),dens=.012+.055*e+.025*kk*e;
+ if(hs>=dens)return 0;return(.6+.4*Math.min(1,(dens-hs)/dens*3))*(.75+.25*kk)*Math.min(1,ldp*2)*Math.min(1,.4+lcz*1.2)}
+(function(){const st=document.createElement('style');st.textContent='#csib .mg.fold{display:none!important}';document.head.appendChild(st)})();
 
 </script>
 </body></html>
