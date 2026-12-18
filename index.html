@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.20</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.21</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.20</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.21</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -1035,7 +1035,7 @@ const CHN=[
 {n:'LÍNEA',c:'#ffc94a',f:'xlp',k:['lhue','lbr','lext'],kl:['Tono','Brillo','Extensión'],fl:'Posición',mods:['Línea brillante'],off:'Línea brillante',solo:'kL',rnd:'Línea brillante'},
 {n:'HAZ',c:'#ff8a4c',f:'tper',k:['tgh','tbr','tdur'],kl:['Nivel base','Brillo','Barrido'],fl:'Persistencia',mods:['Trazado (haz)'],off:'Trazado (haz)',solo:'kH',rnd:'Trazado (haz)'},
 {n:'CELDAS',c:'#4ee6c8',f:'ldp',k:['chs','cbr','lcr'],kl:['Tono','Brillo','Aleatorio'],fl:'Dispersión',mods:['Celdas'],off:'Celdas',solo:'kC',rnd:'Celdas'},
-{n:'MALLA',c:'#5aa9e6',f:'xen',k:['xde','xlu','xfo'],kl:['Densidad','Brillo','Proporción'],fl:'Ganancia',mods:['Forma','Reacción'],off:'MALLA',solo:'kM',rnd:'Forma'},
+{n:'MALLA',c:'#5aa9e6',f:'xen',k:['xde','xlu','xfo'],kl:['Densidad','Brillo','Proporción'],fl:'Ganancia',mods:['Forma','Reacción','Frecuencias'],off:'MALLA',solo:'kM',rnd:'Forma'},
 {n:'COLOR',c:'#7ddc4a',f:'cmr',k:['cmh','cml','cmi'],kl:['Tono','Claridad','Intens.'],fl:'Reacción',mods:['Color único','Fondo','Color'],rnd:'Color'},
 {n:'CÁMARA',c:'#a08cff',f:'xes',k:['olen','xan','xve'],kl:['Focal','Inclinación','Órbita'],fl:'Distancia',mods:['CAM'],rnd:'CAM',cam:1},
 {n:'GLITCH',c:'#ff5fa2',f:'xca',k:['gfu','gzo','gbl'],kl:['Fusión','Zona','Bloques'],fl:'Intensidad',mods:['Glitch'],off:'Glitch',solo:'kG',rnd:'Glitch'},
@@ -1227,7 +1227,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.20 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.21 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3563,7 +3563,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.20',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.21',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4116,7 +4116,7 @@ setInterval(bgRows,400);
 Object.assign(TIP,{bgm:'Clásico: como siempre (oscuro, con el tono A). Negro: negro puro. De la armonía: el fondo ocupa un lugar en la armonía de color. Libre: cualquier color, sin tope de claridad.',bgh:'Tono del fondo en modo Libre.',bgl:'Claridad del fondo, de negro a blanco. Con un fondo claro, la malla pasa a silueta (si el contraste está en Auto).',bgi:'Cuánto color tiene el fondo: de gris a intenso.',bgc:'Auto: sobre un fondo claro la malla se vuelve silueta oscura y los acentos se pintan encima en vez de sumar luz. Luz: la malla siempre es luz. Silueta: siempre oscura.',bg:'Luminosidad del fondo en el modo Clásico.'});
 setTimeout(()=>{for(const id of['bgm','bgh','bgl','bgi','bgc','bg']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}},800);
 
-/* ────────── 0.6.20 · ola de color · azar del glitch estable ────────── */
+/* ────────── 0.6.21 · ola de color · azar del glitch estable ────────── */
 Object.assign(SEG7,{owm:[L('Apagada','Off'),L('Ondas','Ripples'),L('Barrido','Sweep'),L('Historial','History'),L('Vaivén','Sway')],owd:[L('1 compás','1 bar'),'2','4','8'],owa:[L('Celdas','Tiles'),L('Celdas y malla','Tiles and mesh')]});
 try{Object.assign(I18D,{"Ola de color":"Colour wave","Ola: un ciclo dura":"Wave: one cycle lasts","Ola: qué se mueve":"Wave: what moves"})}catch(e){}
 Object.assign(TIP,{owm:'Las celdas encendidas y sus colores viajan por el espectrograma como una ola y vuelven a su sitio. Ondas: salen del centro hacia el borde. Barrido: cruzan de lado a lado. Historial: avanzan como el sonido. Vaivén: van y regresan. La energía sigue decidiendo cuántas celdas se encienden.',owd:'Cuánto tarda la ola en volver al punto de partida, en compases. Siempre sincronizada con el compás.',owa:'Celdas: solo las celdas y su color viajan. Celdas y malla: la malla también toma los colores de la ola.'});
@@ -4137,11 +4137,118 @@ function owIJ(i,j,nc){const o=owNow();if(!o.m)return[i,j];const n=Math.max(1,nc-
  if(!busy&&Math.random()<pr){const r=Math.random();t.owm=r<.35?1:r<.6?2:r<.8?3:4;t.owd=cls==0?(Math.random()<.5?2:3):cls==1?(Math.random()<.5?1:2):(Math.random()<.5?0:1);t.owa=Math.random()<.3?1:0}else t.owm=0}}catch(e){}return o(id,g)}}
 setTimeout(()=>{for(const id of['owm','owd','owa']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}},800);
 
-/* ────────── 0.6.20 · la ola manda sobre las celdas · glitch sin retícula · plegar módulos ────────── */
+/* ────────── 0.6.21 · la ola manda sobre las celdas · glitch sin retícula · plegar módulos ────────── */
 /* con la ola activa, el aspecto de las celdas lo decide la ola: pocas celdas (más con la energía), dibujo disperso que viaja, estela corta */
 function owCell(Ii,Ji,ldp,lcz){const hs=(()=>{let x=Math.sin(Ii*127.1+Ji*311.7)*43758.5453;return x-Math.floor(x)})(),e=ENR&&ENR.on?Math.max(0,Math.min(1,ENR.e)):.5,kk=Math.max(0,Math.min(1,+PUN||0)),dens=.012+.055*e+.025*kk*e;
  if(hs>=dens)return 0;return(.6+.4*Math.min(1,(dens-hs)/dens*3))*(.75+.25*kk)*Math.min(1,ldp*2)*Math.min(1,.4+lcz*1.2)}
 (function(){const st=document.createElement('style');st.textContent='#csib .mg.fold{display:none!important}';document.head.appendChild(st)})();
+
+/* ────────── 0.6.21 · controles que se entienden: color real, quién manda, mapas y unidades ────────── */
+(function(){const st=document.createElement('style');st.textContent=`
+#csib input.ctk::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--trk)}
+#csib input.ctk::-moz-range-track{height:6px;border-radius:3px;background:var(--trk)}
+#csib input.ctk::-webkit-slider-thumb{height:14px;width:6px;margin-top:-4px;border-radius:1px;box-shadow:0 0 0 1.5px #000}
+.sw8{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.28);vertical-align:-2px;margin-right:6px;cursor:pointer;padding:0;background:#333}
+.sw8:hover{box-shadow:0 0 0 2px #4a535a}.sw8:focus-visible{outline:2px solid #4fd1e8;outline-offset:2px}
+.grd8{height:18px;border-radius:3px;margin:6px 0 2px}.grl8{display:flex;justify-content:space-between;font-size:10.5px;color:#8fa0ad;margin:0 0 8px}
+.dim8b{opacity:.38}
+.boss8{margin:4px 0 8px;padding:6px 8px;border:1px solid #3a4046;border-radius:3px;font-size:11px;line-height:1.4;color:#dfe3e6;background:#171b1f}
+.boss8 b{color:#4fd1e8;font-weight:600}.boss8 button{all:unset;color:#4fd1e8;cursor:pointer;text-decoration:underline;margin-left:4px}
+.map8{display:block!important;position:static!important;inset:auto!important;z-index:auto!important;width:100%!important;height:auto!important;border:1px solid #2a3035;border-radius:3px;background:#07090b;margin:4px 0 8px}
+#pk8{position:fixed;z-index:140;width:236px;background:#121518;border:1px solid #3a4046;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.6);padding:10px;display:none;font:12px/1.4 var(--bvf,system-ui,sans-serif);color:#eceff1}
+#pk8.on{display:block}#pk8 h4{margin:0 0 6px;font-size:12px;font-weight:600;display:flex;justify-content:space-between}#pk8 h4 span{font:500 12px var(--bvm,monospace);color:#8fa0ad}
+#pk8 canvas{display:block!important;position:static!important;inset:auto!important;z-index:auto!important;margin:0 auto;cursor:crosshair;touch-action:none;width:180px!important;height:180px!important}
+#pk8 .pl{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}#pk8 .pl button{all:unset;aspect-ratio:1.3;border-radius:2px;cursor:pointer;border:1px solid transparent}#pk8 .pl button.on{border-color:#eceff1}
+#pk8 .ft{font-size:10.5px;color:#8fa0ad;margin-top:6px}
+.seg2 svg{display:block;margin:0 auto 2px}.seg2 svg path{fill:none;stroke:currentColor;stroke-width:1.6}
+`;document.head.appendChild(st)})();
+const P8={};
+const rowOf=id=>{const i=$('#i_'+id);return i&&i.closest('.s')&&i.closest('.s').parentElement};
+/* --- nombres de los colores --- */
+const HN8=[['Rojo',0],['Coral',14],['Naranja',30],['Ámbar',40],['Oro',50],['Lima',80],['Verde',115],['Esmeralda',150],['Turquesa',175],['Cian',190],['Celeste',205],['Cobalto',220],['Zafiro',235],['Índigo',255],['Violeta',275],['Púrpura',295],['Magenta',315],['Fucsia',330],['Rubí',345],['Rojo',360]];
+function hname(h){h=((h%360)+360)%360;let b=HN8[0],d=999;for(const n of HN8){const x=Math.abs(n[1]-h);if(x<d){d=x;b=n}}return b[0]}
+function oname(h){let b=null,d=999;for(const s of (typeof SW7!='undefined'?SW7:[])){const x=Math.abs(((h-s[1]+540)%360)-180);if(x<d){d=x;b=s}}return b&&d<16?b[0]:hname(h)}
+const css3=c=>'rgb('+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255)).join(',')+')';
+/* el color que se ve para cada control de tono, dado un valor h */
+const HUE8={hA:h=>hsl(h,V.sat,55),hB:h=>hsl(h,V.sat*.9,70),lhue:h=>hsl(h,100,68),chs:h=>hsl(V.hA+h,100,68),cmh:h=>okFit(.62,(.012+.2*(V.cmi??.75))*.9,h),bgh:h=>okFit(Math.max(.35,(V.bgl??18)/100),.22*(V.bgi??.7),h)};
+const HLAB8={hA:'Tono A',hB:'Tono B',lhue:'Tono de la línea',chs:'Desfase de tono de celdas',cmh:'Tono de la armonía',bgh:'Tono del fondo'};
+function rb8(f){const g=[];for(let h=0;h<=360;h+=30)g.push(css3(f(h))+' '+(h/3.6).toFixed(1)+'%');return'linear-gradient(90deg,'+g.join(',')+')'}
+/* --- valores en unidades que se entienden --- */
+function vfmt(id){const e=$('#v_'+id);if(!e)return;const v=+V[id];let t=null,sw=null;
+ if(HUE8[id]){const h=Math.round(v);t=id=='chs'?'+'+h+'° · '+hname(V.hA+v):h+'° · '+(id=='cmh'||id=='bgh'?oname(h):hname(h));sw=css3(HUE8[id](v))}
+ else if(id=='sat'||id=='fill')t=Math.round(id=='sat'?v:v*100)+' %';
+ else if(id=='bg'){t=Math.round(v/30*100)+' %';sw=css3(hsl(V.hA,60,v))}
+ else if(id=='tilt')t=Math.round(v*180/Math.PI)+'°';
+ else if(id=='ozm'||id=='fzm')t='×'+v.toFixed(2).replace(/0$/,'');
+ else if(id=='lcn')t=Math.round(v*100)+' % de las celdas';
+ else if(id=='gain')t='×'+v.toFixed(1)+' · '+(v>=1?'+':'')+(20*Math.log10(Math.max(.01,v))).toFixed(0)+' dB';
+ else if(id=='lo'||id=='hi'){const f=20*Math.pow(1000,v/100);t=f<1000?Math.round(f)+' Hz':(f/1000).toFixed(f<10000?1:0)+' kHz'}
+ else if(id=='cts')t=(.015+v*1.5).toFixed(2).replace(/0$/,'')+' s';
+ else if(id=='lp')t=Math.round(v*100)+' %';
+ else if(id=='rshp')t=['Golpe','Onda','Rampa','Escalón'][Math.round(v)];
+ else if(id=='lor')t='';
+ if(t==null)return;if(sw){e.innerHTML=`<button class="sw8" data-h8="${id}" style="background:${sw}" aria-label="Elegir ${HLAB8[id]||'color'}"></button>`+t}else e.textContent=t;
+ const i=$('#i_'+id);if(i&&(HUE8[id]||id=='sat'||id=='bg')&&id!='cmh'&&id!='bgh'){i.classList.add('ctk');i.style.setProperty('--trk',HUE8[id]?rb8(HUE8[id]):id=='sat'?`linear-gradient(90deg,${css3(hsl(V.hA,0,55))},${css3(hsl(V.hA,100,55))})`:`linear-gradient(90deg,#000,${css3(hsl(V.hA,60,30))})`)}}
+const VF8=['hA','hB','lhue','chs','cmh','bgh','sat','bg','fill','tilt','ozm','fzm','lcn','gain','lo','hi','cts','lp','rshp','lor'];
+{const o=show;show=function(id){o(id);if(VF8.includes(id))vfmt(id);if(id=='lor'||id=='rshp'||id=='tln'||id=='imv')seg2Sync();if(id=='hA'||id=='sat'){vfmt('hB');vfmt('chs');vfmt('bg');vfmt('sat');vfmt('hA')}if(id=='hA'||id=='hB'||id=='sat'||id=='cmx')grad8()}}
+function seg2Sync(){document.querySelectorAll('.seg2[data-id]').forEach(d=>{const v=Math.round(V[d.dataset.id]||0);d.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===v))})}
+setInterval(seg2Sync,300);
+/* --- franja del degradado de la malla --- */
+function grad8(){const r=rowOf('hA');if(!r)return;let g=r.parentElement.querySelector('.grd8');if(!g){g=document.createElement('div');g.className='grd8';const l=document.createElement('div');l.className='grl8';l.innerHTML=`<span>${L('valles · Tono A','valleys · Hue A')}</span><span>${L('picos · Tono B','peaks · Hue B')}</span>`;r.before(g);r.before(l);g.title=L('Así se colorea la malla: los valles toman el Tono A y los picos el Tono B; «Gradiente por altura» decide dónde ocurre el cambio.','How the mesh is coloured: valleys take Hue A and peaks Hue B; «Height gradient» decides where the change happens.')}
+ const on=window.MONO&&MONO.on,A=css3(on?MONO.cA:hsl(V.hA,V.sat,55)),B=css3(on?MONO.cB:hsl(V.hB,V.sat*.9,70)),st=[];for(let k=0;k<=10;k++){const t=Math.min(1,Math.pow(k/10,1/Math.max(.3,V.cmx||1)*1.2));st.push(`color-mix(in oklab,${A} ${Math.round((1-t)*100)}%,${B})`)}g.style.background=`linear-gradient(90deg,${st.join(',')})`}
+/* --- selector de tono --- */
+function pk8(){let p=$('#pk8');if(p)return p;p=document.createElement('div');p.id='pk8';p.setAttribute('role','dialog');p.innerHTML=`<h4><b></b><span></span></h4><canvas width="360" height="360"></canvas><div class="pl"></div><div class="ft"></div>`;document.body.appendChild(p);
+ const cv=p.querySelector('canvas');let dr=false;const pick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.hypot(x,y)<r.width*.2)return;set(P8.id,Math.round((Math.atan2(y,x)*180/Math.PI+90+360)%360));pkDraw()};
+ cv.addEventListener('pointerdown',e=>{dr=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}pick(e)});cv.addEventListener('pointermove',e=>{if(dr)pick(e)});cv.addEventListener('pointerup',()=>{dr=false;try{userTouch(P8.id)}catch(x){}});
+ p.querySelector('.pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;set(P8.id,+b.dataset.h);try{userTouch(P8.id)}catch(x){}pkDraw()};
+ p.addEventListener('click',e=>e.stopPropagation());return p}
+function pkDraw(){const p=pk8(),id=P8.id,f=HUE8[id],cv=p.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,c=W/2,r1=W*.48,r2=W*.33,h=+V[id];x.clearRect(0,0,W,W);
+ for(let a=0;a<360;a+=1){x.beginPath();x.strokeStyle=css3(f(a));x.lineWidth=r1-r2;x.arc(c,c,(r1+r2)/2,(a-90.7)*Math.PI/180,(a-89)*Math.PI/180);x.stroke()}
+ const an=(h-90)*Math.PI/180,px=c+Math.cos(an)*(r1+r2)/2,py=c+Math.sin(an)*(r1+r2)/2;x.lineWidth=5;x.strokeStyle='#fff';x.beginPath();x.arc(px,py,17,0,7);x.stroke();x.lineWidth=3;x.strokeStyle='#000';x.beginPath();x.arc(px,py,21,0,7);x.stroke();
+ x.fillStyle=css3(f(h));x.beginPath();x.arc(c,c,r2*.74,0,7);x.fill();
+ const other=id=='hA'?V.hB:id=='hB'?V.hA:null;if(other!=null){const oa=(other-90)*Math.PI/180;x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(c+Math.cos(oa)*(r2-12),c+Math.sin(oa)*(r2-12),6,0,7);x.fill()}
+ p.querySelector('h4 b').textContent=HLAB8[id];p.querySelector('h4 span').textContent=Math.round(h)+'°';
+ const list=id=='cmh'&&typeof SW7!='undefined'?SW7.map(s=>[s[0],s[1]]):[['Rojo',0],['Coral',14],['Ámbar',40],['Oro',50],['Lima',80],['Esmeralda',150],['Turquesa',175],['Celeste',205],['Zafiro',235],['Violeta',275],['Magenta',315],['Rubí',345]];
+ const pl=p.querySelector('.pl'),sig=id+list.length;if(pl._s!==sig){pl._s=sig;pl.innerHTML=list.map(s=>`<button data-h="${s[1]}" title="${s[0]}" aria-label="${s[0]}"></button>`).join('')}
+ pl.querySelectorAll('button').forEach(b=>{b.style.background=css3(f(+b.dataset.h));b.classList.toggle('on',Math.abs(+b.dataset.h-h)<1)});
+ p.querySelector('.ft').textContent=other!=null?L('El punto blanco marca el ','The white dot marks ')+(id=='hA'?L('Tono B.','Hue B.'):L('Tono A.','Hue A.'))+L(' Esc cierra.',' Esc closes.'):L('Esc cierra.','Esc closes.')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sw8[data-h8]');const p=$('#pk8');if(b){e.stopPropagation();e.preventDefault();P8.id=b.dataset.h8;const q=pk8(),r=b.getBoundingClientRect();q.style.left=Math.max(8,Math.min(innerWidth-246,r.left-200))+'px';q.style.top=Math.max(8,Math.min(innerHeight-330,r.bottom+8))+'px';q.classList.add('on');pkDraw();return}if(p&&p.classList.contains('on')&&!p.contains(e.target))p.classList.remove('on')},true);
+addEventListener('keydown',e=>{const p=$('#pk8');if(e.key=='Escape'&&p&&p.classList.contains('on')){p.classList.remove('on');e.stopImmediatePropagation()}},true);
+/* --- quién manda --- */
+function boss8(key,ids,on,html,btn,fn){for(const id of ids){const r=rowOf(id);if(r)r.classList.toggle('dim8b',on)}
+ const groups=new Map();for(const id of ids){const r=rowOf(id);if(!r)continue;const g=r.parentElement;if(!groups.has(g))groups.set(g,null);if(r.offsetParent&&!groups.get(g))groups.set(g,r)}
+ for(const[g,first]of groups){let n=g.querySelector('.boss8[data-k="'+key+'"]');if(!on||!first){if(n)n.remove();continue}if(!n){n=document.createElement('div');n.className='boss8';n.dataset.k=key;n.innerHTML=html+(btn?`<button>${btn}</button>`:'');if(btn)n.querySelector('button').onclick=fn;first.before(n)}}}
+function boss8Tick(){try{const h=!!(window.MONO&&MONO.on);boss8('har',['hA','hB','sat','lhue','chs'].concat(Math.round(V.bgm||0)==0?['bg']:[]),h,L('Ahora manda la <b>Armonía</b>: estos tonos no se usan mientras esté encendida.','The <b>Harmony</b> is in charge: these hues are not used while it is on.'),L('Apagar la Armonía','Turn Harmony off'),()=>{MA['Color único']=false;try{modUI()}catch(e){}save()});
+ if(!h||Math.round(V.bgm||0)!=0){const r=rowOf('bg');if(r&&!h)r.classList.remove('dim8b')}
+ const w=(E.owm||0)>0;boss8('ola',['lcn','lcr','lco','cts'],w,L('Ahora manda la <b>Ola de color</b>: ella decide cuántas celdas se encienden y su estela.','The <b>Colour wave</b> is in charge: it decides how many tiles light up and their trail.'),L('Apagar la ola','Turn the wave off'),()=>{set('owm',0);try{userTouch('owm')}catch(e){}})}catch(e){}}
+setInterval(boss8Tick,400);
+/* --- mapa de la línea brillante --- */
+function lineMap(){const r=rowOf('lp');if(!r||!r.offsetParent)return;let c=r.parentElement.querySelector('canvas.lm8');if(!c){c=document.createElement('canvas');c.className='map8 lm8';c.width=560;c.height=230;c.setAttribute('aria-label',L('Mapa de la línea brillante visto desde arriba','Glowing line map seen from above'));r.before(c)}
+ const x=c.getContext('2d'),W=c.width,H=c.height,m=26,on=Math.round(E.lor??V.lor)>.5,lp=E.lp??V.lp,ext=E.lext??V.lext;x.clearRect(0,0,W,H);x.strokeStyle='#1d2328';x.lineWidth=1;
+ for(let i=0;i<=16;i++){const q=m+i*(W-2*m)/16;x.beginPath();x.moveTo(q,m);x.lineTo(q,H-m);x.stroke()}for(let j=0;j<=6;j++){const q=m+j*(H-2*m)/6;x.beginPath();x.moveTo(m,q);x.lineTo(W-m,q);x.stroke()}
+ x.fillStyle='#71828c';x.font='500 17px Geist, system-ui, sans-serif';x.textAlign='left';x.fillText(L('graves','bass'),m,H-6);x.textAlign='right';x.fillText(L('agudos','treble'),W-m,H-6);x.textAlign='left';x.fillText(L('↓ ahora','↓ now'),4,H-m+4);x.fillText(L('↑ pasado','↑ past'),4,m-8);
+ const col=css3(window.MONO&&MONO.on?MONO.lc:hsl(V.lhue,100,68));x.save();x.beginPath();x.rect(m,m,W-2*m,H-2*m);x.clip();x.shadowColor=col;x.shadowBlur=14;x.strokeStyle=col;x.lineWidth=5;x.beginPath();
+ if(!on){const y=H-m-lp*(H-2*m),hw=(W-2*m)/2*ext;x.moveTo(W/2-hw,y);x.lineTo(W/2+hw,y)}else{const X=m+lp*(W-2*m),hh=(H-2*m)/2*ext;x.moveTo(X,H/2-hh);x.lineTo(X,H/2+hh)}x.stroke();x.restore()}
+/* --- mapa de la zona del glitch --- */
+function zoneMap(){const r=rowOf('gzp');if(!r||!r.offsetParent)return;const anchor=rowOf('gzo')||r;let c=r.parentElement.querySelector('canvas.zm8');if(!c){c=document.createElement('canvas');c.className='map8 zm8';c.width=320;c.height=180;c.setAttribute('aria-label',L('Dónde actúa el glitch en la pantalla','Where the glitch acts on screen'));anchor.before(c)}
+ const x=c.getContext('2d'),W=c.width,H=c.height,img=x.createImageData(64,36),gz=Math.round(E.gzo||0),w=[0,1,2,3].map(q=>q==gz?1:0),zp=E.gzp??.5,zb=1,zr=1,inv=ZOPT.inv?1:0,a=16/9,mov=Math.round(E.gzm||0)>0;let ph=0;try{const k=kcClock();ph=mov?((k.el/(k.per*(Math.round(E.gzm)==2?16:4)))%1):0}catch(e){}const zph=(E.gzp??.5)/7+ph*2/7,zf=.03;
+ const ss=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};
+ for(let j=0;j<36;j++)for(let i=0;i<64;i++){const u=(i+.5)/64,v=(j+.5)/36;let mm=w[0]+w[1]*ss(zp-zf,zp+zf,u);const bx=((u*7-zph*7)%1+1)%1,hw=.25*zb,ew=zf*7;mm+=w[2]*(1-ss(hw-ew,hw+ew,Math.abs(bx-.5)))*(zb>.04?1:zb/.04);const rr=zr*(.18+.42*zp),d=Math.hypot((u-.5)*a,v-.5);mm+=w[3]*(1-ss(rr-zf*a,rr+zf*a,d))*(zr>.001?1:0);mm=Math.max(0,Math.min(1,mm));mm=mm+(1-2*mm)*inv;
+  const k=(j*64+i)*4;img.data[k]=12+mm*(255-12)*.85;img.data[k+1]=14+mm*(90-14);img.data[k+2]=18+mm*(138-18);img.data[k+3]=255}
+ const t=document.createElement('canvas');t.width=64;t.height=36;t.getContext('2d').putImageData(img,0,0);x.imageSmoothingEnabled=true;x.drawImage(t,0,0,W,H);
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-24,W,24);x.fillStyle='#dfe3e6';x.font='500 13px Geist, system-ui, sans-serif';x.fillText(L('La zona clara es donde actúa el glitch','The light area is where the glitch acts'),8,H-8)}
+/* --- espectro de Frecuencias --- */
+function specMap(){const r=rowOf('lo');if(!r||!r.offsetParent)return;let c=r.parentElement.querySelector('canvas.sp8');if(!c){c=document.createElement('canvas');c.className='map8 sp8';c.width=560;c.height=170;c.setAttribute('aria-label',L('Espectro con la banda elegida','Spectrum with the chosen band'));r.before(c)}
+ const x=c.getContext('2d'),W=c.width,H=c.height,B=22;x.fillStyle='#07090b';x.fillRect(0,0,W,H);const lo=+V.lo,hi=+V.hi,a=lo/100*W,b=hi/100*W;x.fillStyle='rgba(79,209,232,.09)';x.fillRect(a,0,b-a,H-B);
+ const N=96,live=typeof data!='undefined'&&data&&data.length;for(let k=0;k<N;k++){const u=(k+.5)/N,f=20*Math.pow(1000,u),bin=live?Math.min(data.length-1,Math.round(f/((sr||44100)/2)*data.length)):0,v=live?data[bin]/255:.04,X=k*W/N,h=v*(H-B-6),inb=u*100>=lo&&u*100<=hi;x.fillStyle=inb?'#4fd1e8':'#2b343a';x.fillRect(X+1,H-B-h,W/N-2,h)}
+ x.strokeStyle='#4fd1e8';x.lineWidth=2;for(const q of[a,b]){x.beginPath();x.moveTo(q,0);x.lineTo(q,H-B);x.stroke()}
+ x.fillStyle='#71828c';x.font='500 14px "Geist Mono", monospace';[[0,'20 Hz'],[1/3,'200 Hz'],[2/3,'2 kHz'],[1,'20 kHz']].forEach(([u,s])=>{x.textAlign=u==0?'left':u==1?'right':'center';x.fillText(s,u*W,H-5)});x.textAlign='left'}
+setInterval(()=>{try{lineMap()}catch(e){}try{zoneMap()}catch(e){}try{specMap()}catch(e){}try{const r=rowOf('hA');if(r&&r.offsetParent)grad8()}catch(e){}},120);
+/* --- orientación de la línea y forma de onda como botones; fuera el duplicado de la transición --- */
+function seg8(){try{if(typeof segRow=='function'){segRow('lor',[L('Cruza las frecuencias','Across frequencies'),L('Sigue el tiempo','Along time')]);segRow('rshp',['Golpe','Onda','Rampa','Escalón']);
+ const d=document.querySelector('.seg2[data-id="rshp"]');if(d&&!d._ic){d._ic=1;const P=['M2 16 L2 3 Q8 3 12 12 Q15 16 22 16 L22 3 Q28 3 32 12 Q35 16 42 16','M2 9 Q7 1 12 9 T22 9 T32 9 T42 9','M2 16 L22 3 L22 16 L42 3','M2 16 L2 4 L12 4 L12 16 L22 16 L22 4 L32 4 L32 16 L42 16'];d.querySelectorAll('button').forEach((b,k)=>{b.insertAdjacentHTML('afterbegin',`<svg width="40" height="16" viewBox="0 0 44 18" aria-hidden="true"><path d="${P[k]}"/></svg>`)})}}
+ const t=rowOf('tsp');if(t)t.style.display='none';for(const id of VF8)vfmt(id)}catch(e){}}
+seg8();setTimeout(seg8,1500);
 
 </script>
 </body></html>
