@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.26</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.27</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.26</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.27</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -975,7 +975,7 @@ CU('res',w,h);CU('zc',d.zc);CU('zr',d.zr);CU('fs',d.fs);CU('cK',d.cK);CU('R',d.R
 /* ===== Listas de reproducción ===== */
 const PL={name:'',items:[],ci:null,ord:[],mode:'seq',loop:'none',chg:false,dirs:[],started:false},AUD=/\.(mp3|wav|aiff?|m4a|aac|ogg|oga|opus|flac|mp4|webm)$/i;
 let PLS={};try{PLS=JSON.parse(localStorage.getItem('bviz_pls')||'{}')}catch(e){}try{const o=JSON.parse(localStorage.getItem('bviz_plo')||'{}');if(o.mode)PL.mode=o.mode;if(o.loop)PL.loop=o.loop;PL.chg=!!o.chg}catch(e){}
-$('#au').insertAdjacentHTML('afterend','<div class="sub" style="margin-top:8px">Lista de reproducción</div><div class="s"><select id="pls" style="flex:1;max-width:none" title="Listas guardadas"></select><button id="plx" title="Borrar la lista guardada">✕</button></div><div class="s"><input id="pln" placeholder="Nombre de la lista" style="flex:1;min-width:0;background:var(--bt);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:3px;font:inherit"><button id="plg">Guardar</button><button id="plnw" title="Empezar una lista vacía">Nueva</button></div><div class="row" style="margin-top:0"><button id="pla" title="Añadir archivos de audio">+ Canciones</button><button id="pld" title="Añadir todas las canciones de una carpeta">+ Carpeta</button><button id="plr" style="display:none" title="Permite al navegador volver a abrir las canciones guardadas">Reconectar canciones</button><button id="plu" style="display:none" title="Elige la carpeta donde están las canciones pendientes">Ubicar canciones</button></div><div class="row" style="align-items:center"><button id="plp" title="Anterior">⏮</button><button id="plnx" title="Siguiente">⏭</button><select id="plm"><option value="seq">En orden</option><option value="rnd">Aleatorio</option></select><select id="pllp"><option value="none">Sin bucle</option><option value="one">Bucle de canción</option><option value="all">Bucle de lista</option></select></div><label style="display:block;color:var(--mu);font-size:11px;margin-top:4px"><input type="checkbox" id="plc"> Cambiar de preset en cada canción (usa el modo de «Cambio automático»)</label><div id="plv" class="pl"></div><input type="file" id="plf" multiple accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4,.m4a,.flac,.ogg" hidden><input type="file" id="pldf" webkitdirectory multiple hidden>');
+$('#au').insertAdjacentHTML('afterend','<div class="sub" style="margin-top:8px">Lista de reproducción</div><div class="s"><select id="pls" style="flex:1;max-width:none" title="Listas guardadas"></select><button id="plx" title="Borrar la lista guardada">✕</button></div><div class="s"><input id="pln" placeholder="Nombre de la lista" style="flex:1;min-width:0;background:var(--bt);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:3px;font:inherit"><button id="plg">Guardar</button><button id="plnw" title="Empezar una lista vacía">Nueva</button></div><div class="row" style="margin-top:0"><button id="pla" title="Añadir archivos de audio">+ Canciones</button><button id="pld" title="Añadir todas las canciones de una carpeta">+ Carpeta</button><button id="plr" style="display:none" title="Permite al navegador volver a abrir las canciones guardadas">Reconectar canciones</button><button id="plu" style="display:none" title="Elige la carpeta donde están las canciones pendientes">Ubicar canciones</button></div><div class="row" style="align-items:center"><button id="plp" title="Anterior">⏮</button><button id="plnx" title="Siguiente">⏭</button><select id="plm"><option value="seq">En orden</option><option value="rnd">Aleatorio</option></select><select id="pllp"><option value="none">Sin bucle</option><option value="one">Bucle de canción</option><option value="all">Bucle de lista</option></select></div><label style="display:block;color:var(--mu);font-size:11px;margin-top:4px"><input type="checkbox" id="plc"> Con el Piloto encendido, cambiar también de preset en cada canción</label><div id="plv" class="pl"></div><input type="file" id="plf" multiple accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4,.m4a,.flac,.ogg" hidden><input type="file" id="pldf" webkitdirectory multiple hidden>');
 function plPersist(){try{localStorage.setItem('bviz_pls',JSON.stringify(PLS))}catch(e){}pushDB()}
 function plOpts(){try{localStorage.setItem('bviz_plo',JSON.stringify({mode:PL.mode,loop:PL.loop,chg:PL.chg}))}catch(e){}}
 function plSel(){const s=$('#pls');s.innerHTML='<option value="">'+(PL.name?'— Listas guardadas —':'Lista sin guardar')+'</option>'+Object.keys(PLS).map(n=>`<option>${n.replace(/</g,'&lt;')}</option>`).join('');s.value=PL.name&&PLS[PL.name]?PL.name:''}
@@ -983,7 +983,7 @@ function plIsCur(){return!!PL.ci&&PL.ci.f&&PL.ci.f===au._f}
 function plShuffle(){const a=PL.items.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}const c=PL.items.indexOf(PL.ci);if(c>=0){a.splice(a.indexOf(c),1);a.unshift(c)}PL.ord=a}
 function plOrder(){if(PL.mode=='rnd'){if(PL.ord.length!==PL.items.length)plShuffle();return PL.ord}return PL.items.map((_,i)=>i)}
 function plNextIdx(dir){const o=plOrder(),n=o.length;if(!n)return null;let p=o.indexOf(PL.items.indexOf(PL.ci));for(let k=0;k<n;k++){p+=dir;if(p>=n){if(PL.loop!='all')return null;if(PL.mode=='rnd'){PL.ci=null;plShuffle();return plOrder().find(i=>PL.items[i].f)??null}p=0}if(p<0){if(PL.loop!='all')return null;p=n-1}if(PL.items[o[p]].f)return o[p]}return null}
-function plPlay(i){const it=PL.items[i];if(!it)return;if(!it.f){$('#sm').textContent='«'+it.n+'» está pendiente: usa «Reconectar» o «Ubicar canciones».';return}const first=!PL.started;PL.ci=it;PL.started=true;load(it.f).then(()=>{au.loop=LOOP1||PL.loop=='one'});au.loop=LOOP1||PL.loop=='one';if(PL.chg&&!first)autoFire();plRender()}
+function plPlay(i){const it=PL.items[i];if(!it)return;if(!it.f){$('#sm').textContent='«'+it.n+'» está pendiente: usa «Reconectar» o «Ubicar canciones».';return}const first=!PL.started;PL.ci=it;PL.started=true;load(it.f).then(()=>{au.loop=LOOP1||PL.loop=='one'});au.loop=LOOP1||PL.loop=='one';if(PL.chg&&!first&&AUTO.on)autoFire();plRender()}
 function plEnded(){if(!plIsCur())return false;const n=plNextIdx(1);if(n==null)return false;plPlay(n);return true}
 function plStep(d){const has=plHasList(),cur=plIsCur(),loaded=!!(au&&au.src);
  if(d<0){ if(loaded&&au.currentTime>3){trRestart();return}
@@ -1231,7 +1231,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.26 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.27 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3567,7 +3567,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.26',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.27',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4887,6 +4887,44 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* pistas que faltaban en inglés */
 Object.assign(I18D,{'Clic derecho: asignar a MIDI o tecla':'Right-click: assign to MIDI or a key','Asignado:':'Assigned:'});
 try{I18P.push([/^Asignado: (.+)$/,'Assigned: $1'])}catch(e){}
+
+
+/* ────────── 0.6.27 · panel derecho sin saltos · el Piloto apagado no toca nada al cambiar de canción · la cámara libre se mueve con el ratón ────────── */
+/* 1 · la caja de abajo del panel derecho tiene alto fijo: si cambia su texto, la lista de controles no se mueve */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cbx8{flex:none;box-sizing:border-box;height:122px;overflow:hidden;display:flex;flex-direction:column}
+#cbx8>#cinfo{height:auto!important;flex:none;overflow:hidden}
+#cbx8>#csiw{flex:none;overflow:hidden}
+#cbx8 #csiwt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#cbx8>#csimon{margin-top:auto!important;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0}
+#csib{overflow-anchor:none}
+@media(max-height:800px){#cbx8{height:100px;padding:6px 8px}#cbx8 #csiwt{-webkit-line-clamp:2}}
+</style>`);
+try{const L0=document.querySelector('label #plc');if(L0&&L0.parentElement){const t=L0.parentElement.lastChild;if(t&&t.nodeType==3)t.textContent=' '+L('Con el Piloto encendido, cambiar también de preset en cada canción','With the Autopilot on, also change preset on every song')}}catch(e){}
+/* 2 · red de seguridad: sin Piloto, nada automático se lanza por terminar o cambiar de canción */
+{const o=plPlay;plPlay=function(){const a=AUTO.on;let r;if(!a){const f=autoFire;autoFire=function(){};try{r=o.apply(this,arguments)}finally{autoFire=f}}else r=o.apply(this,arguments);return r}}
+/* 3 · cámara libre: arrastrar, la rueda y el doble clic mueven la propia cámara libre (no la pasan a manual ni a orbital) */
+(function(){const cv=document.getElementById('c');if(!cv)return;
+ const free=()=>!VIEW&&camMod()=='Cámara libre';let fd=null;
+ const wrap=v=>((v+180)%360+360)%360-180;
+ const pxs=()=>{const fl=(E.flen||35)/12,d=(E.fkeep??1)>=.5?5*fl/3.1:5;return 2/Math.max(1,Math.min(cv.clientWidth,cv.clientHeight))*d/(fl*(E.fzm||1))};
+ /* los controles avanzan de a 1° o 0,01: se acumula el valor exacto para que los movimientos lentos también cuenten */
+ const A={};const add=(id,d,w)=>{const a=A[id];let v=(a&&a.s===V[id]?a.v:(V[id]??meta[id].df))+d;if(w)v=wrap(v);else v=Math.max(meta[id].mn,Math.min(meta[id].mx,v));set(id,v);A[id]={v,s:V[id]}};
+ const rot=(dx,dy)=>{add('fyaw',dx*.46,true);add('fpit',dy*.46)};
+ const pan=(dx,dy)=>{const s=pxs();add('fx',-dx*s);add('fy',dy*s)};
+ const zoom=a=>add('fz',-a*2.5);
+ cv.addEventListener('pointerdown',e=>{if(!free())return;const mid=e.button===1||(e.button===0&&e.altKey);if(!(mid||(e.button===0&&!e.ctrlKey&&!e.metaKey)))return;e.stopImmediatePropagation();if(mid)e.preventDefault();fd={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pend:!mid,pid:e.pointerId};if(mid){try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.style.cursor='grabbing'}},true);
+ cv.addEventListener('pointermove',e=>{if(!fd)return;e.stopImmediatePropagation();if(fd.pend){if(Math.hypot(e.clientX-fd.x0,e.clientY-fd.y0)<5)return;fd.pend=false;fd.x=e.clientX;fd.y=e.clientY;try{navUsed()}catch(x){}try{cv.setPointerCapture(fd.pid)}catch(x){}cv.style.cursor='grabbing';return}
+  const dx=e.clientX-fd.x,dy=e.clientY-fd.y;fd.x=e.clientX;fd.y=e.clientY;if(e.shiftKey)pan(dx,dy);else if(e.ctrlKey||e.metaKey)zoom(dy*.01);else rot(dx,dy)},true);
+ const end=e=>{if(!fd)return;fd=null;cv.style.cursor=''},endC=e=>{if(fd)e.stopImmediatePropagation();end(e)};
+ cv.addEventListener('pointerup',endC,true);cv.addEventListener('pointercancel',endC,true);
+ cv.addEventListener('wheel',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?400:1,dx=e.deltaX*m,dy=e.deltaY*m;
+  if(e.ctrlKey){zoom(dy*.01);return}const mouse=NAVD==='mouse'||(NAVD==='auto'&&isWheel(e));
+  if(mouse){if(e.shiftKey)pan(-dx*.5,-dy*.5);else zoom(dy*.0015)}else{if(e.shiftKey)pan(-dx,-dy);else rot(-dx,-dy)}},{passive:false,capture:true});
+ cv.addEventListener('gesturestart',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();cv._gs=e.scale||1},true);
+ cv.addEventListener('gesturechange',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();if(e.scale){zoom(Math.log((cv._gs||1)/e.scale));cv._gs=e.scale}},true);
+ cv.addEventListener('dblclick',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();try{undoPush('Encuadrar la cámara libre')}catch(x){}UNQ=true;try{set('fx',0);set('fy',0);set('fz',0)}finally{UNQ=false}},true);
+})();
 
 </script>
 </body></html>
