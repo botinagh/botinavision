@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.24</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.25</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.24</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.25</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -1231,7 +1231,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.24 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.25 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3567,7 +3567,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.24',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.25',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4770,6 +4770,75 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 try{const n=$('#csvn');if(n){n.placeholder=L('Nombre','Name');n.title=L('Nombre del preset','Preset name')}}catch(e){}
 try{const q=$('#csq');if(q){q.placeholder=L('Buscar…','Search…');q.title=L('Buscar un control, un canal, una acción o un preset (Ctrl+K)','Search a control, channel, action or preset (Ctrl+K)')}}catch(e){}
 setTimeout(()=>{try{pqBuild();dkBuild();consUI()}catch(e){console.warn(e)}},300);
+
+/* ────────── 0.6.25 · la Armonía viaja con el preset · Restablecer o empezar de cero · borrar y ocultar presets ────────── */
+
+/* ===== 1 · Armonía dentro del preset ===== */
+var ARM8='Color único';
+/* al cargar: los valores de la Armonía vienen del preset (los generados siguen como antes: decide el generador) */
+{const o=keepTV;keepTV=function(tv,tm){const src=NEXT&&!NEXT.gen&&NEXT.tv?NEXT:null;o(tv,tm);
+ if(src)for(const id of MI[ARM8]||[]){if(typeof src.tv[id]=='number')tv[id]=src.tv[id];const q=src.tm&&src.tm[id];tm[id]={s:q?q.s:0,a:q?q.a:0}}}}
+/* encendida o apagada también viaja: de fábrica = apagada; los tuyos guardan su estado (los antiguos, sin dato, no la tocan) */
+function armOf(id){if(!id)return undefined;if(id[0]=='b')return false;const p=presetObj(id);return p&&typeof p.arm=='boolean'?p.arm:undefined}
+{const o=prep;prep=function(id,g){const r=o.apply(this,arguments);try{if(NEXT&&id&&NEXT.id===id&&NEXT.arm===undefined)NEXT.arm=armOf(id)}catch(e){}return r}}
+{const o=launch;launch=function(manual){const a=NEXT&&typeof NEXT.arm=='boolean'?NEXT.arm:undefined;const r=o.apply(this,arguments);
+ if(a!==undefined&&(MA[ARM8]===true)!==a){MA[ARM8]=a;try{modUI()}catch(e){}try{save()}catch(e){}}return r}}
+/* al guardar: queda guardado si la Armonía está encendida */
+{const b=$('#pg');if(b){const o=b.onclick;b.onclick=function(){const n=($('#pn')||{}).value;const r=o&&o.apply(this,arguments);try{const k=(n||'').trim();if(k&&UP[k]){UP[k].arm=MA[ARM8]===true;localStorage.setItem('bviz_pre',JSON.stringify(UP));pushDB()}}catch(e){}return r}}}
+/* encender o apagar la Armonía nunca es un salto: los colores se funden durante la transición */
+var HW8={w:MA[ARM8]===true?1:0,t:0};
+{const o=monoPost;monoPost=function(){const want=MA[ARM8]===true,now=performance.now(),dt=Math.min(.1,Math.max(0,(now-(HW8.t||now))/1000));HW8.t=now;
+ const dur=TR&&TR.dur?Math.max(.4,TR.dur/1000*.9):.7;HW8.w=Math.max(0,Math.min(1,HW8.w+(want?1:-1)*dt/dur));
+ if(HW8.w<=0||HW8.w>=1){return o.apply(this,arguments)}
+ const keep=MA[ARM8];MA[ARM8]=true;try{o.apply(this,arguments)}finally{MA[ARM8]=keep}
+ const w=HW8.w*HW8.w*(3-2*HW8.w),V=E,off={bg:hsl(V.hA,60,V.bg),cA:hsl(V.hA,V.sat,55),cB:hsl(V.hB,V.sat*.9,70),c1:hsl(V.hA+V.chs,100,68),c2:hsl(V.hB+V.chs,100,68),c3:hsl(V.hA+V.chs,100,68),lc:hsl(V.lhue,100,68)};
+ for(const k in off){const h=MONO[k];if(!h)continue;MONO[k]=off[k].map((v,j)=>v+(h[j]-v)*w)}MONO.on=true}}
+
+/* «Volver al preset activo» también devuelve su Armonía */
+{const o=mCenter;mCenter=function(){const pid=NOW&&NOW.id,btv=NOW&&NOW.tv?NOW.tv:(pid&&presetObj(pid)?tvOf(presetObj(pid)).tv:null);const r=o.apply(this,arguments);
+ try{if(btv){for(const id of MI[ARM8]||[]){if(typeof btv[id]!='number')continue;if(TR&&TR.tv)TR.tv[id]=btv[id];else V[id]=btv[id]}if(!TR)syncAll()}const a=armOf(pid);if(a!==undefined&&(MA[ARM8]===true)!==a){MA[ARM8]=a;try{modUI()}catch(e){}}}catch(e){}return r}}
+/* ===== 2 · Restablecer: volver al preset activo o empezar de cero ===== */
+function rstZero(){try{rstClose()}catch(e){}undoPush(L('Empezar de cero','Start from scratch'));
+ const skip=new Set([...(MI['Transición entre presets']||[]),...(MI['Fuentes de modulación: qué frecuencias escucha cada una']||[]),'tsp','rbpm']),MXL=MI['Mezclador de capas']||[],tv={},tm={};
+ for(const id in meta){if(skip.has(id)||(typeof idLocked=='function'&&idLocked(id))){tv[id]=V[id];continue}tv[id]=XM.includes(id)?.5:MXL.includes(id)?1:meta[id].df}
+ for(const id in M){tm[id]=(skip.has(id)||(typeof idLocked=='function'&&idLocked(id)))?{s:M[id].s,a:M[id].a}:{s:0,a:0}}
+ for(const k in TP)if(!(typeof idLocked=='function'&&idLocked(k)))delete TP[k];TPVER++;try{tpUI.v=''}catch(e){}
+ const keepN=NEXT;if(keepN&&!keepN.org)QUEUE=keepN;NEXT={id:null,name:L('valores iniciales','initial values'),tv,tm,rst:1,arm:false};launch(false);try{consUI()}catch(e){}save();
+ note(L('Empezando de cero: todo vuelve a los valores iniciales con la transición. Lo excluido se respeta. Ctrl+Z deshace.','Starting from scratch: everything goes back to the initial values with the transition. Excluded controls are kept. Ctrl+Z undoes.'))}
+{const o=rstAsk;rstAsk=function(){const was=!!RSTA;o.apply(this,arguments);if(was)return;try{const m=$('#rstp');if(!m)return;const t=m.querySelector('.t'),d=m.querySelector('.d'),y=$('#rsty');
+ if(t)t.textContent=L('¿Qué quieres restablecer?','What do you want to reset?');if(d)d.innerHTML=L('<b>Volver al preset activo</b> deshace lo que cambiaste desde que lo cargaste. <b>Empezar de cero</b> lleva todo a los valores iniciales, con la Armonía apagada y la línea como línea. Lo excluido se respeta.','<b>Back to the active preset</b> undoes what you changed since you loaded it. <b>Start from scratch</b> takes everything to the initial values, with Harmony off and the line as a line. Excluded controls are kept.');
+ if(y){y.textContent=L('Volver al preset activo','Back to the active preset');const z=document.createElement('button');z.id='rst0';z.className=y.className;z.textContent=L('Empezar de cero','Start from scratch');z.onclick=rstZero;y.after(z)}
+ if(RSTA){clearTimeout(RSTA.t);RSTA.t=setTimeout(rstClose,9000)}const r=$('#cctr').getBoundingClientRect();m.style.top=Math.max(6,r.top-m.offsetHeight-8)+'px'}catch(e){}}}
+try{ACTN.rst0=L('Empezar de cero (valores iniciales)','Start from scratch (initial values)')}catch(e){}
+{const o=typeof runAction=='function'?runAction:null;if(o)runAction=function(id,...r){if(id==='rst0'){rstZero();return}return o(id,...r)}}
+
+/* ===== 3 · borrar tus presets (con deshacer de verdad) y ocultar los de fábrica ===== */
+var HID8=new Set();try{HID8=new Set(JSON.parse(localStorage.getItem('bviz_hid8')||'[]'))}catch(e){}
+function hidSave(){try{localStorage.setItem('bviz_hid8',JSON.stringify([...HID8]))}catch(e){}}
+{const o=presetList;presetList=function(){return o.apply(this,arguments).filter(id=>!HID8.has(id))}}
+function pSnap(lab){undoPush(lab);try{const s=UND[UND.length-1];s.up=JSON.stringify(UP);s.hid=[...HID8]}catch(e){}}
+{const o=undo;undo=function(){const s=UND&&UND.length?UND[UND.length-1]:null;const r=o.apply(this,arguments);try{if(s&&s.up!=null){const was=JSON.stringify(UP);UP=JSON.parse(s.up);HID8=new Set(s.hid||[]);hidSave();if(was!==s.up){localStorage.setItem('bviz_pre',JSON.stringify(UP));pushDB();plist('')}CPSIG='';try{SR.items=null}catch(e){}consPresets()}}catch(e){}return r}}
+function pDel(id){const n=id.slice(2);pSnap(L('Borrar «','Delete “')+n+L('»','”'));delete UP[n];for(const q in PK)if(PK[q]==id)delete PK[q];for(const q in PM)if(PM[q]==id)delete PM[q];try{kstore()}catch(e){}
+ try{localStorage.setItem('bviz_pre',JSON.stringify(UP))}catch(e){}pushDB();try{plist('')}catch(e){}if(NEXT&&NEXT.id===id)NEXT=null;CPSIG='';try{SR.items=null}catch(e){}consPresets();try{consUI()}catch(e){}
+ note(L('«'+n+'» borrado. Ctrl+Z lo recupera.','“'+n+'” deleted. Ctrl+Z brings it back.'))}
+function pHide(id){pSnap(L('Ocultar «','Hide “')+id.slice(2)+L('»','”'));HID8.add(id);hidSave();CPSIG='';try{SR.items=null}catch(e){}consPresets();note(L('«'+id.slice(2)+'» oculto de la lista. Ctrl+Z o «mostrar ocultos» lo traen de vuelta.','“'+id.slice(2)+'” hidden from the list. Ctrl+Z or “show hidden” brings it back.'))}
+pMenu=function(id,el){const o=$('#cpm');if(o)o.remove();const m=document.createElement('div');m.id='cpm';
+ const it=[[L('Preparar como siguiente','Cue as next'),L('clic','click'),()=>prep(id)],[L('Pasar a él ahora','Go to it now'),L('doble clic','double-click'),()=>{prep(id);launch(false)}],[L('Asignar tecla o MIDI','Assign key or MIDI'),'',()=>{mapMode(true);MAPM.sel={t:'a',id};mapSelUI()}],[L('Poner en una escena','Put in a scene'),L('arrastrar','drag'),()=>scnPut(id)],[L('Sección: ','Section: ')+(ptag(id)||L('ninguna','none')),L('cambiar','change'),()=>setTimeout(()=>tagMenu(id,el),0)]];
+ if(id[0]=='u')it.push([L('Borrar','Delete'),L('Supr · Ctrl+Z deshace','Del · Ctrl+Z undoes'),()=>pDel(id),'del']);else it.push([L('Ocultar de la lista','Hide from the list'),L('de fábrica · Ctrl+Z deshace','built-in · Ctrl+Z undoes'),()=>pHide(id),'del']);
+ m.innerHTML=`<div style="font-size:12px;font-weight:600;padding:4px 8px 6px;border-bottom:1px solid #22303a;margin-bottom:3px">${hx(id.slice(2))}</div>`+it.map((x,i)=>`<button data-i="${i}"${x[3]?' class="del8"':''}>${x[0]}<span>${x[1]}</span></button>`).join('');
+ const r=el.getBoundingClientRect(),pr=$('#csl').getBoundingClientRect();m.style.left=(r.left-pr.left)+'px';m.style.top=(r.bottom-pr.top+4)+'px';$('#csl').appendChild(m);m.querySelectorAll('button').forEach(b=>b.onclick=()=>{it[+b.dataset.i][2]();m.remove()})};
+/* tecla Supr sobre una miniatura con el foco: borrar (los tuyos) u ocultar (los de fábrica) */
+addEventListener('keydown',e=>{if(e.key!=='Delete')return;const t=document.activeElement;if(!t||!t.classList||!t.classList.contains('ptile'))return;e.preventDefault();e.stopImmediatePropagation();const id=t.dataset.id;if(id[0]=='u')pDel(id);else pHide(id)},true);
+/* contador con «mostrar ocultos» */
+{const o=consPresets;consPresets=function(){const r=o.apply(this,arguments);try{const c=$('#pqc8');if(c){let h=c.nextElementSibling;if(!h||!h.classList.contains('hd8')){h=document.createElement('button');h.className='hd8';c.after(h);h.onclick=()=>{pSnap(L('Mostrar ocultos','Show hidden'));HID8.clear();hidSave();CPSIG='';consPresets();note(L('Los presets de fábrica ocultos vuelven a la lista.','The hidden built-in presets are back in the list.'))}}
+ h.style.display=HID8.size?'':'none';h.textContent=L('mostrar ','show ')+HID8.size+(HID8.size==1?L(' oculto',' hidden'):L(' ocultos',' hidden'));h.title=L('Volver a mostrar los presets de fábrica que ocultaste','Show again the built-in presets you hid')}}catch(e){}return r}}
+/* el ☆ de «Últimos generados» guarda también si la Armonía está encendida */
+{const o=gpRender;gpRender=function(){o.apply(this,arguments);try{document.querySelectorAll('#cgp .sv8').forEach(b=>{const f=b.onclick;b.onclick=e=>{const g=GENH[+b.dataset.sv];const had=g&&!!UP[g.name];f(e);if(g&&!had&&UP[g.name]){UP[g.name].arm=MA[ARM8]===true;try{localStorage.setItem('bviz_pre',JSON.stringify(UP))}catch(x){}}}})}catch(e){}}}
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cpm button.del8{color:#ff9b8f!important}
+.hd8{font:500 10.5px var(--bvm,ui-monospace,monospace)!important;color:#8fa0ad!important;background:none!important;border:0!important;padding:0 2px!important;text-decoration:underline;cursor:pointer;white-space:nowrap}
+#rstp #rst0{margin-left:6px}
+</style>`);
 
 </script>
 </body></html>
