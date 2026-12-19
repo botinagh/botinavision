@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.23</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.24</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.23</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.24</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -312,7 +312,7 @@ const C=[['Controles maestros'],['xen','Ganancia',0,1,.5,.01],['xve','Órbita',0
 ['Fondo'],['bgm','Modo del fondo',0,3,0,1],['bgh','Tono del fondo',0,360,30,1],['bgl','Claridad del fondo',0,100,18,1],['bgi','Intensidad del fondo',0,1,.7,.01],['bgc','Contraste de la malla',0,2,0,1],
 ['Color'],
 ['hA','Tono A',0,360,265,1],['hB','Tono B',0,360,185,1],['sat','Saturación',0,100,85,1],['br','Brillo',.2,1.8,1,.01],['bg','Fondo clásico',0,30,3,1],['con','Contraste',.3,2.5,1,.01],['ctr','Tratamiento',0,4,0,1],['cab','Aberración cromática',0,1,0,.01],['gam','Gamma',.4,2.5,1,.01],['cmx','Gradiente por altura',.3,4,1.5,.01],['fog','Niebla de profundidad',0,1,.35,.01],['lgt','Iluminación',0,1,.6,.01],['lras','Luz rasante',0,1,0,.01],['lcon','Contraluz',0,1,0,.01],['atmo','Perspectiva atmosférica',0,1,0,.01],['rela','Relieve automático',0,1,0,.01],['rlc','Contraste del relieve',0,1,.6,.01],['hoI','Iridiscencia',0,1,0,.01],['hoE','Extensión de la iridiscencia',.1,1,.45,.01],['hoS','Estilo holográfico',0,2,0,1],['hoP','Pasada de luz',0,1,0,.01],['hoD','Pasada de luz: cada',0,2,1,1],['hoG','Purpurina',0,1,0,.01],['hoO','Iridiscencia y tratamiento',0,1,1,1],
-['Línea brillante'],['lsh','Forma de la línea',0,2,0,1],['lsd','Transformación',0,3,1,1],['lsq','Empieza',0,1,1,1],['lp','Posición de la línea',0,1,.3,.01],['lcx','Posición lateral',0,1,.5,.01],['lor','Orientación',0,1,0,1],['lbr','Brillo',0,3,1.2,.01],['lgl','Resplandor (glow)',0,1,.5,.01],['lth','Grosor',1,60,12,1],['ltr','Estela',0,1,.4,.01],['lhue','Tono de la línea',0,360,50,1],['lext','Extensión',0,1,1,.01],
+['Línea brillante'],['lsh','Forma de la línea',0,2,0,1],['lsd','Transformación',0,3,1,1],['lsq','Empieza',0,1,1,1],['lp','Posición de la línea',0,1,.3,.01],['lcx','Posición lateral',0,1,.5,.01],['lor','Orientación',0,1,0,1],['lbr','Brillo',0,3,1.2,.01],['lgl','Resplandor',0,1,.5,.01],['lth','Grosor',1,60,12,1],['ltr','Estela',0,1,.4,.01],['lhue','Tono de la línea',0,360,50,1],['lext','Extensión',0,1,1,.01],
 ['Celdas'],['ldp','Dispersión en celdas',0,1,0,.01],['ldq','Disolución en celdas',0,1,0,.01],['cbr','Brillo de celdas',0,4,1.6,.01],['cgl','Resplandor de celdas',0,1,.6,.01],['lcz','Dispersión espacial',0,.5,.5,.01],['lcn','Densidad de celdas',0,.5,.15,.01],['lcr','Aleatoriedad',0,1,.5,.01],['lco','Orden de encendido',0,2,0,1],['cts','Estela de celdas',0,1,.4,.01],['owm','Ola de color',0,4,0,1],['owd','Ola: un ciclo dura',0,3,1,1],['owa','Ola: qué se mueve',0,1,0,1],['chs','Desfase de tono de celdas',0,360,180,1],
 ['Trazado (haz)'],{sub:'Movimiento del haz'},['tsrc','Fuente del barrido',0,2,1,1],['tln','Mostrar la línea solo donde pasó el haz',0,1,0,1],['tpos','Posición del barrido',0,1,1,.01],['tdur','Duración del barrido',1,60,8,.5],['tdiv','División del barrido',0,3,1,1],{sub:'Aspecto'},['tmod','Modo',0,1,1,1],['tpath','Trayectoria',0,2,0,1],['tper','Persistencia',0,1,.5,.01],['tgh','Nivel base',0,1,0,.01],{sub:'Punta'},['tbr','Brillo de la punta',0,3,1.5,.01],['tsz','Tamaño de la punta',0,1,.4,.01],
 ['Imagen'],{sub:'Cómo entra en la malla'},['imr','Relieve',0,1,.6,.01],['imc','Color',0,1,.8,.01],['ims','Silueta',0,1,0,.01],['imb','Brillo de la imagen',0,1,0,.01],['ima','Cantidad',0,1,1,.01],['isz','Tamaño de la imagen',.25,1,1,.01],{sub:'Aparición'},['ias','Estilo de aparición',0,4,0,1],['iad','Duración de la aparición',0,3,1,1],['iaq','Aparición: empieza',0,1,1,1],{sub:'Brillo'},['ibm','Brillo: modo',0,2,0,1],['ifc','Color del relleno',0,2,0,1],['iec','Color del borde',0,2,1,1],['ieh','Tono del borde',0,360,300,1],['ith','Umbral del relleno',0,1,.45,.01],['ipl','Late con la música',0,1,.5,.01],{sub:'Movimiento'},['imv','Movimiento de la imagen',0,1,0,1],['imd','Velocidad del viaje',0,4,2,1],
@@ -1231,7 +1231,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.23 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.24 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3567,7 +3567,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.23',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.24',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -3998,6 +3998,8 @@ function geoDef(id,t){if(GEO.test(id)&&(t.d??2)<3){t.d=3;t.sh=1;t.a=+(Math.sign(
   if(meta[id]&&!idLocked(id)){const lo=e<.38?.06:.09,hi=e<.38?.12:.18;r[id]=geoFix(id,{a:+((Math.random()<.3?-1:1)*rr(lo,hi)).toFixed(2),d:3},e)}}
  return r}}
 
+var UI8=[];function ui8(fn,ms){UI8.push({fn,ms:Math.max(50,ms||50),t:0});return UI8.length}
+setInterval(()=>{if(document.hidden)return;const n=performance.now();for(const u of UI8)if(n-u.t>=u.ms){u.t=n;try{u.fn()}catch(e){}}},50);
 /* ────────── 0.6.16 · armonía de color · celdas en paleta · fondos de color ────────── */
 Object.assign(SEG7,{chm:[L('Un tono','One hue'),L('Análoga','Analogous'),L('Opuesto','Opposite'),L('Dividido','Split'),L('Tríada','Triad'),L('Cálido-frío','Warm-cool')],
  cpm:[L('Un color','One color'),L('Paleta','Palette')],bgm:[L('Clásico','Classic'),L('Negro','Black'),L('Armonía','Harmony'),L('Libre','Free')],bgc:['Auto',L('Luz','Light'),L('Silueta','Silhouette')]});
@@ -4051,7 +4053,7 @@ function bgMoment(kind){let per=500;try{per=kcClock().per}catch(e){}const bar=pe
  try{note(kind=='drop'?L('Piloto · drop con fondo de color','Autopilot · drop with a coloured background'):L('Piloto · pausa con fondo de color','Autopilot · break with a coloured background'))}catch(e){}}
 {const o=launch;launch=function(){BGM.tw=0;BGM.until=0;return o.apply(this,arguments)}}
 /* el Piloto: armonía según la energía y momentos de fondo */
-setInterval(()=>{try{if(!AUTO||!AUTO.on||!ENR||!ENR.on)return;const now=performance.now(),cls=ENR.cls??1;let bar=2000;try{bar=kcClock().per*4}catch(e){}
+ui8(()=>{try{if(!AUTO||!AUTO.on||!ENR||!ENR.on)return;const now=performance.now(),cls=ENR.cls??1;let bar=2000;try{bar=kcClock().per*4}catch(e){}
  // armonía
  if(MONO.on&&(V.chp??1)>.5&&!idLocked('chm')){if(HAR.cls<0){HAR.cls=cls;harPick(cls)}else if(cls!==HAR.cls){if(!HAR.cand||HAR.cand.c!==cls)HAR.cand={c:cls,t:now};else if(now-HAR.cand.t>=bar){HAR.cls=cls;HAR.cand=null;if(now-HAR.lt>=bar*8)harPick(cls)}}else HAR.cand=null}
  // fondos de color
@@ -4104,7 +4106,7 @@ function harWheel(cv){const x=cv.getContext('2d'),W=cv.width,cx=W/2,r=W*.39;x.cl
 function bgRows(){try{const m=Math.round(V.bgm??0),row=id=>{const r=$('#i_'+id);return r&&r.closest('.s')&&r.closest('.s').parentElement};
  const rh=row('bgh');if(rh){rh.style.display=m==3?'':'none';const ih=$('#i_bgh');if(ih&&!ih.classList.contains('hue7'))ih.classList.add('hue7')}
  for(const id of['bgl','bgi']){const r=row(id);if(r)r.classList.toggle('dim8',m<2)}}catch(e){}}
-setInterval(bgRows,400);
+ui8(bgRows,400);
 (function(){const st=document.createElement('style');st.textContent=`
 .har8{margin:2px 0 12px}.har8 .sg8{display:flex;border:1px solid #2f363c;border-radius:3px;overflow:hidden;margin:0 0 8px}
 .har8 .sg8 button{all:unset;flex:1;text-align:center;padding:6px 3px;cursor:pointer;color:#b9c7d2;font-size:11.5px;line-height:1.2}.har8 .sg8.sm button{padding:4px 3px;font-size:11px}
@@ -4196,7 +4198,7 @@ function vfmt(id){const e=$('#v_'+id);if(!e)return;const v=+V[id];let t=null,sw=
 const VF8=['hA','hB','lhue','chs','cmh','bgh','sat','bg','fill','tilt','ozm','fzm','lcn','gain','lo','hi','cts','lp','rshp','lor'];
 {const o=show;show=function(id){o(id);if(VF8.includes(id))vfmt(id);if(id=='lor'||id=='rshp'||id=='tln'||id=='imv')seg2Sync();if(id=='hA'||id=='sat'){vfmt('hB');vfmt('chs');vfmt('bg');vfmt('sat');vfmt('hA')}if(id=='hA'||id=='hB'||id=='sat'||id=='cmx')grad8()}}
 function seg2Sync(){document.querySelectorAll('.seg2[data-id]').forEach(d=>{const v=Math.round(V[d.dataset.id]||0);d.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===v))})}
-setInterval(seg2Sync,300);
+ui8(seg2Sync,300);
 /* --- franja del degradado de la malla --- */
 function grad8(){const r=rowOf('hA');if(!r)return;let g=r.parentElement.querySelector('.grd8');if(!g){g=document.createElement('div');g.className='grd8';const l=document.createElement('div');l.className='grl8';l.innerHTML=`<span>${L('valles · Tono A','valleys · Hue A')}</span><span>${L('picos · Tono B','peaks · Hue B')}</span>`;r.before(g);r.before(l);g.title=L('Así se colorea la malla: los valles toman el Tono A y los picos el Tono B; «Gradiente por altura» decide dónde ocurre el cambio.','How the mesh is coloured: valleys take Hue A and peaks Hue B; «Height gradient» decides where the change happens.')}
  const on=window.MONO&&MONO.on,A=css3(on?MONO.cA:hsl(V.hA,V.sat,55)),B=css3(on?MONO.cB:hsl(V.hB,V.sat*.9,70)),st=[];for(let k=0;k<=10;k++){const t=Math.min(1,Math.pow(k/10,1/Math.max(.3,V.cmx||1)*1.2));st.push(`color-mix(in oklab,${A} ${Math.round((1-t)*100)}%,${B})`)}g.style.background=`linear-gradient(90deg,${st.join(',')})`}
@@ -4225,7 +4227,7 @@ function boss8(key,ids,on,html,btn,fn){for(const id of ids){const r=rowOf(id);if
 function boss8Tick(){try{const h=!!(window.MONO&&MONO.on);boss8('har',['hA','hB','sat','lhue','chs'].concat(Math.round(V.bgm||0)==0?['bg']:[]),h,L('Ahora manda la <b>Armonía</b>: estos tonos no se usan mientras esté encendida.','The <b>Harmony</b> is in charge: these hues are not used while it is on.'),L('Apagar la Armonía','Turn Harmony off'),()=>{MA['Color único']=false;try{modUI()}catch(e){}save()});
  if(!h||Math.round(V.bgm||0)!=0){const r=rowOf('bg');if(r&&!h)r.classList.remove('dim8b')}
  const w=(E.owm||0)>0;boss8('ola',['lcn','lcr','lco','cts'],w,L('Ahora manda la <b>Ola de color</b>: ella decide cuántas celdas se encienden y su estela.','The <b>Colour wave</b> is in charge: it decides how many tiles light up and their trail.'),L('Apagar la ola','Turn the wave off'),()=>{set('owm',0);try{userTouch('owm')}catch(e){}})}catch(e){}}
-setInterval(boss8Tick,400);
+ui8(boss8Tick,400);
 /* --- mapa de la línea brillante --- */
 function lineMap(){const r=rowOf('lp');if(!r||!r.offsetParent)return;let c=r.parentElement.querySelector('canvas.lm8');if(!c){c=document.createElement('canvas');c.className='map8 lm8';c.width=560;c.height=230;c.setAttribute('aria-label',L('Mapa de la línea brillante visto desde arriba','Glowing line map seen from above'));r.before(c)}
  const x=c.getContext('2d'),W=c.width,H=c.height,m=26,on=Math.round(E.lor??V.lor)>.5,lp=E.lp??V.lp,ext=E.lext??V.lext;x.clearRect(0,0,W,H);x.strokeStyle='#1d2328';x.lineWidth=1;
@@ -4247,7 +4249,7 @@ function specMap(){const r=rowOf('lo');if(!r||!r.offsetParent)return;let c=r.par
  const N=96,live=typeof data!='undefined'&&data&&data.length;for(let k=0;k<N;k++){const u=(k+.5)/N,f=20*Math.pow(1000,u),bin=live?Math.min(data.length-1,Math.round(f/((sr||44100)/2)*data.length)):0,v=live?data[bin]/255:.04,X=k*W/N,h=v*(H-B-6),inb=u*100>=lo&&u*100<=hi;x.fillStyle=inb?'#4fd1e8':'#2b343a';x.fillRect(X+1,H-B-h,W/N-2,h)}
  x.strokeStyle='#4fd1e8';x.lineWidth=2;for(const q of[a,b]){x.beginPath();x.moveTo(q,0);x.lineTo(q,H-B);x.stroke()}
  x.fillStyle='#71828c';x.font='500 14px "Geist Mono", monospace';[[0,'20 Hz'],[1/3,'200 Hz'],[2/3,'2 kHz'],[1,'20 kHz']].forEach(([u,s])=>{x.textAlign=u==0?'left':u==1?'right':'center';x.fillText(s,u*W,H-5)});x.textAlign='left'}
-setInterval(()=>{try{lineMap()}catch(e){}try{zoneMap()}catch(e){}try{specMap()}catch(e){}try{const r=rowOf('hA');if(r&&r.offsetParent)grad8()}catch(e){}},120);
+ui8(()=>{try{lineMap()}catch(e){}try{zoneMap()}catch(e){}try{specMap()}catch(e){}try{const r=rowOf('hA');if(r&&r.offsetParent)grad8()}catch(e){}},120);
 /* --- orientación de la línea y forma de onda como botones; fuera el duplicado de la transición --- */
 function seg8(){try{if(typeof segRow=='function'){segRow('lor',[L('Cruza las frecuencias','Across frequencies'),L('Sigue el tiempo','Along time')]);segRow('rshp',['Golpe','Onda','Rampa','Escalón']);
  const d=document.querySelector('.seg2[data-id="rshp"]');if(d&&!d._ic){d._ic=1;const P=['M2 16 L2 3 Q8 3 12 12 Q15 16 22 16 L22 3 Q28 3 32 12 Q35 16 42 16','M2 9 Q7 1 12 9 T22 9 T32 9 T42 9','M2 16 L22 3 L22 16 L42 3','M2 16 L2 4 L12 4 L12 16 L22 16 L22 4 L32 4 L32 16 L42 16'];d.querySelectorAll('button').forEach((b,k)=>{b.insertAdjacentHTML('afterbegin',`<svg width="40" height="16" viewBox="0 0 44 18" aria-hidden="true"><path d="${P[k]}"/></svg>`)})}}
@@ -4308,8 +4310,8 @@ if(GOPT.shp===undefined)GOPT.shp=true;if(GOPT.img===undefined)GOPT.img=false;
  if(GOPT.shp){const r=Math.random();t.lsh=r<.6?0:r<.8?1:2;if(t.lsh>0){t.lext=+(.35+Math.random()*.35).toFixed(2);t.lcx=.5}}}}catch(e){}return o(id,g)}}
 {const o=tpPick;tpPick=function(e,mx){const r=o(e,mx)||{};try{if(!r.lext&&meta.lext&&!idLocked('lext')&&Math.random()<((V.lsh||0)>0?.5:.25)){r.lext={a:+((Math.random()<.5?-1:1)*(.12+Math.random()*.13)).toFixed(2),d:e!=null&&e<.38?4:3,sh:1}}}catch(x){}return r}}
 var PH7={ph:-1};
-setInterval(()=>{try{if(!AUTO||!AUTO.on)return;const ph=Math.floor(kcClock().bar/8);if(PH7.ph<0){PH7.ph=ph;return}if(ph===PH7.ph)return;PH7.ph=ph;
- if(GOPT.shp&&!idLocked('lsh')&&Math.random()<.3){const c=Math.round(V.lsh||0),n=(c+1+(Math.random()<.5?0:1))%3;KCON.int=true;try{set('lsh',n)}finally{KCON.int=false}try{note(L('Piloto · la línea se transforma en ','Autopilot · the line morphs into ')+[L('línea','line'),L('anillo','ring'),L('disco','disc')][n])}catch(e){}}
+ui8(()=>{try{if(!AUTO||!AUTO.on)return;const ph=Math.floor(kcClock().bar/8);if(PH7.ph<0){PH7.ph=ph;return}if(ph===PH7.ph)return;PH7.ph=ph;
+ if((GOPT.shpP??GOPT.shp)&&!idLocked('lsh')&&Math.random()<.3){const c=Math.round(V.lsh||0),n=(c+1+(Math.random()<.5?0:1))%3;KCON.int=true;try{set('lsh',n)}finally{KCON.int=false}try{note(L('Piloto · la línea se transforma en ','Autopilot · the line morphs into ')+[L('línea','line'),L('anillo','ring'),L('disco','disc')][n])}catch(e){}}
  if(GOPT.img&&IMG.has){if(IMT.pil){IMT.pil=false;imgVis(true,true)}else if(IMT.vis&&Math.random()<.35){IMT.pil=true;imgVis(false,true)}}}catch(e){}},250);
 {const o=gpRender;gpRender=function(){o();try{const r=$('#cgp .gopt');if(!r)return;
  if(!r.querySelector('[data-go="shp"]')){const b=document.createElement('button');b.dataset.go='shp';b.className=GOPT.shp?'on':'';b.textContent=L('◯ Formas','◯ Shapes');b.title=L('Opcional: algunos presets generados traen la línea como anillo o disco, y el Piloto la transforma a veces al cerrar una frase. Siempre con transformación, nunca de golpe.','Optional: some generated presets bring the line as a ring or disc, and the Autopilot sometimes morphs it at the end of a phrase. Always morphing, never cutting.');
@@ -4376,7 +4378,7 @@ try{ACTN.imgvis=L('Mostrar u ocultar la imagen (canal Imagen)','Show or hide the
 {const o=imgUI;imgUI=function(){o.apply(this,arguments);try{const bt=document.querySelector('.imbx .bt');if(bt&&!$('#imgvs')){const b=document.createElement('button');b.id='imgvs';b.dataset.map='a:imgvis';b.onclick=()=>imgVis(!IMT.vis);const rm=$('#imgrm');if(rm&&rm.parentElement===bt)bt.insertBefore(b,rm);else bt.appendChild(b)}
  const b=$('#imgvs');if(b){b.disabled=!IMG.has;b.textContent=IMT.vis?L('Ocultar','Hide'):L('Mostrar','Show');b.classList.toggle('pri2',!IMT.vis&&IMG.has);b.title=IMT.vis?L('La imagen sale con su transición (también con una tecla o un pad: clic derecho → asignar).','The image goes out with its transition.'):L('La imagen entra con su transición.','The image comes in with its transition.')}
  const inf=$('#imgin');if(inf&&IMG.has&&!IMT.vis)inf.textContent=L('Oculta · pulsa «Mostrar» para traerla','Hidden · press «Show» to bring it back')}catch(e){}}}
-setInterval(()=>{try{if(typeof CONS=='undefined'||!CONS)return;const ci=CHN.findIndex(c=>c.n=='IMAGEN'),st=document.querySelectorAll('#csc .strip')[ci];if(!st)return;const ms=st.querySelector('.ms');if(!ms)return;
+ui8(()=>{try{if(typeof CONS=='undefined'||!CONS)return;const ci=CHN.findIndex(c=>c.n=='IMAGEN'),st=document.querySelectorAll('#csc .strip')[ci];if(!st)return;const ms=st.querySelector('.ms');if(!ms)return;
  let b=ms.querySelector('.vs8');if(!b){b=document.createElement('button');b.className='vs8';b.dataset.map='a:imgvis';b.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';b.onclick=()=>imgVis(!IMT.vis);const pn=ms.querySelector('.pin');if(pn)pn.after(b);else ms.appendChild(b)}
  b.classList.toggle('mon',!IMT.vis&&IMG.has);b.title=IMT.vis?L('Ocultar la imagen con su transición','Hide the image with its transition'):L('Mostrar la imagen con su transición','Show the image with its transition')}catch(e){}},400);
 
@@ -4397,13 +4399,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 
 /* «quién manda» en los controles nuevos: lo que no actúa se atenúa */
 function dim7(id,off,why){const i=$('#i_'+id),row=i&&i.closest('.s')&&i.closest('.s').parentElement;if(!row)return;if(row._d7!==off){row._d7=off;row.classList.toggle('dimr',off);row.title=off?why:(TIP[id]||'')}}
-setInterval(()=>{try{const gb=(V.imb??0)>.001,bm=Math.round(V.ibm??0),ec=Math.round(V.iec??0),sh=Math.round(V.lsh??0);
+ui8(()=>{try{const gb=(V.imb??0)>.001,bm=Math.round(V.ibm??0),ec=Math.round(V.iec??0),sh=Math.round(V.lsh??0);
  const nb=L('Sube la perilla Brillo del canal Imagen para usar esto.','Raise the Glow knob on the Image channel to use this.');
  for(const id of['ibm','ipl'])dim7(id,!gb,nb);dim7('ifc',!gb||bm==0,gb?L('Solo con Relleno o Ambos.','Only with Fill or Both.'):nb);dim7('ith',!gb||bm==0,gb?L('Solo con Relleno o Ambos.','Only with Fill or Both.'):nb);
  dim7('iec',!gb||bm==1,gb?L('Solo con Contorno o Ambos.','Only with Outline or Both.'):nb);dim7('ieh',!gb||bm==1||ec!=0,!gb?nb:bm==1?L('Solo con Contorno o Ambos.','Only with Outline or Both.'):L('Elige «Libre» en el color del borde.','Choose «Free» as the outline colour.'));
  dim7('lcx',sh==0&&(V.lext??1)>=.999,L('La línea ocupa todo el ancho: baja la Extensión, o usa anillo o disco.','The line spans the full width: lower the Length, or use a ring or disc.'))}catch(e){}},400);
 setTimeout(()=>{for(const id of['lsh','lsd','lsq','lcx','lext','imb','ibm','ifc','iec','ieh','ith','ipl','isz','ias','iad','iaq','imc','ims','ima']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id]&&!row._d7)row.title=TIP[id]}},900);
-setInterval(()=>{document.querySelectorAll('.seg7 button').forEach(b=>{if(!b._i7){b._i7=1;if(b.querySelector('svg'))b.classList.add('ic7')}})},500);
+ui8(()=>{document.querySelectorAll('.seg7 button').forEach(b=>{if(!b._i7){b._i7=1;if(b.querySelector('svg'))b.classList.add('ic7')}})},500);
 try{imAtlas()}catch(e){}
 })();
 
@@ -4459,6 +4461,315 @@ try{VF8.push('ieh');HLAB8.ieh='Tono del borde';setTimeout(()=>{try{vfmt('ieh')}c
 try{imgUI()}catch(e){}
 /* seguro contra bucles: si un texto se retraduce sin parar (otro observador lo cambia de vuelta), se deja quieto */
 {const o=i18node,C=new WeakMap();i18node=function(n){const t=performance.now();let r=C.get(n);if(!r||t-r.t>60){r={t,c:0};C.set(n,r)}if(++r.c>24)return;return o(n)}}
+
+/* ────────── 0.6.24 · Ahora/Siguiente con fader A–B · Generar y Piloto más claros · presets con buscador · panel derecho ordenado · más ligero ────────── */
+
+/* ===== 1 · escribir solo si cambia: menos trabajo para el navegador en cada fotograma ===== */
+(function(){
+ const tc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+ if(tc&&tc.set)Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:tc.enumerable,get:tc.get,set(v){
+  if(this.nodeType===1){const c=this.childNodes;if((c.length===1&&c[0].nodeType===3&&c[0].data===String(v))||(c.length===0&&(v===''||v==null)))return}
+  else if(this.nodeType===3&&this.data===String(v))return;
+  tc.set.call(this,v)}});
+ const sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){const cur=this.getAttribute(n),sv=String(v);if(cur===sv)return;if((n==='title'||n==='aria-label')&&cur!=null&&typeof LANG!='undefined'&&LANG==='en'&&typeof i18t=='function'){const t=i18t(sv.trim());if(t!=null&&t===cur)return}return sa.call(this,n,v)};
+ const tt=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'title');
+ if(tt&&tt.set)Object.defineProperty(HTMLElement.prototype,'title',{configurable:true,enumerable:tt.enumerable,get:tt.get,set(v){const cur=this.getAttribute('title'),sv=String(v);if(cur===sv)return;if(cur!=null&&typeof LANG!='undefined'&&LANG==='en'&&typeof i18t=='function'){const t=i18t(sv.trim());if(t!=null&&t===cur)return}tt.set.call(this,v)}});
+ const ad=DOMTokenList.prototype.add,rm=DOMTokenList.prototype.remove;DOMTokenList.prototype.add=function(...t){if(t.every(x=>this.contains(x)))return;return ad.apply(this,t)};DOMTokenList.prototype.remove=function(...t){if(!t.some(x=>this.contains(x)))return;return rm.apply(this,t)};
+ const tg=DOMTokenList.prototype.toggle;DOMTokenList.prototype.toggle=function(t,f){if(f!==undefined&&this.contains(t)===!!f)return !!f;return tg.apply(this,arguments)};
+ const src=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+ if(src&&src.set)Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:src.enumerable,get:src.get,set(v){if(this.getAttribute('src')===String(v))return;src.set.call(this,v)}});
+ const ds=Object.getOwnPropertyDescriptor(HTMLButtonElement.prototype,'disabled');
+ if(ds&&ds.set)Object.defineProperty(HTMLButtonElement.prototype,'disabled',{configurable:true,enumerable:ds.enumerable,get:ds.get,set(v){if(ds.get.call(this)===!!v)return;ds.set.call(this,v)}});
+})();
+
+/* ===== 2 · la transición: el lado que termina queda como AHORA; el anterior espera al otro lado ===== */
+var DK8={side:'A',drag:false,built:false,auto:false,g:null,gx:null};
+function dkFlip(){V.tfa=Math.round(V.tfa||0)>=.5?0:1;LTFA=V.tfa;try{show('tfa')}catch(e){}}
+{const oL=launch;launch=function(manual){
+ if(TR&&TRN&&DK8.auto){dkFlip();DK8.auto=false}
+ const snapV={...V},snapM={};for(const id in M)snapM[id]={s:M[id].s,a:M[id].a};
+ const org=NOW?{id:NOW.id,name:NOW.name,gen:NOW.gen,sec:NOW.sec,tv:snapV,tm:snapM,org:1}:null,had=!!NEXT;
+ const r=oL.apply(this,arguments);
+ try{if(!manual&&had){if(TR&&!TR.manual){DK8.auto=true;if(!TRORG)TRORG=org}else if(!TR&&!TRN){dkFlip();if(!NEXT&&org)NEXT=org;try{consUI()}catch(e){}}}}catch(e){}
+ return r}}
+{const oD=trDone;trDone=function(){const auto=DK8.auto;DK8.auto=false;oD.apply(this,arguments);if(auto){dkFlip();try{uiSync()}catch(e){}try{consUI()}catch(e){}}}}
+/* el Piloto nunca regresa al anterior: siempre prepara algo nuevo */
+{const o=autoFire;autoFire=function(){if(NEXT&&NEXT.org)NEXT=null;return o.apply(this,arguments)}}
+
+/* ===== 3 · barra Ahora · Siguiente con fader A–B ===== */
+function dkSide(){if(TR&&TRX)return TRX.s0>=.5?'B':'A';return (V.tfa||0)>=.5?'B':'A'}
+function dkPos(){if(TR&&!TR.manual){const s0=Math.round(V.tfa||0),d=s0<.5?1:-1;return Math.max(0,Math.min(1,s0+d*(TRP||0)))}return V.tfa||0}
+function dkBuild(){const st=$('#cst');if(!st||DK8.built)return;DK8.built=true;st.classList.add('dk8');
+ const mid=document.createElement('div');mid.className='mid8';
+ const row=document.createElement('div');row.className='r8';const mo=$('#ctmo'),cb=$('#ctcb');if(mo)row.appendChild(mo);if(cb)row.appendChild(cb);mid.appendChild(row);
+ mid.insertAdjacentHTML('beforeend',`<div class="xf8" id="xf8" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-map="p:tfa"><span class="xl">A</span><div class="trk8" id="trk8"><div class="fil8" id="fil8"></div><div class="knb8" id="knb8"></div></div><span class="xl">B</span></div><div class="ro8" id="ro8">&nbsp;</div>`);
+ const pA=document.createElement('div');pA.className='pl8';pA.id='pl8A';const pB=document.createElement('div');pB.className='pl8';pB.id='pl8B';
+ st.prepend(pA);pA.after(mid);mid.after(pB);
+ DK8.g=$('#cgen');DK8.gx=$('#cgenx');if(DK8.g)DK8.g.onclick=()=>genNext();
+ const go=$('#cgo'),pil=$('#cpil'),pilx=$('#cpilx');if(pil){const tcd=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(pil,'textContent',{configurable:true,get(){return tcd.get.call(this)},set(){}})}const act=document.createElement('div');act.className='act8';if(go)act.appendChild(go);if(pil)act.appendChild(pil);if(pilx)act.appendChild(pilx);pB.after(act);
+ /* fader */
+ const xf=$('#xf8'),trk=$('#trk8');const px=e=>{const r=trk.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+ const can=()=>!!(NEXT||TR);
+ xf.addEventListener('pointerdown',e=>{if(!can()){note(L('Prepara primero un preset en el plato Siguiente: elige uno o pulsa 🎲.','First prepare a preset on the Next deck: pick one or press 🎲.'));return}
+  if(TR&&!TR.manual){const s0=Math.round(V.tfa||0),d=s0<.5?1:-1,pos=dkPos();TR.manual=true;DK8.auto=false;TR.p=TRP||0;TRX={s0,dir:d};V.tfa=pos;LTFA=pos}
+  DK8.drag=true;xf.setPointerCapture(e.pointerId);set('tfa',px(e));dkUI()});
+ xf.addEventListener('pointermove',e=>{if(DK8.drag){set('tfa',px(e));dkUI()}});
+ const up=()=>{if(DK8.drag){DK8.drag=false;try{save()}catch(e){}dkUI()}};xf.addEventListener('pointerup',up);xf.addEventListener('pointercancel',up);
+ xf.addEventListener('dblclick',()=>{if(NEXT&&!TR)launch(false)});
+ xf.addEventListener('keydown',e=>{const st=e.shiftKey?.1:.02;let v=null;if(e.key=='ArrowRight')v=V.tfa+st;else if(e.key=='ArrowLeft')v=V.tfa-st;else if(e.key=='Home')v=0;else if(e.key=='End')v=1;if(v==null||!can())return;e.preventDefault();e.stopPropagation();set('tfa',Math.max(0,Math.min(1,v)));dkUI()});
+ /* platos: clic en el Siguiente abre el buscador de presets; soltar un preset lo prepara */
+ for(const p of[pA,pB]){p.addEventListener('click',e=>{if(!p.classList.contains('cue')||e.target.closest('#cgen,#cgenx'))return;try{consTab('pre')}catch(x){}const q=$('#psq8');if(q){q.focus();q.select();q.classList.remove('fl8');void q.offsetWidth;q.classList.add('fl8')}});
+  p.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&p.classList.contains('cue')&&e.target===p){e.preventDefault();p.click()}});
+  p.addEventListener('dragover',e=>{if(p.classList.contains('cue')&&[...e.dataTransfer.types].includes('application/x-bv-preset')){e.preventDefault();p.classList.add('dov')}});
+  p.addEventListener('dragleave',()=>p.classList.remove('dov'));
+  p.addEventListener('drop',e=>{p.classList.remove('dov');const id=e.dataTransfer.getData('application/x-bv-preset');if(id&&p.classList.contains('cue')){e.preventDefault();e.stopPropagation();prep(id)}})}
+ dkUI()}
+function dkPlate(el,live){const now=live,o=now?NOW:(TRN||NEXT),src=now?($('#ctai')||{}).src:($('#ctbi')||{}).src,side=el.id.slice(-1);
+ el.classList.toggle('live',now);el.classList.toggle('cue',!now);el.classList.toggle('emp',!now&&!o);if(el.tabIndex!==(now?-1:0))el.tabIndex=now?-1:0;
+ el.setAttribute('role',now?'group':'button');el.setAttribute('aria-label',now?L('Ahora','Now'):L('Siguiente: elige un preset','Next: choose a preset'));
+ const tg=o&&o.sec?o.sec:(o&&o.id?ptag(o.id):'')||'',sc=(SECS.find(x=>x[0]===tg)||[])[1]||'';
+ const sub=now?(TR&&TRN?L('saliendo…','going out…'):tg):(TR&&TRN?L('entrando…','coming in…'):o?(o.org?L('el anterior · puedes volver','the previous one · you can go back'):o.gen?L('generado','generated')+(tg?' · '+tg:''):tg):'');
+ const sig=[now,o&&o.name,src&&src.length,sub,side,sc].join('|');
+ if(el._s!==sig){el._s=sig;if(DK8.g&&el.contains(DK8.g)){DK8.g.remove();if(DK8.gx)DK8.gx.remove()}
+  el.innerHTML=(o||now?`<div class="th8">${src&&src.length>10?`<img src="${src}" alt="" draggable="false">`:''}${tg?`<span class="sc8" style="background:${sc}">${hx(tg)}</span>`:''}</div>`:`<div class="th8 ph8">+</div>`)+
+   `<div class="tx8"><div class="k8">${side}<span class="bd8 ${now?'now':'nx'}">${now?L('AHORA','NOW'):L('SIGUIENTE','NEXT')}</span></div><div class="nm8">${o?hx(o.name||''):now?L('(sin preset)','(no preset)'):`<span class="lg8">${L('Arrastra un preset aquí o pulsa 🎲','Drag a preset here or press 🎲')}</span><span class="sh8">${L('Vacío','Empty')}</span>`}</div>${o?`<div class="su8">${hx(sub)}</div>`:''}</div>`}
+ if(!now){DK8.g=DK8.g||$('#cgen');DK8.gx=DK8.gx||$('#cgenx');const g=DK8.g,gx=DK8.gx;if(g&&g.parentElement!==el){el.appendChild(g);if(gx)el.appendChild(gx)}}}
+function dkUI(){if(!DK8.built)return;const cw=$('#cst').clientWidth;$('#cst').classList.toggle('nar8',cw<940);$('#cst').classList.toggle('xn8',cw<720);const side=dkSide();dkPlate($('#pl8A'),side==='A');dkPlate($('#pl8B'),side==='B');
+ const pos=dkPos(),xf=$('#xf8'),can=!!(NEXT||TR);$('#knb8').style.left=(pos*100)+'%';$('#fil8').style.left=(side==='A'?0:pos*100)+'%';$('#fil8').style.width=(side==='A'?pos*100:(1-pos)*100)+'%';
+ xf.classList.toggle('off',!can);const a=Math.round((1-pos)*100),t=`A ${a} % · B ${100-a} %`;xf.setAttribute('aria-valuenow',Math.round(pos*100));xf.setAttribute('aria-valuetext',t);
+ xf.title=can?L('Fader A–B: arrástralo para pasar de un preset al otro a mano. Lanzar lo mueve solo.','A–B fader: drag it to move from one preset to the other by hand. Launch moves it by itself.'):L('Fader A–B: prepara primero un preset en el plato Siguiente.','A–B fader: first prepare a preset on the Next deck.');
+ $('#ro8').textContent=(DK8.drag||TR)?t:'\u00a0';
+ const go=$('#cgo');if(go){const lbl=side==='A'?L('Lanzar','Launch')+' ▷':'◁ '+L('Lanzar','Launch');if(go.textContent!==lbl)go.textContent=lbl;go.title=L('Lanzar: hace la transición al Siguiente con la duración elegida (Enter · doble clic en el fader)','Launch: runs the transition to Next with the chosen length (Enter · double-click the fader)')}
+ const pl=$('#cpil');if(pl){let cd='';if(AUTO&&AUTO.on){const t2=(($('#ainf')||{}).textContent||'').replace(/^Próximo cambio en /,'').split(' · ')[0];cd=t2?L('cambia en ','changes in ')+t2:''}
+  const h=`<span class="pd8"></span><span class="pt8">${L('Piloto','Autopilot')}${cd?`<small>${hx(cd)}</small>`:''}</span>`;if(pl._h!==h||!pl.querySelector('.pt8')){pl._h=h;pl.innerHTML=h}pl.classList.toggle('on',!!(AUTO&&AUTO.on))}}
+{const o=consUI;consUI=function(){const r=o.apply(this,arguments);try{dkBuild();dkUI()}catch(e){}return r}}
+ui8(()=>{try{if(TR||DK8.drag||(AUTO&&AUTO.on))dkUI()}catch(e){}},90);
+
+/* rótulo del fader de una capa apagada por Construcción: un solo texto, sin pelea entre dos rutinas */
+function fl2Guard(){document.querySelectorAll('#csc .strip .fl2').forEach(e=>{if(e._g8)return;e._g8=1;const d=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(e,'textContent',{configurable:true,get(){return d.get.call(this)},set(v){const st=this.closest('.strip');if(st&&(st.classList.contains('kcoff')||st.classList.contains('kcalw')))return;if(/^Entra al \d+/.test(String(v)))return;this._ih=null;d.set.call(this,v)}});const ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(e,'innerHTML',{configurable:true,get(){return ih.get.call(this)},set(v){if(this._ih===v)return;this._ih=v;ih.set.call(this,v)}})})}
+setTimeout(fl2Guard,500);ui8(fl2Guard,2000);
+try{I18P.push([/^Entra al (\d+) %$/,'Comes in at $1 %'],[/^Aparece al (\d+)\s*%$/,'Comes in at $1 %'],[/^Generado (\d+)$/,'Generated $1'],[/^(.+) · Generado (\d+)$/,'{T:1} · Generated $2'])}catch(e){}
+/* indicador MIDI bloqueado: se escribe una vez, no en cada vuelta */
+try{const o=midiTopUI;midiTopUI=function(mi){if(typeof MBLOCK!='undefined'&&MBLOCK&&!(typeof MACC!='undefined'&&MACC)){const l=$('#cmidil'),t=$('#cmidit');if(l){l.classList.remove('ok');l.classList.add('pz')}if(t)t.textContent=L('MIDI bloqueado','MIDI blocked');return}return o.apply(this,arguments)}}catch(e){}
+/* ===== 4 · menú Generar: tres preguntas ===== */
+var GTF8=false;try{GTF8=localStorage.getItem('bviz_gtf8')==='1'}catch(e){}
+gpRender=function(){const p=$('#cgp');if(!p)return;const S=SECS[GENS.sec]||SECS[7],vi=GENS.vari<.4?0:GENS.vari<.75?1:2;
+ const tch=[['tp',L('Latir con el tempo','Pulse with the tempo'),L('Algunos controles laten con el ritmo; más y más rápido con más energía.','Some controls pulse with the beat; more and faster with more energy.')],['dof',L('Mover la cámara','Move the camera'),L('Órbita o cámara libre, a veces con el fondo desenfocado.','Orbit or free camera, sometimes with a blurred background.')],['bg',L('Fondos de color','Coloured backgrounds'),L('A veces el fondo toma un color de la armonía.','Sometimes the background takes a colour from the harmony.')],['shp',L('Transformar la línea','Morph the line'),L('A veces la línea llega como anillo o disco.','Sometimes the line arrives as a ring or a disc.')]];
+ const non=tch.filter(([k])=>GOPT[k]!==false&&GOPT[k]).length;
+ const st=GAUTO?(ENR&&ENR.on?L('Ahora suena: ','Now playing: ')+S[0]:L('Sin música: usa la sección elegida','No music: uses the chosen section')):'';
+ p.innerHTML=`<div class="h8">🎲 ${L('Generar el Siguiente','Generate the Next')}</div>
+ <div class="q8"><div class="t8">${L('¿Para qué parte de la canción?','For which part of the song?')}<span>${hx(st)}</span></div>
+ <div class="ch8"><button class="c8 au${GAUTO?' on':''}" data-a="1">${L('Auto · sigue la música','Auto · follows the music')}</button>${SECS.map((x,i)=>`<button class="c8${!GAUTO&&i==GENS.sec?' on':''}${GAUTO&&i==GENS.sec?' cur':''}" data-i="${i}" title="${hx(x[2])}"><i style="background:${x[1]}"></i>${hx(x[0]==='Libre'?L('Libre','Free'):x[0])}</button>`).join('')}</div>
+ <div class="ds8">${hx(GAUTO?L('Elige la sección sola según la energía de la música.','Picks the section by itself from the energy of the music.'):S[2])}</div>
+ ${(GENS.sec==2||GENS.sec==6)?`<div class="cv8">${L('La curva dura','The curve lasts')} ${[8,16,32].map(n=>`<button data-c="${n}" class="${GENS.curve==n?'on':''}">${n}</button>`).join('')} ${L('compases','bars')}</div>`:''}</div>
+ <div class="q8"><div class="t8">${L('¿Cuánto cambia?','How much does it change?')}</div><div class="st8">${[[.25,L('Variación','Variation'),L('misma escena, otro detalle','same scene, another detail')],[.55,L('Nueva imagen','New image'),L('mismo carácter','same character')],[.9,L('Todo nuevo','All new'),L('cambio de escena','scene change')]].map(([v,n,d],i)=>`<button data-v="${v}" class="${i==vi?'on':''}"><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
+ <button class="fd8" id="gtf8" aria-expanded="${GTF8}">${L('¿Qué puede tocar?','What can it touch?')} <span>${non} ${L('de','of')} ${tch.length} · ${GTF8?L('ocultar','hide'):L('mostrar','show')}</span></button>
+ <div class="tc8"${GTF8?'':' hidden'}>${tch.map(([k,n,d])=>`<label class="ck8"><input type="checkbox" data-go="${k}"${GOPT[k]?' checked':''}><span>${n}<small>${d}</small></span></label>`).join('')}</div>
+ <div class="q8 rc8"><div class="t8">${L('Últimos generados','Recently generated')}<span>${L('clic: Siguiente · ☆ guardar','click: Next · ☆ save')}</span></div>${GENH.length?`<div class="gh8">${GENH.map((g,i)=>{const th=THC[thKey({tv:g.tv,tm:g.tm,name:g.name,gen:true})],sv=!!UP[g.name];return `<div class="g8" data-gh="${i}" title="${hx(g.name)}" role="button" tabindex="0">${th?`<img src="${th}" alt="" draggable="false">`:''}<span>${hx(g.name.replace(/^.*Generado /,'#'))}</span><button class="sv8${sv?' on':''}" data-sv="${i}" aria-label="${sv?L('Guardado en Mis presets','Saved in My presets'):L('Guardar en Mis presets','Save in My presets')}" title="${sv?L('Guardado en Mis presets','Saved in My presets'):L('Guardar en Mis presets','Save in My presets')}">${sv?'★':'☆'}</button></div>`}).join('')}</div>`:`<div class="em8">${L('Todavía no hay. Los que generes aparecen aquí hasta que cierres el programa.','None yet. The ones you generate appear here until you close the program.')}</div>`}</div>`;
+ try{const b=($('#cgen')||$('#cgenx')).getBoundingClientRect();p.style.maxHeight=(innerHeight-16)+'px';p.style.overflowY='auto';p.style.top=Math.max(6,b.top-p.offsetHeight-8)+'px';p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,b.left-p.offsetWidth+60))+'px'}catch(e){}
+ p.querySelector('[data-a]').onclick=()=>{GAUTO=!GAUTO;try{localStorage.setItem('bviz_gauto',GAUTO?'1':'0')}catch(e){}gpRender()};
+ p.querySelectorAll('.c8[data-i]').forEach(b=>b.onclick=()=>{GENS.sec=+b.dataset.i;if(GAUTO){GAUTO=false;try{localStorage.setItem('bviz_gauto','0')}catch(e){}}gpSave();gpRender()});
+ p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{GENS.curve=+b.dataset.c;gpSave();gpRender()});
+ p.querySelectorAll('.st8 button').forEach(b=>b.onclick=()=>{GENS.vari=+b.dataset.v;gpSave();gpRender()});
+ p.querySelector('#gtf8').onclick=()=>{GTF8=!GTF8;try{localStorage.setItem('bviz_gtf8',GTF8?'1':'0')}catch(e){}gpRender()};
+ p.querySelectorAll('[data-go]').forEach(c=>c.onchange=()=>{GOPT[c.dataset.go]=c.checked;goptSave();gpRender()});
+ p.querySelectorAll('.g8').forEach(b=>{const go=()=>{const g=GENH[+b.dataset.gh];prep(null,{name:g.name,tv:g.tv,tm:g.tm,sec:g.sec});note(L('«'+g.name+'» preparado como Siguiente.','“'+g.name+'” cued as Next.'));gpClose()};b.onclick=e=>{if(e.target.closest('.sv8'))return;go()};b.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}}});
+ p.querySelectorAll('.sv8').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=GENH[+b.dataset.sv];if(!g)return;if(UP[g.name]){note(L('Ya está en Mis presets.','It is already in My presets.'));return}
+  UP[g.name]={v:{...g.tv},m:JSON.parse(JSON.stringify(g.tm||{}))};try{localStorage.setItem('bviz_pre',JSON.stringify(UP))}catch(x){}try{pushDB()}catch(x){}try{plist()}catch(x){}CPSIG='';try{SR.items=null}catch(x){}try{consPresets()}catch(x){}
+  note(L('«'+g.name+'» guardado en Mis presets.','“'+g.name+'” saved in My presets.'));gpRender()})};
+
+/* ===== 5 · menú Piloto: una frase y opciones con su resultado ===== */
+if(GOPT.shpP===undefined)GOPT.shpP=GOPT.shp!==false;
+var PMF8=false;try{PMF8=localStorage.getItem('bviz_pmf8')==='1'}catch(e){}
+pilPop=function(){let p=$('#cpip');if(p){p.remove();return}p=document.createElement('div');p.id='cpip';p.className='pp8';
+ const MD=[['gen',L('genera presets nuevos','generates new presets'),L('con las reglas de 🎲 Generar','with the rules of 🎲 Generate')],['seq',L('pasa por los presets en orden','goes through the presets in order'),''],['rand',L('elige un preset al azar','picks a random preset'),'']];
+ const IV=[['e',L('cuando cambia la energía','when the energy changes'),L('al menos cada 4 compases','at least every 4 bars')],['b4',L('cada 4 compases','every 4 bars'),''],['b8',L('cada 8 compases','every 8 bars'),''],['b16',L('cada 16 compases','every 16 bars'),''],['b32',L('cada 32 compases','every 32 bars'),'']];
+ const SR=[['all',L('Todos','All')],['b',L('De fábrica','Built-in')],['u',L('Mis presets','My presets')]];
+ const cur=(a,v)=>(a.find(x=>x[0]==v)||a[0]);
+ const dd=(k,a)=>`<span class="dd8"><button class="ddb8" data-dd="${k}" aria-haspopup="true">${cur(a,AUTO[k])[1]}</button><span class="ddl8" data-l="${k}">${a.map(([v,n,d])=>`<button data-k="${k}" data-v="${v}">${n}${d?`<small>${d}</small>`:''}</button>`).join('')}</span></span>`;
+ const ck=[['px','fr',L('Variar antes de cambiar','Vary before changing'),L('Pequeñas variaciones de la misma escena y, cada cuatro, una escena nueva.','Small variations of the same scene and, every four, a new scene.')],['px','me',L('No repetirse','Don\'t repeat'),L('Evita colores, cámaras y capas de las últimas escenas.','Avoids colours, cameras and layers from the last scenes.')],['px','mo',L('Gestos especiales de vez en cuando','Special gestures now and then'),L('Negro, mono, una sola capa, ráfaga o congelar, al empezar una frase.','Black, mono, a single layer, burst or freeze, at the start of a phrase.')],
+  ['go','shpP',L('Transformar la línea','Morph the line'),L('A veces cambia entre línea, anillo y disco al cerrar una frase.','Sometimes switches between line, ring and disc at the end of a phrase.')],['go','img',L('Ocultar y traer la imagen','Hide and bring back the image'),L('La oculta y la trae de vuelta al cerrar frases.','Hides it and brings it back at the end of phrases.')],
+  ['kc','vs',L('Construcción paso a paso','Build step by step'),L('Con Construcción en Auto, sube o baja un escalón entre cambios en vez de encender y apagar capas al azar.','With Build on Auto, it goes up or down one step between changes instead of turning layers on and off at random.')],['kc','ant',L('Respirar antes de cada frase · experimental','Breathe before each phrase · experimental'),L('Recoge un poco la imagen en el último tiempo antes de una frase.','Pulls the image back a little on the last beat before a phrase.')]];
+ const val=(g,k)=>g=='px'?!!PILX[k]:g=='go'?!!GOPT[k]:!!KCON[k];
+ p.innerHTML=`<div class="h8">${L('Piloto','Autopilot')}</div><div class="sn8">${L('El Piloto','The Autopilot')} ${dd('md',MD)} ${dd('iv',IV)}.</div>
+ ${AUTO.md!='gen'?`<div class="fr8">${L('De:','From:')} ${SR.map(([v,n])=>`<button class="c8${AUTO.sr==v?' on':''}" data-k="sr" data-v="${v}">${n}</button>`).join('')}</div>`:''}
+ <button class="fd8" id="pmf8" aria-expanded="${PMF8}">${L('Más opciones','More options')} <span>${PMF8?L('ocultar','hide'):L('mostrar','show')}</span></button>
+ <div class="tc8"${PMF8?'':' hidden'}>${ck.map(([g,k,n,d])=>`<label class="ck8"><input type="checkbox" data-g="${g}" data-x="${k}"${val(g,k)?' checked':''}><span>${n}<small>${d}</small></span></label>`).join('')}</div>
+ <div class="if8" id="pinf8"></div>
+ <button class="go8${AUTO.on?' off':''}" id="cpigo">${AUTO.on?L('Apagar el Piloto','Turn the Autopilot off'):L('Encender el Piloto','Turn the Autopilot on')}</button>`;
+ document.body.appendChild(p);const r=($('#cpil')||document.body).getBoundingClientRect();p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,r.right-p.offsetWidth+30))+'px';p.style.top=Math.max(6,r.top-p.offsetHeight-8)+'px';
+ p.querySelectorAll('[data-dd]').forEach(b=>b.onclick=e=>{e.stopPropagation();const l=p.querySelector(`[data-l="${b.dataset.dd}"]`);p.querySelectorAll('.ddl8').forEach(x=>x!==l&&x.classList.remove('open'));l.classList.toggle('open')});
+ p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{AUTO[b.dataset.k]=b.dataset.v;AUTO.ec=null;pilSync();p.remove();pilPop()});
+ p.querySelector('#pmf8').onclick=()=>{PMF8=!PMF8;try{localStorage.setItem('bviz_pmf8',PMF8?'1':'0')}catch(e){}p.remove();pilPop()};
+ p.querySelectorAll('[data-g]').forEach(c=>c.onchange=()=>{const g=c.dataset.g,k=c.dataset.x;if(g=='px'){PILX[k]=c.checked;pilxSave()}else if(g=='go'){GOPT[k]=c.checked;goptSave();if(k=='img'&&!c.checked&&IMT.pil){IMT.pil=false;imgVis(true,true)}}else{KCON[k]=c.checked;kcSave()}});
+ p.querySelector('#cpigo').onclick=()=>{autoToggle();consUI();p.remove()};
+ p.addEventListener('click',e=>{if(!e.target.closest('.dd8'))p.querySelectorAll('.ddl8').forEach(x=>x.classList.remove('open'))});
+ const inf=()=>{const i=$('#pinf8');if(!i||!document.body.contains(i))return;i.textContent=AUTO.on?(($('#ainf')||{}).textContent||''):'';setTimeout(inf,400)};inf()};
+
+/* ===== 6 · presets: lista sin páginas, buscador, marcas y secciones a la vista ===== */
+var PQ8='';
+function pqN(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function pMarks(id){try{const p=presetObj(id),v=p&&p.v||{};const m=[];if(p&&p.img)m.push(['▣',L('Trae imagen','Brings an image')]);const sh=Math.round(v.lsh||0);if(sh==1)m.push(['◯',L('Línea en anillo','Line as a ring')]);if(sh==2)m.push(['●',L('Línea en disco','Line as a disc')]);if(Math.round(v.bgm||0)>0)m.push(['◐',L('Fondo de color','Coloured background')]);return m}catch(e){return[]}}
+consPresets=function(){const g=$('#cpg');if(!g)return;const q=pqN(PQ8);
+ const l=presetList().filter(id=>(!PTF||ptag(id)===PTF)&&(!q||pqN(id.slice(2)+' '+(ptag(id)||'')+' '+(id[0]=='u'?L('mis presets propio','my presets own'):'')).includes(q)));
+ const sig=l.join('|')+'#';
+ if(sig!==CPSIG){CPSIG=sig;g.innerHTML='';
+  if(!l.length)g.innerHTML=`<div class="pe8">${q?L('Ningún preset con «'+hx(PQ8)+'». Prueba otra palabra o borra la búsqueda (Esc).','No preset matches “'+hx(PQ8)+'”. Try another word or clear the search (Esc).'):L('No hay presets en esta sección.','No presets in this section.')}</div>`;
+  l.forEach(id=>{const b=document.createElement('button');b.className='ptile';b.dataset.id=id;b.title=id.slice(2)+(id[0]=='u'?L(' · propio',' · yours'):'')+'\n'+L('Clic: preparar como siguiente · doble clic: pasar a él · ⋯ o clic derecho: opciones','Click: cue as next · double-click: go to it · ⋯ or right-click: options');
+   try{const p=presetObj(id),t=p&&tvOf(p).tv;if(t)b.dataset.g=`linear-gradient(135deg,hsl(${t.hA??30} 55% 30%),hsl(${t.hB??200} 55% 18%))`}catch(e){}
+   const mk=pMarks(id);
+   b.innerHTML=`<div class="im" style="background:${b.dataset.g||''}"><img alt="" draggable="false" style="display:none"><span class="bd" style="display:none"></span><span class="dm" title="${L('Opciones','Options')}">⋯</span>${mk.length?`<span class="mk8">${mk.map(([s,t])=>`<i title="${hx(t)}">${s}</i>`).join('')}</span>`:''}</div><div class="nm">${hx(id.slice(2))}</div>`;
+   b.onclick=e=>{if(e.target.classList.contains('dm')){pMenu(id,b);return}if(!NOW||NOW.id!==id)prep(id)};b.ondblclick=()=>{if(NOW&&NOW.id===id&&!NEXT)return;if(!NEXT||NEXT.id!==id)prep(id);launch(false)};b.oncontextmenu=e=>{e.preventDefault();pMenu(id,b)};
+   b.draggable=true;b.ondragstart=e=>{e.dataTransfer.setData('application/x-bv-preset',id);e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='copy';document.body.classList.add('dragp')};b.ondragend=()=>document.body.classList.remove('dragp');g.appendChild(b)});
+  const c=$('#pqc8');if(c)c.textContent=l.length+' '+(l.length==1?'preset':'presets')}
+ g.querySelectorAll('.ptile').forEach(b=>{const id=b.dataset.id,now=!!(NOW&&NOW.id==id),nx=!!((NEXT&&NEXT.id==id)||(TRN&&TRN.id==id));b.classList.toggle('now',now);b.classList.toggle('nx',nx&&!now);const im=b.querySelector('img');if(THC[id]&&im.getAttribute('src')!==THC[id]){im.src=THC[id];im.style.display='block'}const bd=b.querySelector('.bd');const t=now?L('AHORA','NOW'):nx?L('SIGUIENTE','NEXT'):'';if(bd.textContent!==t){bd.textContent=t;bd.style.display=t?'block':'none';bd.style.background=now?'#ff8a80':'#ff9f6b'}})};
+function pqBuild(){const g=$('#cpg');if(!g||$('#psq8'))return;const w=document.createElement('div');w.className='pq8';
+ w.innerHTML=`<input id="psq8" type="search" autocomplete="off" spellcheck="false" placeholder="${L('Buscar presets  ( / )','Search presets  ( / )')}" aria-label="${L('Buscar presets por nombre o sección','Search presets by name or section')}"><span id="pqc8"></span>`;g.after(w);
+ const i=$('#psq8');i.addEventListener('input',()=>{PQ8=i.value;CPSIG='';consPresets()});
+ i.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();const f=$('#cpg .ptile');if(f){prep(f.dataset.id);note(L('«'+f.dataset.id.slice(2)+'» preparado como Siguiente.','“'+f.dataset.id.slice(2)+'” cued as Next.'))}}else if(e.key=='Escape'){e.preventDefault();e.stopPropagation();i.value='';PQ8='';CPSIG='';consPresets();i.blur()}e.stopPropagation()},true);
+ const pg=document.querySelector('#cpre .pgr');if(pg)pg.style.display='none';CPSIG='';consPresets()}
+addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;const i=$('#psq8');if(!i)return;e.preventDefault();e.stopImmediatePropagation();try{consTab('pre')}catch(x){}i.focus();i.select()},true);
+{const o=srBuild;srBuild=function(){const it=o.apply(this,arguments);try{for(const id of presetList()){const n=id.slice(2),tg=ptag(id)||'';it.push({t:'x',name:n,where:'Preset'+(tg?' · '+tg:'')+(id[0]=='u'?' · '+L('propio','yours'):''),col:(SECS.find(x=>x[0]===tg)||[0,'#8fa0ad'])[1],fn:()=>{prep(id);note(L('«'+n+'» preparado como Siguiente.','“'+n+'” cued as Next.'))},key:srN(n+' preset '+tg)})}}catch(e){}SR.items=it;return it}}
+SR.items=null;
+
+/* ===== 7 · panel derecho: una sola caja abajo, la instrucción solo al principio, Color ordenado, Línea compacta ===== */
+function inspBox(){const csi=$('#csi'),a=$('#csiw'),m=$('#csimon'),i=$('#cinfo');if(!csi||!a||!i||$('#cbx8'))return;const w=document.createElement('div');w.id='cbx8';i.before(w);w.appendChild(i);w.appendChild(a);if(m)w.appendChild(m)}
+var HINT8=0;try{HINT8=+(localStorage.getItem('bviz_hint8')||0)+1;localStorage.setItem('bviz_hint8',String(HINT8))}catch(e){}
+function inspHint(){if(HINT8<=5)return;const csi=$('#csi');if(!csi)return;for(const d of csi.children){if(d.tagName==='DIV'&&/^(Clic derecho en un control|Right-click a control)/.test((d.textContent||'').trim())){d.style.display='none';break}}}
+var CSUB8=[['ctr',L('Tratamiento','Treatment'),['ctr','cab','gam']],['cmx',L('Luz y profundidad','Light and depth'),['cmx','fog','lgt','lras','lcon','atmo','rela','rlc']],['hoI',L('Holográfico','Holographic'),['hoI','hoE','hoS','hoP','hoD','hoG','hoO']]];
+var SF8={};try{SF8=JSON.parse(localStorage.getItem('bviz_sf8')||'{}')}catch(e){}
+function rowP(id){const i=$('#i_'+id);if(i){const s=i.closest('.s');return s&&s.parentElement}return document.querySelector('#csib [data-map="p:'+id+'"]')}
+function inspSubs(){const b=$('#csib');if(!b)return;for(const[k,n,ids]of CSUB8){const r0=rowP(ids[0]);if(!r0||!b.contains(r0))continue;let h=r0.previousElementSibling;if(!h||!h.classList.contains('sb8')){h=document.createElement('button');h.className='sb8';h.dataset.k=k;r0.before(h);h.onclick=()=>{SF8[k]=!(SF8[k]!==false);try{localStorage.setItem('bviz_sf8',JSON.stringify(SF8))}catch(e){}inspSubs()}}
+  const fold=SF8[k]!==false;h.innerHTML=`<span>${fold?'▸':'▾'}</span>${n}<small>${ids.length} ${L('controles','controls')}</small>`;h.setAttribute('aria-expanded',String(!fold));
+  for(const id of ids){const r=rowP(id);if(r)r.style.display=fold?'none':''}}}
+function inspLine(){const r1=rowP('lsd'),r2=rowP('lsq');if(!r1||!r2)return;r2.style.display='none';let t=r1.querySelector('.q8b');if(!t){t=document.createElement('button');t.className='q8b';t.onclick=()=>{set('lsq',(V.lsq??1)>.5?0:1);inspLine()};r1.after(t)}
+ const on=(V.lsq??1)>.5;t.classList.toggle('on',on);t.textContent=on?L('⏱ Empieza en el próximo compás','⏱ Starts on the next bar'):L('⏱ Empieza al instante','⏱ Starts right away');t.title=L('Clic para cambiar: la transformación espera al compás o empieza al instante.','Click to switch: the morph waits for the bar or starts right away.')}
+{const o=insShow;insShow=function(){const r=o.apply(this,arguments);try{inspBox();inspHint();inspSubs();inspLine()}catch(e){}return r}}
+setTimeout(()=>{try{inspBox();inspHint();inspSubs();inspLine()}catch(e){}},600);
+
+/* ===== 8 · Audio: lo frecuente a la vista, las listas guardadas en «⋯» ===== */
+function audTidy(){const so=$('#csong');if(!so||so.dataset.t8)return;const si=$('#si');if(!si)return;so.dataset.t8=1;
+ const srow=si.closest('.s');if(srow)srow.style.display='none';[...so.children].forEach(c=>{if(c.tagName==='DIV'&&/^(Fuente de audio y lista de reproducción|Audio source and playlist)$/.test((c.textContent||'').trim()))c.style.display='none'});
+ const pls=$('#pls'),pln=$('#pln'),plc=$('#plc');const r1=pls&&pls.closest('.s'),r2=pln&&pln.closest('.s'),r3=plc&&plc.closest('label');if(!r1||!r2)return;
+ const box=document.createElement('div');box.className='pl8x';box.hidden=true;r1.before(box);box.appendChild(r1);box.appendChild(r2);if(r3)box.appendChild(r3);
+ const add=$('#pla')&&$('#pla').parentElement;const t=document.createElement('button');t.className='plm8';t.textContent='⋯';t.title=L('Listas guardadas y más opciones','Saved lists and more options');t.setAttribute('aria-expanded','false');
+ t.onclick=()=>{box.hidden=!box.hidden;t.setAttribute('aria-expanded',String(!box.hidden));t.classList.toggle('on',!box.hidden)};if(add)add.appendChild(t);if(add)add.after(box)}
+setTimeout(()=>{try{audTidy()}catch(e){}},800);
+{const o=consTab;consTab=function(t){const r=o.apply(this,arguments);try{audTidy()}catch(e){}return r}}
+
+/* ===== 9 · un solo reloj para las comprobaciones de la interfaz de las últimas versiones ===== */
+/* (los temporizadores de 0.6.16–0.6.23 se registran aquí en vez de correr cada uno por su cuenta) */
+
+try{Object.assign(I18D,{'Resplandor':'Glow'})}catch(e){}
+/* ===== estilos ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cst.dk8{display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(250px,auto) minmax(190px,1fr) auto;gap:10px;align-items:center}
+#cst.dk8>.k,#cst.dk8>#ctai,#cst.dk8>#ctan,#cst.dk8>#ctbi,#cst.dk8>#ctbn,#cst.dk8>.mid{display:none!important}
+.pl8{display:flex;gap:9px;align-items:center;min-width:0;padding:5px 6px;border-radius:4px;border:1px solid #2a3036;height:58px;position:relative}
+.pl8.live{border-color:#dfe3e6}
+.pl8.cue{cursor:pointer;background:#0e1012}.pl8.cue:hover{border-color:#5a6770}.pl8.emp{border-style:dashed;border-color:#3a434a}
+.pl8.dov{border-color:#3fc6ea;background:#10222a}
+.pl8:focus-visible{outline:2px solid #3fc6ea;outline-offset:1px}
+.th8{width:68px;height:42px;border-radius:3px;flex:none;position:relative;overflow:hidden;background:#15191c}
+.th8 img{width:100%;height:100%;object-fit:cover;display:block}
+.th8.ph8{display:grid;place-items:center;border:1px dashed #3a434a;background:none;color:#5a6770;font-size:17px}
+.sc8{position:absolute;right:2px;bottom:2px;font:600 9px/1.4 var(--bvf,system-ui,sans-serif);padding:0 3px;border-radius:2px;color:#07090c}
+.tx8{min-width:0;flex:1}
+.k8{font:600 10.5px var(--bvm,ui-monospace,monospace);color:#8fa0ad;display:flex;align-items:center;gap:5px}
+.bd8{font:700 9.5px var(--bvf,system-ui,sans-serif);padding:1px 5px;border-radius:2px;letter-spacing:.02em}.bd8.now{background:#ff5a4a;color:#fff}.bd8.nx{background:#262c31;color:#cfd8de}
+.nm8{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eceff1}
+.pl8.emp .nm8{font-weight:400;color:#b9c7d2;white-space:normal;font-size:11.5px;line-height:1.3}
+.su8{font-size:11px;color:#8fa0ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl8 #cgen{flex:none;margin-left:auto;width:34px;height:34px;padding:0!important;border-radius:3px!important;display:grid;place-items:center;font-size:0!important;overflow:hidden}
+.pl8 #cgen .dice{font-size:16px}.pl8 #cgenx{flex:none;width:20px;height:34px;padding:0!important;margin-left:-6px}
+.mid8{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:240px}
+.mid8 .r8{display:flex;gap:6px;align-items:center}
+.xf8{display:flex;align-items:center;gap:8px;width:100%;min-width:220px;padding:3px 0;cursor:grab;touch-action:none;outline:none}
+.xf8:focus-visible .trk8{box-shadow:0 0 0 2px #3fc6ea}.xf8.off{opacity:.35;cursor:not-allowed}
+.xf8 .xl{font:600 11.5px var(--bvm,ui-monospace,monospace);color:#cfd8de;width:10px;text-align:center}
+.trk8{position:relative;flex:1;height:8px;border-radius:4px;background:#1d2226}
+.fil8{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#3a4046,#3fc6ea)}
+.knb8{position:absolute;top:50%;width:16px;height:28px;margin-left:-8px;transform:translateY(-50%);border-radius:3px;background:#eceff1;box-shadow:0 0 0 1.5px #000,0 2px 8px rgba(0,0,0,.6)}
+.knb8::after{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:#0b0d0f;border-radius:1px}
+.ro8{font:500 10.5px var(--bvm,ui-monospace,monospace);color:#8fa0ad;height:13px;line-height:13px}
+.act8{display:flex;gap:5px;align-items:center}
+.act8 #cgo{height:42px;padding:0 14px!important;font-weight:600!important;white-space:nowrap}
+.act8 #cpil{height:42px;display:flex;align-items:center;gap:7px;white-space:nowrap;min-width:96px}
+.act8 #cpil .pd8{width:8px;height:8px;border-radius:50%;background:#3a4046;flex:none}.act8 #cpil.on .pd8{background:#ffd34a;box-shadow:0 0 8px #ffd34a}
+.act8 #cpil .pt8{display:flex;flex-direction:column;line-height:1.15;text-align:left}.act8 #cpil .pt8 small{font:500 10px var(--bvm,ui-monospace,monospace);color:#ffd34a}
+.act8 #cpil.on{border-color:#ffd34a!important;color:#ffd34a!important}
+.act8 #cpilx{height:42px}
+#cgp .h8,.pp8 .h8{font-weight:600;font-size:13.5px;margin:0 0 10px}
+#cgp .q8{margin:0 0 12px}#cgp .t8{font-size:12.5px;font-weight:600;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}#cgp .t8 span{font-weight:400;color:#8fa0ad;font-size:11.5px;text-align:right}
+.ch8{display:flex;flex-wrap:wrap;gap:5px}
+.c8{padding:5px 9px!important;border:1px solid #2f363c!important;border-radius:3px!important;font-size:12px!important;color:#cfd8de!important;background:transparent!important;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.c8 i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.c8.on{background:#eceff1!important;color:#0b0d0f!important;border-color:#eceff1!important;font-weight:500}
+.c8.cur{border-color:#8fa0ad!important}
+.ds8{font-size:12px;color:#b9c7d2;margin:7px 0 0}
+.cv8{font-size:12px;color:#b9c7d2;margin-top:7px;display:flex;gap:5px;align-items:center}.cv8 button{padding:2px 8px!important;font-size:11.5px!important}.cv8 button.on{background:#eceff1!important;color:#0b0d0f!important}
+.st8{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.st8 button{text-align:left;padding:7px 9px!important;border:1px solid #2f363c!important;border-radius:3px!important;background:transparent!important;color:#eceff1!important;cursor:pointer}
+.st8 button b{display:block;font-size:12.5px}.st8 button small{color:#8fa0ad;font-size:11px}
+.st8 button.on{background:#eceff1!important;color:#0b0d0f!important;border-color:#eceff1!important}.st8 button.on small{color:#3d474f}
+.fd8{display:flex!important;justify-content:space-between;width:100%;font-size:12.5px!important;font-weight:600;padding:7px 0!important;border:0!important;border-top:1px solid #262c31!important;border-radius:0!important;background:transparent!important;color:#eceff1!important;cursor:pointer;margin-top:2px}
+.fd8 span{color:#8fa0ad;font-weight:400;font-size:11.5px}
+.ck8{display:flex;gap:9px;align-items:flex-start;padding:4px 0;cursor:pointer;font-size:12.5px;color:#eceff1}
+.ck8 input{accent-color:#3fc6ea;margin:2px 0 0;width:15px;height:15px;flex:none}
+.ck8 small{display:block;color:#8fa0ad;font-size:11.5px;line-height:1.35}
+.gh8{display:flex;gap:6px;flex-wrap:wrap}
+.g8{position:relative;width:78px;cursor:pointer;font-size:10.5px;color:#b9c7d2}.g8 img{width:78px;height:46px;object-fit:cover;border-radius:3px;display:block;border:1px solid #2f363c}
+.g8 span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g8:focus-visible{outline:2px solid #3fc6ea;outline-offset:2px}
+.sv8{position:absolute!important;right:2px;top:1px;padding:0 3px!important;border:0!important;background:rgba(0,0,0,.45)!important;color:#fff!important;font-size:13px!important;line-height:1.2!important;border-radius:2px!important;cursor:pointer}
+.sv8.on{color:#ffd34a!important}
+.em8{font-size:12px;color:#8fa0ad}
+.pp8{position:fixed;z-index:70;width:440px;max-width:calc(100vw - 12px);box-sizing:border-box;background:#111315;border:1px solid #3a4046;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:14px;color:#eceff1;font:13px var(--bvf,system-ui,sans-serif)}
+.sn8{font-size:14.5px;line-height:2.05;margin-bottom:4px}
+.dd8{position:relative;display:inline-block}
+.ddb8{all:unset;cursor:pointer;border-bottom:1.5px solid #3fc6ea;color:#fff;font-weight:600;padding:0 2px}
+.ddb8:focus-visible{outline:2px solid #3fc6ea}
+.ddl8{position:absolute;left:0;top:100%;background:#191d21;border:1px solid #3a4046;border-radius:3px;min-width:250px;z-index:9;display:none;padding:4px;line-height:1.35}
+.ddl8.open{display:block}
+.ddl8 button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:6px 8px;font-size:12.5px;border-radius:2px}
+.ddl8 button small{display:block;color:#8fa0ad;font-size:11px}
+.ddl8 button:hover,.ddl8 button:focus-visible{background:#262c31}
+.fr8{display:flex;gap:5px;align-items:center;font-size:12.5px;color:#cfd8de;margin:0 0 8px;flex-wrap:wrap}
+.if8{font:500 11px var(--bvm,ui-monospace,monospace);color:#ffd34a;min-height:14px;margin-top:6px}
+.go8{display:block;width:100%;margin-top:8px;padding:9px 0!important;border-radius:3px!important;background:#ffd34a!important;color:#1a1400!important;font-weight:600!important;border:0!important;cursor:pointer}
+.go8.off{background:#262c31!important;color:#eceff1!important}
+#ctag{display:flex!important;flex-wrap:wrap!important;gap:4px!important;overflow:visible!important}
+#ctag button{flex:0 0 auto!important}
+#cpre{display:flex;flex-direction:column;min-height:0}
+#cpg{flex:1 1 auto;overflow-y:auto;min-height:140px;align-content:start}
+.pq8{display:flex;gap:6px;align-items:center;margin:6px 0}
+#psq8{flex:1;min-width:0;background:#0b0d0f;border:1px solid #2f363c;border-radius:4px;color:#eceff1;padding:6px 8px;font:12px var(--bvf,system-ui,sans-serif)}
+#psq8:focus{outline:2px solid #3fc6ea;outline-offset:-1px}
+#psq8.fl8{animation:fl8 .9s}@keyframes fl8{0%,60%{box-shadow:0 0 0 3px #3fc6ea}100%{box-shadow:none}}
+#pqc8{font:500 10.5px var(--bvm,ui-monospace,monospace);color:#8fa0ad;white-space:nowrap}
+.pe8{grid-column:1/-1;font-size:12px;color:#8fa0ad;padding:10px 4px}
+.mk8{position:absolute;left:3px;top:3px;display:flex;gap:2px}.mk8 i{font-style:normal;font-size:10px;line-height:1;background:rgba(0,0,0,.55);color:#eceff1;padding:2px 3px;border-radius:2px}
+#cbx8{border:1px solid #262c31;border-radius:4px;padding:8px 10px;margin-top:8px}
+#cbx8>#cinfo,#cbx8>#csiw,#cbx8>#csimon{border:0!important;margin:0!important;padding:0!important;background:none!important}
+#cbx8>#cinfo.idle{display:none!important}
+#cbx8>#cinfo:not(.idle)~#csiw{display:none}
+#cbx8>#csimon{font-size:11px;color:#8fa0ad;margin-top:6px!important}
+.sb8{display:flex!important;align-items:baseline;gap:7px;width:100%;margin:10px 0 4px!important;padding:4px 0!important;border:0!important;border-bottom:1px solid #262c31!important;border-radius:0!important;background:transparent!important;color:#cfd8de!important;font-size:12px!important;font-weight:600;cursor:pointer;text-align:left}
+.sb8 small{color:#8fa0ad;font-weight:400;font-size:11px;margin-left:auto}
+.q8b{display:block;margin:-2px 0 8px;padding:3px 8px!important;font-size:11.5px!important;border:1px solid #2f363c!important;border-radius:3px!important;background:transparent!important;color:#b9c7d2!important;cursor:pointer}
+.q8b.on{color:#eceff1!important;border-color:#5a6770!important}
+.kcw{padding:0 5px!important;box-sizing:border-box}.kcw .kcn,.kcw .kcm .fl2{font-size:10.5px!important;white-space:nowrap}
+.plm8{min-width:30px}.plm8.on{background:#eceff1!important;color:#0b0d0f!important}
+.pl8x{border-left:2px solid #262c31;padding-left:8px;margin:4px 0}
+#cst.nar8{grid-template-columns:minmax(100px,1fr) minmax(170px,auto) minmax(100px,1fr) auto!important;gap:6px!important}
+#cst.nar8 .th8{display:none}#cst.nar8 .pl8{height:50px;padding:4px 6px}#cst.nar8 .mid8{min-width:170px}#cst.nar8 .xf8{min-width:150px}
+#cst.nar8 .act8 #cgo{padding:0 9px!important}#cst.nar8 .act8 #cpil{min-width:0}#cst.nar8 .pl8 #cgen{width:30px;height:30px}
+#cst .sh8{display:none}#cst.nar8 .lg8{display:none}#cst.nar8 .sh8{display:inline;color:#8fa0ad}
+#cst.xn8 .su8{display:none}#cst.xn8 #ctmo button{padding:2px 5px!important;font-size:11px!important}#cst.xn8 #ctcb{max-width:84px}#cst.xn8 .act8 #cpil .pt8 small{display:none}
+</style>`);
+try{const n=$('#csvn');if(n){n.placeholder=L('Nombre','Name');n.title=L('Nombre del preset','Preset name')}}catch(e){}
+try{const q=$('#csq');if(q){q.placeholder=L('Buscar…','Search…');q.title=L('Buscar un control, un canal, una acción o un preset (Ctrl+K)','Search a control, channel, action or preset (Ctrl+K)')}}catch(e){}
+setTimeout(()=>{try{pqBuild();dkBuild();consUI()}catch(e){console.warn(e)}},300);
 
 </script>
 </body></html>
