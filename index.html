@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.27</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.28</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.27</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.28</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -778,7 +778,7 @@ function frame(now){if(typeof schedFrame=='function')schedFrame();else requestAn
 const d=Math.min(devicePixelRatio||1,PLV().dpr)*PLV().sc;let w=cv.clientWidth*d|0,h=cv.clientHeight*d|0;if(CONS&&!FULL){const o=outRes(w,h);w=o[0];h=o[1]}if(recSize){w=recSize[0];h=recSize[1]}
 analyse();rhythmAuto(!!an&&(!!bsrc||!au.paused||!!lsrc),now);glitchStep(dt,now,!!an&&(!!bsrc||!au.paused||!!lsrc));modulate(!!an&&(!!bsrc||!au.paused||!!lsrc));if(!FX.frz)acc+=dt*V.sp;let k=0;
 while(!FX.frz&&acc>=1&&k++<3){acc-=1;head=(head+1)%R;gl.texSubImage2D(gl.TEXTURE_2D,0,0,head,W,1,gl.LUMINANCE,gl.UNSIGNED_BYTE,row)}if(acc>3)acc=0;
-if(V.omov>=.5&&!FX.frz){if(VIEW){if(!drag&&!VIEW.tgt)VIEW.yaw+=V.rot*dt}else ang+=V.rot*dt}if(CTR){CTR.t+=dt/Math.min(6,Math.max(.8,E.tsp));if(CTR.t>=1)CTR=null}viewSmooth(dt);if(camL<0)camL=camGoal;if(camL!=camGoal){const cd=Math.min(6,Math.max(.8,E.tsp));camL+=Math.sign(camGoal-camL)*Math.min(Math.abs(camGoal-camL),dt/cd)}if(!FX.frz&&cells(dt,now/1000)){gl.activeTexture(gl.TEXTURE1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,CT,CT,gl.LUMINANCE,gl.UNSIGNED_BYTE,cb);gl.activeTexture(gl.TEXTURE0)}if(shotReq){const q=shotReq;shotReq=null;render(q.w,q.h);cv.toBlob(b=>finishShot(b,q),q.mime,.95)}
+if(V.omov>=.5&&!FX.frz){if(VIEW){if(!drag&&!VIEW.tgt&&camMod()!='Cámara libre')VIEW.yaw+=V.rot*dt}else ang+=V.rot*dt}if(CTR){CTR.t+=dt/Math.min(6,Math.max(.8,E.tsp));if(CTR.t>=1)CTR=null}viewSmooth(dt);if(camL<0)camL=camGoal;if(camL!=camGoal){const cd=Math.min(6,Math.max(.8,E.tsp));camL+=Math.sign(camGoal-camL)*Math.min(Math.abs(camGoal-camL),dt/cd)}if(!FX.frz&&cells(dt,now/1000)){gl.activeTexture(gl.TEXTURE1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,CT,CT,gl.LUMINANCE,gl.UNSIGNED_BYTE,cb);gl.activeTexture(gl.TEXTURE0)}if(shotReq){const q=shotReq;shotReq=null;render(q.w,q.h);cv.toBlob(b=>finishShot(b,q),q.mime,.95)}
 if(!fxSkip(now)){trRender(w,h);try{fxPost(w,h)}catch(e){}}}
 function render(w,h){const V=E;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}const bg=bgNow((window.MONO&&MONO.on)?MONO.bg:hsl(V.hA,60,V.bg)),cm=camZ(camParams()),dp=dofParams(cm,w,h),gL=glitchLevel()*((typeof glBurst=='function'&&glBurst())?(MXS.m.kG?0:1):KS.kG),wantD=pok&&dp.R>1.5,wantG=gok&&gL>.002,need=(wantD||wantG)&&w<=MAXT&&h<=MAXT&&ensureFbo(w,h),useD=wantD&&need,useG=wantG&&need&&(!useD||ensureFbo2(w,h));gl.bindFramebuffer(gl.FRAMEBUFFER,need?fbo:null);U('dofm',useD?1:0);U('zc',dp.zc);U('zr',dp.zr);U('lfs',Math.min(1,Math.max(0,(dp.fs-dp.zc)/(2*dp.zr)+.5)));
 gl.viewport(0,0,w,h);{const cb=typeof trBg=='function'?trBg(bg):bg;gl.clearColor(cb[0],cb[1],cb[2],1)};gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -794,7 +794,7 @@ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,lb);gl.drawElements(gl.LINES,nL,gl.UNSIGNE
 function rotJ(p,yw,pt,rl){let[x,y,z]=p,c=Math.cos(yw),s=Math.sin(yw);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(pt);s=Math.sin(pt);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(rl);s=Math.sin(rl);[x,y]=[x*c-y*s,x*s+y*c];return[x,y,z]}
 function unrotJ(p,yw,pt,rl){let[x,y,z]=p,c=Math.cos(-rl),s=Math.sin(-rl);[x,y]=[x*c-y*s,x*s+y*c];c=Math.cos(-pt);s=Math.sin(-pt);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(-yw);s=Math.sin(-yw);[x,z]=[x*c+z*s,-x*s+z*c];return[x,y,z]}
 function viewOut(v){const q=rotJ(v.T,v.yaw,v.pitch,v.roll);return{yaw:v.yaw,pitch:v.pitch,roll:v.roll,x:q[0],y:q[1],z:-q[2],zoom:v.zoom,lens:v.lens,dist:v.dist,dof:v.dof}}
-function navMsg(){$('#nvs').textContent=VIEW?'Vista manual activa'+(E.omov>=.5?' · sigue girando (Movimiento continuo activado)':'')+' · enciende la cámara orbital o la libre para volver a ellas.':''}
+function navMsg(){$('#nvs').textContent=VIEW?'Vista manual activa'+(E.omov>=.5&&camMod()!='Cámara libre'?' · sigue girando (Movimiento continuo activado)':'')+' · enciende la cámara orbital o la libre para volver a ellas.':''}
 function enterManual(){if(VIEW)return;const c=camParams();VIEW={yaw:c.yaw,pitch:c.pitch,roll:c.roll,T:unrotJ([c.x,c.y,-c.z],c.yaw,c.pitch,c.roll),zoom:c.zoom,lens:c.lens,dist:c.dist,dof:c.dof,tgt:null};CTR=null;MA[CAMS[0]]=false;MA[CAMS[1]]=false;modUI();navMsg()}
 function exitManual(toOrb){if(!VIEW)return;const from=viewOut(VIEW);if(toOrb)ang=VIEW.yaw;CTR={from,t:0};VIEW=null;navMsg()}
 const PI2=Math.PI/2,clampP=x=>Math.max(-PI2,Math.min(PI2,x));
@@ -1231,7 +1231,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.27 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.28 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3567,7 +3567,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.27',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.28',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4889,7 +4889,7 @@ Object.assign(I18D,{'Clic derecho: asignar a MIDI o tecla':'Right-click: assign 
 try{I18P.push([/^Asignado: (.+)$/,'Assigned: $1'])}catch(e){}
 
 
-/* ────────── 0.6.27 · panel derecho sin saltos · el Piloto apagado no toca nada al cambiar de canción · la cámara libre se mueve con el ratón ────────── */
+/* ────────── 0.6.27 · panel derecho sin saltos · el Piloto apagado no toca nada al cambiar de canción · girar la vista no cambia el modo de cámara ────────── */
 /* 1 · la caja de abajo del panel derecho tiene alto fijo: si cambia su texto, la lista de controles no se mueve */
 document.head.insertAdjacentHTML('beforeend',`<style>
 #cbx8{flex:none;box-sizing:border-box;height:122px;overflow:hidden;display:flex;flex-direction:column}
@@ -4903,28 +4903,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 try{const L0=document.querySelector('label #plc');if(L0&&L0.parentElement){const t=L0.parentElement.lastChild;if(t&&t.nodeType==3)t.textContent=' '+L('Con el Piloto encendido, cambiar también de preset en cada canción','With the Autopilot on, also change preset on every song')}}catch(e){}
 /* 2 · red de seguridad: sin Piloto, nada automático se lanza por terminar o cambiar de canción */
 {const o=plPlay;plPlay=function(){const a=AUTO.on;let r;if(!a){const f=autoFire;autoFire=function(){};try{r=o.apply(this,arguments)}finally{autoFire=f}}else r=o.apply(this,arguments);return r}}
-/* 3 · cámara libre: arrastrar, la rueda y el doble clic mueven la propia cámara libre (no la pasan a manual ni a orbital) */
-(function(){const cv=document.getElementById('c');if(!cv)return;
- const free=()=>!VIEW&&camMod()=='Cámara libre';let fd=null;
- const wrap=v=>((v+180)%360+360)%360-180;
- const pxs=()=>{const fl=(E.flen||35)/12,d=(E.fkeep??1)>=.5?5*fl/3.1:5;return 2/Math.max(1,Math.min(cv.clientWidth,cv.clientHeight))*d/(fl*(E.fzm||1))};
- /* los controles avanzan de a 1° o 0,01: se acumula el valor exacto para que los movimientos lentos también cuenten */
- const A={};const add=(id,d,w)=>{const a=A[id];let v=(a&&a.s===V[id]?a.v:(V[id]??meta[id].df))+d;if(w)v=wrap(v);else v=Math.max(meta[id].mn,Math.min(meta[id].mx,v));set(id,v);A[id]={v,s:V[id]}};
- const rot=(dx,dy)=>{add('fyaw',dx*.46,true);add('fpit',dy*.46)};
- const pan=(dx,dy)=>{const s=pxs();add('fx',-dx*s);add('fy',dy*s)};
- const zoom=a=>add('fz',-a*2.5);
- cv.addEventListener('pointerdown',e=>{if(!free())return;const mid=e.button===1||(e.button===0&&e.altKey);if(!(mid||(e.button===0&&!e.ctrlKey&&!e.metaKey)))return;e.stopImmediatePropagation();if(mid)e.preventDefault();fd={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pend:!mid,pid:e.pointerId};if(mid){try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.style.cursor='grabbing'}},true);
- cv.addEventListener('pointermove',e=>{if(!fd)return;e.stopImmediatePropagation();if(fd.pend){if(Math.hypot(e.clientX-fd.x0,e.clientY-fd.y0)<5)return;fd.pend=false;fd.x=e.clientX;fd.y=e.clientY;try{navUsed()}catch(x){}try{cv.setPointerCapture(fd.pid)}catch(x){}cv.style.cursor='grabbing';return}
-  const dx=e.clientX-fd.x,dy=e.clientY-fd.y;fd.x=e.clientX;fd.y=e.clientY;if(e.shiftKey)pan(dx,dy);else if(e.ctrlKey||e.metaKey)zoom(dy*.01);else rot(dx,dy)},true);
- const end=e=>{if(!fd)return;fd=null;cv.style.cursor=''},endC=e=>{if(fd)e.stopImmediatePropagation();end(e)};
- cv.addEventListener('pointerup',endC,true);cv.addEventListener('pointercancel',endC,true);
- cv.addEventListener('wheel',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?400:1,dx=e.deltaX*m,dy=e.deltaY*m;
-  if(e.ctrlKey){zoom(dy*.01);return}const mouse=NAVD==='mouse'||(NAVD==='auto'&&isWheel(e));
-  if(mouse){if(e.shiftKey)pan(-dx*.5,-dy*.5);else zoom(dy*.0015)}else{if(e.shiftKey)pan(-dx,-dy);else rot(-dx,-dy)}},{passive:false,capture:true});
- cv.addEventListener('gesturestart',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();cv._gs=e.scale||1},true);
- cv.addEventListener('gesturechange',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();if(e.scale){zoom(Math.log((cv._gs||1)/e.scale));cv._gs=e.scale}},true);
- cv.addEventListener('dblclick',e=>{if(!free())return;e.stopImmediatePropagation();e.preventDefault();try{undoPush('Encuadrar la cámara libre')}catch(x){}UNQ=true;try{set('fx',0);set('fy',0);set('fz',0)}finally{UNQ=false}},true);
-})();
+/* 3 · girar la vista con el ratón ya no cambia el modo de cámara: si estabas en Libre, el canal Cámara sigue en Libre.
+   La vista manual manda mientras la usas; «↺ Cámara automática» o volver a pulsar el modo activo devuelve la cámara a su movimiento. */
+{const o=enterManual;enterManual=function(){if(VIEW)return o.apply(this,arguments);const keep={o:MA[CAMS[0]],l:MA[CAMS[1]]};const r=o.apply(this,arguments);MA[CAMS[0]]=keep.o;MA[CAMS[1]]=keep.l;try{modUI()}catch(e){}try{consUI()}catch(e){}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#csc .cam button');if(!b||!VIEW)return;if((b.dataset.c=='l')===(camMod()=='Cámara libre')){e.stopImmediatePropagation();try{navAuto()}catch(x){}try{consUI()}catch(x){}}},true);
 
 </script>
 </body></html>
