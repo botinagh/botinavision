@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.25</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.26</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.25</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.26</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -1231,7 +1231,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.25 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.26 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3567,7 +3567,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.25',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.26',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4839,6 +4839,54 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .hd8{font:500 10.5px var(--bvm,ui-monospace,monospace)!important;color:#8fa0ad!important;background:none!important;border:0!important;padding:0 2px!important;text-decoration:underline;cursor:pointer;white-space:nowrap}
 #rstp #rst0{margin-left:6px}
 </style>`);
+
+/* ────────── 0.6.26 · «Empieza» vuelve a ser un selector de dos partes · canal elegido resaltado · Restablecer traducido y ordenado ────────── */
+
+/* ===== 1 · «Empieza»: el selector original [Al instante | En el próximo compás], sin copias ===== */
+inspLine=function(){document.querySelectorAll('#csib .q8b').forEach(b=>b.remove());const r2=rowP('lsq');if(r2&&r2.style.display==='none')r2.style.display=''};
+try{inspLine()}catch(e){}
+
+/* ===== 2 · el canal que estás viendo se nota ===== */
+function selMark(){const ss=document.querySelectorAll('#csc .strip');ss.forEach((d,i)=>{const on=SELCH===i;d.classList.toggle('sel',on);d.classList.toggle('pin8',on&&!!PIN)});
+ const c=CHN[SELCH],a=$('#csi');if(c&&a&&a._cl!==c.c){a._cl=c.c;a.style.setProperty('--chc',c.c)}}
+{const o=consUI;consUI=function(){const r=o.apply(this,arguments);try{selMark()}catch(e){}return r}}
+{const o=insShow;insShow=function(){const r=o.apply(this,arguments);try{selMark()}catch(e){}return r}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#csipin'))setTimeout(()=>{try{selMark()}catch(x){}},0)},true);
+setTimeout(()=>{try{selMark()}catch(e){}},700);
+
+/* ===== 3 · Restablecer: todo en el idioma elegido, dos opciones claras ===== */
+{const o=rstAsk;rstAsk=function(){const was=!!RSTA;o.apply(this,arguments);if(was)return;try{const m=$('#rstp');if(!m)return;
+ const d=m.querySelector('.d'),y=$('#rsty'),z=$('#rst0'),n=$('#rstn'),f=m.querySelector('.f'),bx=m.querySelector('.b');
+ if(d)d.textContent=L('Lo excluido no se toca. Ctrl+Z deshace.','Excluded controls are kept. Ctrl+Z undoes.');
+ if(y)y.innerHTML=L('<b>Volver al preset activo</b><small>Deshace lo que cambiaste desde que lo cargaste.</small>','<b>Back to the active preset</b><small>Undoes what you changed since you loaded it.</small>');
+ if(z){z.className='';z.innerHTML=L('<b>Empezar de cero</b><small>Todo a los valores iniciales: Armonía apagada, la línea como línea.</small>','<b>Start from scratch</b><small>Everything to the initial values: Harmony off, the line as a line.</small>')}
+ if(n){n.textContent=L('Cancelar','Cancel');n.className='no8';}
+ if(bx)bx.classList.add('b8');
+ if(f)f.innerHTML=L('Pulsar otra vez ⊙ Restablecer (o su botón MIDI o tecla) = volver al preset activo.<br>Valores de fábrica de todo el programa: <a href="#" id="rstl">Ajustes › Mis datos</a>.','Pressing ⊙ Reset again (or its MIDI button or key) = back to the active preset.<br>Factory values for the whole program: <a href="#" id="rstl">Settings › My data</a>.');
+ const l=$('#rstl');if(l)l.onclick=e=>{e.preventDefault();rstClose();setOpen('data')};
+ if(n&&f)f.after(n);
+ const r=$('#cctr').getBoundingClientRect();m.style.top=Math.max(6,r.top-m.offsetHeight-8)+'px';m.style.left=Math.max(6,Math.min(innerWidth-m.offsetWidth-6,r.right-m.offsetWidth))+'px'}catch(e){}}}
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cs #csc .strip{transition:background-color .18s ease,box-shadow .18s ease}
+#cs #csc .strip.sel{background:color-mix(in srgb,var(--chc,#3cc8f5) 12%,var(--pn,#0f1113))!important;box-shadow:inset 0 3px 0 var(--chc,#3cc8f5),inset 0 0 0 1px color-mix(in srgb,var(--chc,#3cc8f5) 38%,transparent)!important}
+#cs #csc .strip.sel .nmb{color:var(--chc,#eceff1)!important}
+#cs #csc .strip.pin8::after{content:'📌';position:absolute;top:4px;right:3px;font-size:9px;opacity:.85;pointer-events:none}
+#csi .hd{border-bottom:2px solid var(--chc,#24282c);padding-bottom:6px;transition:border-color .18s ease}
+#rstp{width:300px}
+#rstp .b.b8{flex-direction:column;gap:6px}
+#rstp .b.b8 button{flex:none;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 10px;margin:0!important;white-space:normal;line-height:1.3}
+#rstp .b.b8 button b{font-size:13px}
+#rstp .b.b8 button small{font-size:11.5px;font-weight:400;opacity:.8}
+#rstp #rst0{background:#1a2229!important;color:#eceff1!important;border:1px solid #3a4651!important}
+#rstp #rst0:hover{border-color:#3cc8f5!important}
+#rstp .no8{align-self:flex-end;background:none!important;border:0!important;color:#a9b0b5!important;text-decoration:underline;padding:2px 4px!important}
+#rstp .bar i{animation-duration:9s!important}
+@media (prefers-reduced-motion:reduce){#cs #csc .strip,#csi .hd{transition:none}}
+</style>`);
+/* pistas que faltaban en inglés */
+Object.assign(I18D,{'Clic derecho: asignar a MIDI o tecla':'Right-click: assign to MIDI or a key','Asignado:':'Assigned:'});
+try{I18P.push([/^Asignado: (.+)$/,'Assigned: $1'])}catch(e){}
 
 </script>
 </body></html>
