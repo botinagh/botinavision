@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.29</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.30</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.29</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.30</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -1231,7 +1231,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.29 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.30 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3567,7 +3567,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.29',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.30',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4991,6 +4991,120 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #csh #cund,#csh #cundx{flex:none!important}
 @media(max-width:1500px){#csh{gap:4px!important}#csh button{padding-left:5px!important;padding-right:5px!important}}
 #ctm .hd .ctmx:hover{color:#eceff1!important;background:#1a1f23!important}
+</style>`);
+
+
+/* ────────── 0.6.30 · presets: Guardar / Guardar cambios / Guardar como, Ctrl+S · etiquetas propias · borrar también los de fábrica ────────── */
+/* ===== 1 · guardar ===== */
+var PDIRTY=false,PDNOW=null;
+function pOwn(){return !!(NOW&&NOW.id&&NOW.id[0]=='u'&&UP[NOW.id.slice(2)])}
+{const o=undoPush;undoPush=function(lab){const n=UND?UND.length:0,top=UND&&UND[n-1];const r=o.apply(this,arguments);try{if(!UNDREP&&UND&&UND[UND.length-1]!==top&&!/^(Transición|Piloto|Cambio de preset|Borrar|Ocultar|Mostrar|Guardar|Etiquetas|Delete|Save|Tags)/.test(String(lab)))PDIRTY=true}catch(e){}return r}}
+setInterval(()=>{if(NOW!==PDNOW){PDNOW=NOW;PDIRTY=false}try{csvUI()}catch(e){}},400);
+function pUniq(base){const none=!base;base=String(base||L('Mi preset','My preset')).replace(/\s+\d+$/,'').trim()||L('Mi preset','My preset');if(none&&!UP[base]&&!PRE[base])return base;let k=2,n=base+' '+k;while(UP[n]||PRE[n]){k++;n=base+' '+k}return n}
+function csvMsg(t,ok){const m=$('#csvm');if(!m)return;m.textContent=t||'';m.classList.toggle('ok8',!!ok);clearTimeout(csvMsg.t);if(t)csvMsg.t=setTimeout(()=>{m.textContent=''},ok?3500:7000)}
+function csvUI(){const b=$('#csv');if(!b)return;const own=pOwn(),nm=$('#csvn'),typed=nm&&nm.value.trim();
+ const t=typed?L('Guardar','Save'):own&&PDIRTY?L('Guardar cambios','Save changes'):L('Guardar','Save');if(b.textContent!==t)b.textContent=t;if(own&&PDIRTY&&!typed&&b.scrollWidth>b.clientWidth+1){const t2=L('Guardar ●','Save ●');if(b.textContent!==t2)b.textContent=t2}
+ const tt=typed?L('Guardar como «','Save as “')+typed+L('» (Ctrl+S)','” (Ctrl+S)'):own?(PDIRTY?L('Guardar los cambios en «','Save the changes to “')+NOW.name+L('» (Ctrl+S)','” (Ctrl+S)'):L('«','“')+NOW.name+L('» no tiene cambios sin guardar','” has no unsaved changes')):L('Guardar la imagen actual como preset propio (Ctrl+S)','Save the current image as your own preset (Ctrl+S)');if(b.title!==tt)b.title=tt;
+ b.classList.toggle('dirty8',own&&PDIRTY&&!typed);
+ if(nm){const ph=L('Nombre del preset','Preset name');if(nm.placeholder!==ph)nm.placeholder=ph}
+ document.querySelectorAll('#pl8A .nm8,#pl8B .nm8').forEach(e=>{const live=e.closest('.live');e.classList.toggle('dirty8',!!live&&own&&PDIRTY);e.title=live&&own&&PDIRTY?L('Cambios sin guardar (Ctrl+S los guarda)','Unsaved changes (Ctrl+S saves them)'):''})}
+function csvSaveAs(n){const nm=$('#csvn');if(!nm||!CSV0)return;const ex=!!UP[n];pSnap((ex?L('Guardar cambios en «','Save changes to “'):L('Guardar «','Save “'))+n+L('»','”'));
+ const keep=UTAGS(NOW&&NOW.id);nm.value=n;CSV0.call($('#csv'));try{if(keep.length&&UP[n]&&!UP[n].tags){UP[n].tags=keep;pStore()}}catch(e){}
+ PDNOW=NOW;PDIRTY=false;csvMsg(ex?L('Cambios guardados en «','Changes saved to “')+n+L('».','”.'):L('Guardado como «','Saved as “')+n+L('».','”.'),true);csvUI()}
+function csvAsk(n){const nm=$('#csvn');if(!nm)return;nm.value=n;nm.focus();nm.select();csvMsg(L('Escribe un nombre o deja este y pulsa Enter.','Type a name or keep this one and press Enter.'));csvUI()}
+function csvGo(){const nm=$('#csvn');const typed=nm&&nm.value.trim();
+ if(typed){csvSaveAs(typed);return}
+ if(pOwn()){if(!PDIRTY){csvMsg(L('«','“')+NOW.name+L('» ya está guardado. Para una copia, usa ▾ › Guardar como nuevo.','” is already saved. For a copy, use ▾ › Save as new.'));return}csvSaveAs(NOW.name);return}
+ csvAsk(pUniq(NOW&&NOW.name&&(pOwn()?NOW.name:I18T(NOW.name))))}
+var CSV0=null;
+(function(){const b=$('#csv'),nm=$('#csvn');if(!b||!nm)return;CSV0=b.onclick;b.onclick=e=>{e&&e.preventDefault&&e.preventDefault();csvGo()};
+ nm.addEventListener('input',()=>{csvUI();csvMsg('')});
+ const x=document.createElement('button');x.id='csvx';x.textContent='▾';x.title=L('Más formas de guardar','More ways to save');x.setAttribute('aria-haspopup','menu');b.after(x);
+ x.onclick=e=>{e.stopPropagation();const o=$('#csvp');if(o){o.remove();return}const p=document.createElement('div');p.id='csvp';p.setAttribute('role','menu');const own=pOwn();
+  p.innerHTML=`<button data-k="c" ${own?'':'disabled'}>${own?L('Guardar cambios en «','Save changes to “')+hx(NOW.name)+L('»','”'):L('Guardar cambios (solo en tus presets)','Save changes (your presets only)')}<span>Ctrl+S</span></button><button data-k="n">${L('Guardar como nuevo…','Save as new…')}<span>${L('elige el nombre','choose the name')}</span></button>`;
+  document.body.appendChild(p);const r=x.getBoundingClientRect();p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,r.right-p.offsetWidth))+'px';p.style.top=Math.max(6,r.top-p.offsetHeight-6)+'px';
+  p.querySelector('[data-k=c]').onclick=()=>{p.remove();if(pOwn())csvSaveAs(NOW.name)};p.querySelector('[data-k=n]').onclick=()=>{p.remove();csvAsk(pUniq(NOW&&NOW.name&&(pOwn()?NOW.name:I18T(NOW.name))))}};
+ const row=b.parentElement;if(nm.parentElement===row)row.before(nm);const m=document.createElement('div');m.id='csvm';m.setAttribute('role','status');m.setAttribute('aria-live','polite');row.after(m);csvUI()})();
+addEventListener('pointerdown',e=>{const p=$('#csvp');if(p&&!p.contains(e.target)&&e.target.id!=='csvx')p.remove()},true);
+addEventListener('keydown',e=>{if(e.key=='Escape'){const p=$('#csvp');if(p){p.remove();e.stopImmediatePropagation()}}},true);
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||(e.key||'').toLowerCase()!='s')return;e.preventDefault();e.stopImmediatePropagation();try{consTab('pre')}catch(x){}csvGo()},true);
+
+/* ===== 2 · etiquetas propias ===== */
+var UTAG={},UTF='';try{UTAG=JSON.parse(localStorage.getItem('bviz_utag')||'{}')}catch(e){}
+function pStore(){try{localStorage.setItem('bviz_pre',JSON.stringify(UP))}catch(e){}try{pushDB()}catch(e){}}
+function UTAGS(id){if(!id)return[];if(id[0]=='u'){const p=UP[id.slice(2)];return p&&Array.isArray(p.tags)?p.tags.slice():[]}return Array.isArray(UTAG[id])?UTAG[id].slice():[]}
+function utSet(id,tags){tags=[...new Set(tags.map(t=>String(t).trim().toLowerCase().slice(0,24)).filter(Boolean))];if(id[0]=='u'){const p=UP[id.slice(2)];if(!p)return;if(tags.length)p.tags=tags;else delete p.tags;pStore()}else{if(tags.length)UTAG[id]=tags;else delete UTAG[id];try{localStorage.setItem('bviz_utag',JSON.stringify(UTAG))}catch(e){}}
+ if(UTF&&!utAll().includes(UTF))UTF='';CPSIG='';try{SR.items=null}catch(e){}utChips();consPresets()}
+function utAll(){const s=new Set();for(const id of presetList())UTAGS(id).forEach(t=>s.add(t));return[...s].sort((a,b)=>a.localeCompare(b))}
+function utChips(){const t=$('#ctag');if(!t)return;t.querySelectorAll('.ut30').forEach(x=>x.remove());const all=utAll();
+ for(const g of all){const b=document.createElement('button');b.className='ut30'+(UTF===g?' on':'');b.dataset.u=g;b.textContent='#'+g;b.title=L('Ver solo los presets con la etiqueta «','Show only presets tagged “')+g+L('»','”');b.onclick=()=>{UTF=UTF===g?'':g;CPSIG='';utChips();consPresets()};t.appendChild(b)}}
+{const o=consPresets;consPresets=function(){const pl=presetList,pt=ptag,q=typeof PQ8=='string'&&PQ8.trim();
+ if(UTF)presetList=function(){return pl.apply(this,arguments).filter(id=>UTAGS(id).includes(UTF))};
+ if(q)ptag=function(id){return (pt(id)||'')+' '+UTAGS(id).join(' ')};
+ let r;try{r=o.apply(this,arguments)}finally{presetList=pl;ptag=pt}
+ try{document.querySelectorAll('#cpg .ptile').forEach(b=>{const tg=UTAGS(b.dataset.id),k=tg.join(',');if(b._ut===k)return;b._ut=k;const base=(b.title||'').split('\n# ')[0];b.title=tg.length?base+'\n# '+tg.join(' · #'):base})}catch(e){}return r}}
+/* los filtros de sección quitan el de etiqueta y al revés no: se pueden combinar */
+function utEdit(id,el){const o=$('#ptg8');if(o)o.remove();const p=document.createElement('div');p.id='ptg8';p.setAttribute('role','dialog');p.setAttribute('aria-label',L('Etiquetas','Tags'));document.body.appendChild(p);
+ const draw=()=>{const cur=UTAGS(id),sug=utAll().filter(t=>!cur.includes(t));
+  p.innerHTML=`<div class="h30"><b>${L('Etiquetas de «','Tags for “')}${hx(I18T(id.slice(2)))}${L('»','”')}</b><button class="x30" aria-label="${L('Cerrar','Close')}">×</button></div>
+  <div class="cur30">${cur.length?cur.map(t=>`<span class="tg30">#${hx(t)}<button data-rm="${hx(t)}" aria-label="${L('Quitar','Remove')} ${hx(t)}">×</button></span>`).join(''):`<span class="no30">${L('Sin etiquetas todavía.','No tags yet.')}</span>`}</div>
+  <input id="ptgi" maxlength="60" autocomplete="off" placeholder="${L('Nueva etiqueta y Enter (ej.: oscuro, lento)','New tag and Enter (e.g. dark, slow)')}">
+  ${sug.length?`<div class="sg30"><span>${L('Usadas antes:','Used before:')}</span>${sug.map(t=>`<button data-add="${hx(t)}">#${hx(t)}</button>`).join('')}</div>`:''}
+  <div class="ft30">${L('Las etiquetas sirven para filtrar y buscar. No cambian la sección que usa el Piloto.','Tags are for filtering and searching. They don’t change the section the Autopilot uses.')}</div>`;
+  const i=p.querySelector('#ptgi');i.focus();
+  i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();const v=i.value.split(',').map(s=>s.trim()).filter(Boolean);if(v.length){pSnap(L('Etiquetas de «','Tags for “')+id.slice(2)+L('»','”'));utSet(id,[...UTAGS(id),...v]);draw()}}else if(e.key=='Escape'){e.stopPropagation();p.remove()}};
+  p.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{pSnap(L('Etiquetas de «','Tags for “')+id.slice(2)+L('»','”'));utSet(id,UTAGS(id).filter(t=>t!==b.dataset.rm));draw()});
+  p.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{pSnap(L('Etiquetas de «','Tags for “')+id.slice(2)+L('»','”'));utSet(id,[...UTAGS(id),b.dataset.add]);draw()});
+  p.querySelector('.x30').onclick=()=>p.remove()};
+ draw();const r=(el||$('#cpg')).getBoundingClientRect();p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,r.left))+'px';p.style.top=Math.max(6,Math.min(innerHeight-p.offsetHeight-6,r.bottom+4))+'px'}
+addEventListener('pointerdown',e=>{const p=$('#ptg8');if(p&&!p.contains(e.target))p.remove()},true);
+/* deshacer también devuelve las etiquetas de los presets de fábrica */
+{const o=pSnap;pSnap=function(lab){const r=o.apply(this,arguments);try{UND[UND.length-1].ut=JSON.stringify(UTAG)}catch(e){}return r}}
+{const o=undo;undo=function(){const s=UND&&UND.length?UND[UND.length-1]:null,before=JSON.stringify(UTAG);const r=o.apply(this,arguments);try{if(s&&s.ut!=null&&s.ut!==before){UTAG=JSON.parse(s.ut);localStorage.setItem('bviz_utag',s.ut)}utChips();CPSIG='';consPresets()}catch(e){}return r}}
+{const o=undCap;undCap=function(){const s=o.apply(this,arguments);try{if(s)s.ut=JSON.stringify(UTAG)}catch(e){}return s}}
+/* Ctrl+K: también encuentra presets por sus etiquetas */
+{const o=srBuild;srBuild=function(){const it=o.apply(this,arguments);try{for(const x of it){if(x.where&&/^Preset/.test(x.where)){const id=presetList().find(i=>i.slice(2)===x.name);const tg=id?UTAGS(id):[];if(tg.length){x.where+=' · #'+tg.join(' #');x.key=(x.key||'')+' '+srN(tg.join(' '))}}}}catch(e){}SR.items=it;return it}}
+
+/* ===== 3 · borrar también los de fábrica (se recuperan en Ajustes › Mis datos) ===== */
+pHide=function(id){pSnap(L('Borrar «','Delete “')+id.slice(2)+L('»','”'));HID8.add(id);hidSave();if(NEXT&&NEXT.id===id)NEXT=null;if(UTF&&!utAll().includes(UTF))UTF='';CPSIG='';try{SR.items=null}catch(e){}utChips();consPresets();
+ note(L('«'+id.slice(2)+'» borrado. Ctrl+Z lo recupera, y los de fábrica también se restauran en Ajustes › Mis datos.','“'+id.slice(2)+'” deleted. Ctrl+Z brings it back, and built-in presets can also be restored in Settings › My data.'))};
+{const o=autoList;autoList=function(){const l=o.apply(this,arguments).filter(id=>!HID8.has(id));return l.length?l:o.apply(this,arguments)}}
+pMenu=function(id,el){const o=$('#cpm');if(o)o.remove();const m=document.createElement('div');m.id='cpm';const tg=UTAGS(id);
+ const it=[[L('Preparar como siguiente','Cue as next'),L('clic','click'),()=>prep(id)],[L('Pasar a él ahora','Go to it now'),L('doble clic','double-click'),()=>{prep(id);launch(false)}],[L('Asignar tecla o MIDI','Assign key or MIDI'),'',()=>{mapMode(true);MAPM.sel={t:'a',id};mapSelUI()}],[L('Poner en una escena','Put in a scene'),L('arrastrar','drag'),()=>scnPut(id)],[L('Sección: ','Section: ')+(ptag(id)||L('ninguna','none')),L('cambiar','change'),()=>setTimeout(()=>tagMenu(id,el),0)],
+  [L('Etiquetas…','Tags…'),tg.length?'#'+tg.slice(0,3).join(' #')+(tg.length>3?' …':''):L('añadir','add'),()=>setTimeout(()=>utEdit(id,el),0)],
+  [L('Borrar','Delete'),id[0]=='u'?L('Supr · Ctrl+Z deshace','Del · Ctrl+Z undoes'):L('de fábrica · se restaura en Ajustes','built-in · restore in Settings'),()=>id[0]=='u'?pDel(id):pHide(id),'del']];
+ m.innerHTML=`<div style="font-size:12px;font-weight:600;padding:4px 8px 6px;border-bottom:1px solid #22303a;margin-bottom:3px">${hx(I18T(id.slice(2)))}</div>`+it.map((x,i)=>`<button data-i="${i}"${x[3]?' class="del8"':''}>${x[0]}<span>${hx(x[1])}</span></button>`).join('');
+ const r=el.getBoundingClientRect(),pr=$('#csl').getBoundingClientRect();m.style.left=(r.left-pr.left)+'px';m.style.top=(r.bottom-pr.top+4)+'px';$('#csl').appendChild(m);
+ const mr=m.getBoundingClientRect();if(mr.bottom>innerHeight-6)m.style.top=Math.max(4,r.top-pr.top-mr.height-4)+'px';
+ m.querySelectorAll('button').forEach(b=>b.onclick=()=>{it[+b.dataset.i][2]();m.remove()})};
+/* «mostrar N ocultos» ya no se usa: los de fábrica borrados vuelven desde Ajustes */
+document.head.insertAdjacentHTML('beforeend','<style>#pqc8+.hd8{display:none!important}</style>');
+{const o=dataTab;dataTab=function(){const n=HID8.size;return o()+`<div class="card"><b>${L('Presets de fábrica borrados','Deleted built-in presets')}</b><p>${n?L('Borraste '+n+(n==1?' preset de fábrica.':' presets de fábrica.'),'You deleted '+n+(n==1?' built-in preset.':' built-in presets.')):L('No has borrado ningún preset de fábrica.','You haven’t deleted any built-in preset.')}</p><button id="bvrfp" ${n?'':'disabled'}>${L('Restaurar presets de fábrica','Restore built-in presets')}</button></div>`}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bvrfp');if(!b)return;pSnap(L('Restaurar presets de fábrica','Restore built-in presets'));const n=HID8.size;HID8.clear();hidSave();CPSIG='';try{SR.items=null}catch(x){}utChips();consPresets();try{setRender()}catch(x){}note(L('Presets de fábrica restaurados: ','Built-in presets restored: ')+n+'.')});
+setTimeout(()=>{try{utChips()}catch(e){}},900);
+try{Object.assign(I18D,{'Guarda la imagen actual como preset propio':'Saves the current image as your own preset','Nombre del preset':'Preset name'})}catch(e){}
+document.head.insertAdjacentHTML('beforeend',`<style>
+#csvx{padding:0 6px!important;font-size:10px;margin-left:-3px;flex:none}
+#csv{flex:1 1 auto;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#cpex,#cpim{flex:none;padding-left:7px!important;padding-right:7px!important}
+#csvn{display:block;width:100%;box-sizing:border-box;margin-bottom:5px}
+#csv.dirty8{background:#eceff1!important;color:#0b0d0f!important;border-color:#eceff1!important}
+#csvm{min-height:15px;font-size:11px;line-height:1.35;color:#ffcf8a;margin:3px 1px 0}#csvm.ok8{color:#8fd6a8}#csvm:empty{min-height:0;margin:0}
+#csvp{position:fixed;z-index:80;min-width:230px;background:#0b0d0f;border:1px solid #3a4046;border-radius:4px;box-shadow:0 12px 34px rgba(0,0,0,.7);padding:4px}
+#csvp button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none!important;border:0!important;padding:7px 9px!important;color:#eceff1!important;font-size:12px;border-radius:3px!important;cursor:pointer}
+#csvp button:hover:not([disabled]){background:#151a1e!important}#csvp button[disabled]{opacity:.45;cursor:default}#csvp button span{color:#8fa0ad;font-size:11px}
+.nm8.dirty8::after{content:' ●';color:#ffcf8a;font-size:.8em}
+#ctag .ut30{color:#b9a6ff!important;border-color:#3a3456!important}#ctag .ut30.on{background:#b9a6ff!important;color:#0b0d0f!important;border-color:#b9a6ff!important}
+#ptg8{position:fixed;z-index:80;width:290px;background:#0b0d0f;border:1px solid #3a4046;border-radius:4px;box-shadow:0 16px 40px rgba(0,0,0,.75);padding:10px 12px;display:flex;flex-direction:column;gap:8px;font:12.5px var(--bvf,system-ui,sans-serif);color:#eceff1}
+#ptg8 .h30{display:flex;justify-content:space-between;align-items:center;gap:8px}#ptg8 .h30 b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ptg8 .x30{background:none!important;border:0!important;color:#a9b0b5!important;font-size:17px;padding:0 4px!important;cursor:pointer}
+#ptg8 .cur30{display:flex;flex-wrap:wrap;gap:5px}#ptg8 .tg30{display:inline-flex;align-items:center;gap:3px;background:#1d1a2b;color:#d6ccff;border-radius:3px;padding:2px 3px 2px 7px;font-size:12px}
+#ptg8 .tg30 button{background:none!important;border:0!important;color:#a99be6!important;padding:0 3px!important;font-size:13px;cursor:pointer}
+#ptg8 .no30{color:#8fa0ad;font-size:12px}
+#ptgi{background:#10161c;color:#e6edf2;border:1px solid #2a3843;border-radius:4px;padding:6px 8px;font:inherit;font-size:12px}#ptgi:focus{outline:2px solid #3fc6ea;outline-offset:-1px}
+#ptg8 .sg30{display:flex;flex-wrap:wrap;gap:5px;align-items:center}#ptg8 .sg30 span{color:#8fa0ad;font-size:11px;margin-right:2px}
+#ptg8 .sg30 button{background:transparent!important;border:1px dashed #3a3456!important;color:#b9a6ff!important;border-radius:3px!important;padding:2px 6px!important;font-size:11.5px;cursor:pointer}
+#ptg8 .ft30{color:#8fa0ad;font-size:11px;line-height:1.35}
 </style>`);
 
 </script>
