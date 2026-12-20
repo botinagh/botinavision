@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.28</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.29</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.28</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.29</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -1231,7 +1231,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.28 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.29 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3567,7 +3567,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.28',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.29',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4907,6 +4907,91 @@ try{const L0=document.querySelector('label #plc');if(L0&&L0.parentElement){const
    La vista manual manda mientras la usas; «↺ Cámara automática» o volver a pulsar el modo activo devuelve la cámara a su movimiento. */
 {const o=enterManual;enterManual=function(){if(VIEW)return o.apply(this,arguments);const keep={o:MA[CAMS[0]],l:MA[CAMS[1]]};const r=o.apply(this,arguments);MA[CAMS[0]]=keep.o;MA[CAMS[1]]=keep.l;try{modUI()}catch(e){}try{consUI()}catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#csc .cam button');if(!b||!VIEW)return;if((b.dataset.c=='l')===(camMod()=='Cámara libre')){e.stopImmediatePropagation();try{navAuto()}catch(x){}try{consUI()}catch(x){}}},true);
+
+
+/* ────────── 0.6.29 · historial de Ctrl+Z con rehacer · menú del clic derecho junto al control y que se cierra solo ────────── */
+/* ===== 1 · historial ===== */
+var RED=[],SETID=null,UNDREP=false;
+{const o=set;set=function(id,v){if(!UNQ&&RED.length&&meta[id]&&V[id]!==v)set.lt=0;const p=SETID;SETID=id;try{return o.apply(this,arguments)}finally{SETID=p}}}
+{const o=undoPush;undoPush=function(lab){if(UNQ||!UND)return;if(!UNDREP&&undoPush.same===lab&&UND.length)return;if(!UNDREP){undoPush.same=lab;queueMicrotask(()=>{undoPush.same=null})}const top=UND[UND.length-1];let l=lab;
+ if(typeof AUTOING!='undefined'&&AUTOING&&/^Transición a /.test(lab))l='Piloto · '+lab.replace(/^Transición a /,'');
+ o.call(this,l);const s=UND[UND.length-1];if(s&&s!==top){s.t=Date.now();s.id=SETID;if(!UNDREP)RED.length=0}uhxSync()}}
+/* foto del estado actual con el mismo formato que un paso de deshacer (incluye presets propios) */
+function undCap(lab){const u=UNQ,first=UND[0],n=UND.length;UNQ=0;UNDREP=true;let s=null;try{undoPush(lab);s=UND.pop();if(s&&typeof UP!='undefined'&&s.up==null){s.up=JSON.stringify(UP);try{s.hid=[...HID8]}catch(e){}}}finally{UNDREP=false;UNQ=u}if(UND.length<n&&first)UND.unshift(first);return s}
+var redo;
+{const o=undo;
+ undo=function(){if(!UND||!UND.length)return o.apply(this,arguments);const top=UND[UND.length-1],cur=undCap(top.lab);const r=o.apply(this,arguments);if(cur){cur.t=top.t;cur.id=top.id;RED.push(cur)}uhxSync();return r};
+ redo=function(){const r=RED.pop();if(!r){note(L('No hay nada que rehacer.','Nothing to redo.'));uhxSync();return}const cur=undCap(r.lab);UND.push(r);o();if(cur){cur.t=r.t;cur.id=r.id;UND.push(cur)}note(L('Rehecho: ','Redone: ')+uhxName(r)+'.');uhxSync()}}
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=(e.key||'').toLowerCase(),t=e.target;
+ if(!((e.shiftKey&&k=='z')||(!e.shiftKey&&k=='y')))return;if(t&&(t.isContentEditable||t.tagName=='TEXTAREA'||(t.tagName=='INPUT'&&!['range','checkbox','file','button'].includes(t.type))))return;
+ e.preventDefault();e.stopImmediatePropagation();redo()},true);
+function uhxNum(v){if(typeof v!='number')return'—';const a=Math.abs(v);return(a>=100?Math.round(v):a>=10?+v.toFixed(1):+v.toFixed(2)).toLocaleString(LANG=='en'?'en':'es')}
+function uhxName(s){if(s&&s.id&&meta[s.id]){const c=chOfId(s.id);let n=I18T(meta[s.id].lab);if(c)n+=' · '+I18T(chNm(c));return n}let l=String(s&&s.lab||'');const m=/^Cambio de «(.+)»$/.exec(l);if(m)return I18T(m[1]);if(/^Piloto · /.test(l))return L('Piloto · ','Autopilot · ')+l.slice(9).replace(/^«|»$/g,'');return I18T(l)}
+function uhxAge(t){if(!t)return'';const d=Math.max(0,(Date.now()-t)/1000);if(d<60)return L('hace ','')+Math.round(d)+' s'+L('',' ago');if(d<3600)return L('hace ','')+Math.round(d/60)+' min'+L('',' ago');return L('hace ','')+Math.round(d/3600)+' h'+L('',' ago')}
+function uhxDet(s,after){if(!s||!s.id||!meta[s.id]||!after)return'';const a=s.V[s.id],b=after[s.id];if(a===b||typeof a!='number'||typeof b!='number')return'';return uhxNum(a)+' → '+uhxNum(b)}
+function uhxSync(){const b=$('#cund');if(b){b.title=UND&&UND.length?L('Deshacer: ','Undo: ')+uhxName(UND[UND.length-1])+' (Ctrl+Z)':L('Deshacer (Ctrl+Z)','Undo (Ctrl+Z)');b.classList.toggle('dim8',!(UND&&UND.length))}
+ const x=$('#cundx');if(x)x.classList.toggle('dim8',!(UND&&UND.length)&&!RED.length);if($('#uhx'))uhxRender()}
+function uhxRender(){const p=$('#uhx');if(!p)return;const rows=[];
+ for(let j=0;j<RED.length;j++){const s=RED[j],before=j+1<RED.length?RED[j+1].V:V;const det=s.id&&meta[s.id]&&typeof before[s.id]=='number'&&typeof s.V[s.id]=='number'&&before[s.id]!==s.V[s.id]?uhxNum(before[s.id])+' → '+uhxNum(s.V[s.id]):'';rows.push(`<button class="uh8 fut" data-r="${j}"><span class="n">${hx(uhxName(s))}</span><span class="d">${hx(det)}</span><span class="t">${hx(uhxAge(s.t))}</span></button>`)}
+ rows.push(`<div class="uhnow">${L('Ahora','Now')}</div>`);
+ for(let i=UND.length-1;i>=0;i--){const s=UND[i],after=i+1<UND.length?UND[i+1].V:V;rows.push(`<button class="uh8" data-u="${i}"><span class="n">${hx(uhxName(s))}</span><span class="d">${hx(uhxDet(s,after))}</span><span class="t">${hx(uhxAge(s.t))}</span></button>`)}
+ const empty=!UND.length&&!RED.length;
+ p.innerHTML=`<div class="uhhd"><b>${L('Historial','History')}</b><span>Ctrl+Z ${L('deshace','undo')} · Ctrl+Shift+Z ${L('rehace','redo')}</span></div><div class="ls8">${empty?`<div class="uhem">${L('Todavía no hay cambios.','No changes yet.')}</div>`:rows.join('')}</div><div class="ft8">${L('Clic en un paso: vuelves a como estaba justo después de él.','Click a step to go back to right after it.')}</div>`;
+ p.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;let g=0;while(UND.length>i+1&&g++<80)undo();uhxRender()});
+ p.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const j=+b.dataset.r;let g=0;while(RED.length>j&&g++<80)redo();uhxRender()})}
+function uhxClose(){const p=$('#uhx');if(p)p.remove();clearInterval(uhxClose.t);const x=$('#cundx');if(x)x.setAttribute('aria-expanded','false')}
+function uhxOpen(){if($('#uhx')){uhxClose();return}const x=$('#cundx');const p=document.createElement('div');p.id='uhx';p.setAttribute('role','dialog');p.setAttribute('aria-label',L('Historial de cambios','Change history'));document.body.appendChild(p);uhxRender();
+ const r=(x||$('#cund')).getBoundingClientRect();p.style.top=(r.bottom+6)+'px';p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,r.right-p.offsetWidth))+'px';if(x)x.setAttribute('aria-expanded','true');uhxClose.t=setInterval(()=>{if($('#uhx'))uhxRender()},5000)}
+(function(){const b=$('#cund');if(!b||$('#cundx'))return;const x=document.createElement('button');x.id='cundx';x.textContent='▾';x.title=L('Historial de cambios','Change history');x.setAttribute('aria-haspopup','dialog');x.setAttribute('aria-expanded','false');x.onclick=e=>{e.stopPropagation();uhxOpen()};b.after(x);uhxSync()})();
+addEventListener('pointerdown',e=>{const p=$('#uhx');if(p&&!p.contains(e.target)&&!(e.target.closest&&e.target.closest('#cundx,#cund')))uhxClose()},true);
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#uhx')){uhxClose();e.stopImmediatePropagation()}},true);
+try{Object.assign(I18D,{'Cambio de preset':'Preset change','Reset general':'General reset','Aleatorio general':'Global random','Asignación MIDI':'MIDI assignment','Quitar asignación':'Remove assignment','Restablecer':'Reset','Cambiar perilla':'Change knob','Eliminar preset':'Delete preset','Borrar MIDI':'Clear MIDI','Cámara con la energía':'Camera follows energy','La música revela la imagen':'The music reveals the image'})}catch(e){}
+
+/* ===== 2 · menú del clic derecho: junto al control, con ×, y se cierra solo al alejarte ===== */
+var CTXEL=null;addEventListener('contextmenu',e=>{CTXEL=e.target},true);
+function ctxAnc(t){if(!t||!t.closest||t.closest('#ctm'))return null;return t.closest('.kn,.fd,.s,[data-pid],[data-map],button')||t}
+{const o=ctlClose;ctlClose=function(){try{if(CTM&&CTM.anc)CTM.anc.classList.remove('ctmsrc')}catch(e){}clearTimeout(ctlClose.far);ctlClose.far=0;return o.apply(this,arguments)}}
+{const o=ctlMenu;ctlMenu=function(id,x,y){const a=ctxAnc(CTXEL);CTXEL=null;const r=o.apply(this,arguments);if(CTM){CTM.anc=a;if(a)a.classList.add('ctmsrc');ctlPlace()}return r}}
+{const o=ctlPlace;ctlPlace=function(){if(!CTM)return;const a=CTM.anc;if(!a||!a.isConnected)return o();const m=CTM.el,r=a.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight,g=10;
+ /* en la consola de canales: encima de la consola, para que no tape ninguna perilla */
+ const cs=a.closest('#csc');if(cs){const cr=cs.getBoundingClientRect();if(cr.top-g-h>=6){const l=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2));m.style.left=Math.round(l)+'px';m.style.top=Math.round(cr.top-g-h)+'px';return}}
+ let left=r.right+g;if(left+w>innerWidth-6){left=r.left-g-w;if(left<6)left=Math.max(6,Math.min(innerWidth-w-6,CTM.x+14))}
+ const top=Math.max(6,Math.min(innerHeight-h-6,r.top+r.height/2-Math.min(h,160)/2));m.style.left=Math.round(left)+'px';m.style.top=Math.round(top)+'px'}}
+{const o=ctlRender;ctlRender=function(){const r=o.apply(this,arguments);try{if(CTM){const hd=CTM.el.querySelector('.hd');if(hd&&!hd.querySelector('.ctmx')){const b=document.createElement('button');b.className='ctmx';b.type='button';b.textContent='×';b.title=L('Cerrar (Esc)','Close (Esc)');b.setAttribute('aria-label',L('Cerrar','Close'));b.onclick=e=>{e.stopPropagation();ctlClose()};hd.appendChild(b)}}}catch(e){}return r}}
+addEventListener('wheel',e=>{if(CTM&&!CTM.el.contains(e.target))ctlClose()},{capture:true,passive:true});
+addEventListener('blur',()=>{if(CTM)ctlClose()});
+addEventListener('pointermove',e=>{if(!CTM||e.pointerType!=='mouse')return;if(e.buttons){clearTimeout(ctlClose.far);ctlClose.far=0;return}
+ const r=CTM.el.getBoundingClientRect(),D=150,dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom);
+ if(Math.hypot(dx,dy)>D){if(!ctlClose.far){const el=CTM.el;ctlClose.far=setTimeout(()=>{ctlClose.far=0;if(CTM&&CTM.el===el)ctlClose()},500)}}else if(ctlClose.far){clearTimeout(ctlClose.far);ctlClose.far=0}},{passive:true});
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cundx{min-width:0;padding:0 5px!important;margin-left:-2px;font-size:10px}
+#cund.dim8,#cundx.dim8{opacity:.45}
+#uhx{position:fixed;z-index:75;width:330px;max-height:min(70vh,520px);display:flex;flex-direction:column;background:#0b0d0f;border:1px solid #3a4046;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.75);font:12.5px var(--bvf,system-ui,sans-serif);color:#eceff1}
+#uhx .uhhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid #22282d}
+#uhx .uhhd span{font:10.5px var(--bvm,ui-monospace,monospace);color:#8fa0ad}
+#uhx .uhhd b,#uhx .uhhd span{text-decoration:none!important;border:0!important}#uhx .uhhd b{font:600 13px var(--bvf,system-ui,sans-serif)!important;color:#eceff1!important}
+#uhx .ls8{overflow:auto;padding:4px 0}
+#uhx .uh8{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n t" "d d";gap:1px 10px;width:100%;text-align:left;background:none!important;border:0!important;border-radius:0!important;padding:6px 12px!important;color:#eceff1!important;cursor:pointer}
+#uhx .uh8:hover,#uhx .uh8:focus-visible{background:#151a1e!important}
+#uhx .uh8 .n{grid-area:n;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#uhx .uh8 .d{grid-area:d;font:11px var(--bvm,ui-monospace,monospace);color:#8fa0ad}
+#uhx .uh8 .d:empty{display:none}
+#uhx .uh8 .t{grid-area:t;font-size:11px;color:#7f888e;white-space:nowrap}
+#uhx .uh8.fut{opacity:.5}#uhx .uh8.fut .n{font-style:italic}
+#uhx .uhnow{margin:4px 12px;padding:3px 0;border-top:1px solid #3fc6ea;color:#3fc6ea;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+#uhx .uhem{padding:14px 12px;color:#8fa0ad}
+#uhx .ft8{padding:8px 12px;border-top:1px solid #22282d;font-size:11px;color:#8fa0ad}
+.ctmsrc{outline:2px solid #3fc6ea!important;outline-offset:2px;border-radius:3px}
+#ctm .hd .ctmx{order:9;flex:none;align-self:flex-start;margin:-4px -6px 0 2px;width:24px;height:24px;padding:0!important;border:0!important;background:none!important;color:#a9b0b5!important;font-size:17px;line-height:1;cursor:pointer;border-radius:3px!important}
+/* barra superior: que todo quepa (antes el botón de deshacer se salía por la derecha en español) */
+#csh{overflow:hidden}
+#csh #clogo,#csh .lg{flex:0 1 auto!important;min-width:104px!important}
+#csh .sng{min-width:170px!important}
+#csh #srch{min-width:84px!important}
+#csh #cund,#csh #cundx{flex:none!important}
+@media(max-width:1500px){#csh{gap:4px!important}#csh button{padding-left:5px!important;padding-right:5px!important}}
+#ctm .hd .ctmx:hover{color:#eceff1!important;background:#1a1f23!important}
+</style>`);
 
 </script>
 </body></html>
