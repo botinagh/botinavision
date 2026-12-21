@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.39</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.40</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.39</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.40</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -1241,7 +1241,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.39 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.40 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3574,7 +3574,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.39',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.40',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -5313,7 +5313,7 @@ try{Object.assign(TIP,{
 setTimeout(()=>{try{for(const id of['icr','icn','icd','icb','iinv','ism','ifh','ifv','ibm','imb']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}}catch(e){}},900);
 
 
-/* ────────── 0.6.39 · contorno: velocidad y barrido · audio solo en la imagen ────────── */
+/* ────────── 0.6.40 · contorno: velocidad y barrido · audio solo en la imagen ────────── */
 try{Object.assign(SEG7,{icm:[L('Recorrido','Path'),L('Barrido','Sweep')]})}catch(e){}
 try{Object.assign(TIP,{
  icm:L('Recorrido: una chispa sigue los bordes, primero la silueta y luego lo interior. Barrido: de 0 a 50 % el contorno se traza de izquierda a derecha; de 50 a 100 % se borra en la misma dirección. Al cambiar de modo, uno se funde en el otro.','Path: a spark follows the edges, the silhouette first and then the inside. Sweep: from 0 to 50 % the contour is drawn left to right; from 50 to 100 % it is erased in the same direction. Switching modes blends one into the other.'),
@@ -5324,6 +5324,118 @@ try{Object.assign(TIP,{
  iam:L('En 0 toda la malla reacciona a la música. En 1 solo se mueve el área de la imagen y el resto queda quieto. En medio, el resto reacciona menos.','At 0 the whole mesh reacts to the music. At 1 only the image area moves and the rest stays still. In between, the rest reacts less.')})}catch(e){}
 try{delete M.ipl}catch(e){}
 setTimeout(()=>{try{for(const id of['icm','ics','icd','icb','imc','iam']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}}catch(e){}},950);
+
+/* ────────── 0.6.40 · video en el canal Imagen: cada cuadro llega al relieve, al color y a la silueta ────────── */
+{
+window.VID={urls:{},cur:null,rec:null,el:null,miss:false,lt:-1,lp:0,rate:1,t:0,lo:0,hi:255,bgPrev:null,bgT:0,cv:null,cx:null,seekAt:0};
+const isVid=f=>f&&(/^video\//.test(f.type)||/\.(mp4|m4v|webm|mov|mkv|ogv)$/i.test(f.name||''));
+window.isVid40=isVid;
+const fmt=s=>{if(!isFinite(s))return'–';s=Math.max(0,s);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)};
+const VSD={a:0,b:1,sp:1,sy:0,pl:1};
+const blur7=(src,w,h,r)=>{const tmp=new Float32Array(w*h),out=new Float32Array(w*h),n=2*r+1;for(let y=0;y<h;y++){let s=0;const o=y*w;for(let x=-r;x<=r;x++)s+=src[o+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){tmp[o+x]=s/n;s+=src[o+Math.min(w-1,x+r+1)]-src[o+Math.max(0,x-r)]}}
+ for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=tmp[Math.min(h-1,Math.max(0,y))*w+x];for(let y=0;y<h;y++){out[y*w+x]=s/n;s+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x]}}return out};
+const wait=(el,ev,ms)=>new Promise((res,rej)=>{let t=0;const ok=()=>{clearTimeout(t);el.removeEventListener(ev,ok);el.removeEventListener('error',ko);res()},ko=()=>{clearTimeout(t);el.removeEventListener(ev,ok);el.removeEventListener('error',ko);rej(new Error('err'))};el.addEventListener(ev,ok);el.addEventListener('error',ko);t=setTimeout(()=>{el.removeEventListener(ev,ok);el.removeEventListener('error',ko);rej(new Error('timeout'))},ms)});
+const mkEl=url=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.loop=false;v.crossOrigin='anonymous';v.src=url;return v};
+const BAD=()=>note(L('Ese video no se puede abrir aquí. Funcionan MP4 (H.264) y WebM; MOV solo si por dentro es H.264. ProRes o HEVC: conviértelo antes a MP4 H.264.','That video can’t be opened here. MP4 (H.264) and WebM work; MOV only if it is H.264 inside. ProRes or HEVC: convert it to MP4 H.264 first.'));
+
+/* cargar: se guarda un cuadro de muestra (para recientes, el cuentagotas y el contorno); el archivo en sí no se guarda en el navegador */
+window.vidFile=async function(f,relink){let url='';try{url=URL.createObjectURL(f);const v=mkEl(url);await wait(v,'loadeddata',15000);
+ if(!v.videoWidth||!v.videoHeight){URL.revokeObjectURL(url);BAD();return}
+ const dur=isFinite(v.duration)?v.duration:0,pt=dur?Math.min(1,dur*.1):0;if(pt>0){v.currentTime=pt;try{await wait(v,'seeked',8000)}catch(e){}}
+ const sc=Math.min(1,384/Math.max(v.videoWidth,v.videoHeight)),W=Math.max(8,Math.round(v.videoWidth*sc)),H=Math.max(8,Math.round(v.videoHeight*sc));
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data;let op=true;for(let k=3;k<p.length;k+=4)if(p[k]<245){op=false;break}
+ let src=c.toDataURL('image/webp',.92);if(!/^data:image\/webp/.test(src))src=c.toDataURL('image/png');
+ const old=relink&&await imgGet(relink),id=old?old.id:'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name=f.name||L('video','video');
+ let rec=old?{...old,name,w:W,h:H,op,dur,src,t:Date.now()}:{id,kind:'v',name,w:W,h:H,op,dur,t:Date.now(),vs:{...VSD},src};
+ if(op){const st=bgStats(p,W,H);rec.bg={...BGD,...(old&&old.bg||{m:'lum'}),key:(old&&old.bg&&old.bg.key)||st.key};rec.data=await bgRender(rec)}else{rec.data=src;delete rec.bg}
+ v.removeAttribute('src');try{v.load()}catch(e){}
+ VID.urls[id]=url;await imgPut(rec);if(old&&VID.cur===id){VID.cur=null}
+ await imgUse(id);note(L('Video cargado en la malla: cada cuadro mueve el relieve y el color. Ajusta inicio, fin, velocidad y tempo en «Video».','Video loaded into the mesh: every frame moves the relief and the colour. Set start, end, speed and tempo under “Video”.')+(op?L(' Sin transparencias: se recorta por luminosidad; con fondo liso prueba «Quitar fondo».',' No transparency: cut by brightness; with a plain background try “Remove background”.'):''))}
+ catch(e){if(url)URL.revokeObjectURL(url);BAD()}};
+{const o=imgFile;imgFile=function(f){if(isVid(f))return vidFile(f,VID.relink||null).finally(()=>{VID.relink=null});return o.apply(this,arguments)}}
+window.vidRelink=function(){VID.relink=VID.cur;setTimeout(()=>{VID.relink=null},120000);const f=$('#imgfi');if(f){f.value='';f.click()}};
+
+/* el elemento de video sigue a la imagen en uso, venga de donde venga (recientes, presets, escenas) */
+function vidSet(id){const e=VID.el;if(e){try{e.pause();e.removeAttribute('src');e.load()}catch(x){}}VID.el=null;VID.rec=null;VID.miss=false;VID.cur=id;VID.lt=-1;VID.bgPrev=null;
+ if(!id){vidUI();return}imgGet(id).then(r=>{if(VID.cur!==id)return;if(!r||r.kind!=='v'){vidUI();return}r.vs={...VSD,...(r.vs||{})};VID.rec=r;setTimeout(()=>{try{imgUI()}catch(x){}},0);VID.lo=0;VID.hi=255;const u=VID.urls[id];
+  if(!u){VID.miss=true;vidUI();return}const v=mkEl(u);VID.el=v;VID.rate=r.vs.sy?1:r.vs.sp;v.addEventListener('loadedmetadata',()=>{if(isFinite(v.duration)&&v.duration>0&&r.dur!==v.duration){r.dur=v.duration}try{v.currentTime=Math.max(0,(r.vs.a||0)*(r.dur||0))}catch(x){}});
+  v.play().catch(()=>{});vidUI()})}
+async function vidSave(){const r=VID.rec;if(!r)return;const o=await imgGet(r.id);if(o){o.vs={...r.vs};await imgPut(o)}}
+function lumA(p,dst){let lo=255,hi=0;for(let k=0;k<p.length;k+=4){const l=.3*p[k]+.59*p[k+1]+.11*p[k+2];if(l<lo)lo=l;if(l>hi)hi=l}
+ VID.lo+=(lo-VID.lo)*.12;VID.hi+=(hi-VID.hi)*.12;const L0=VID.lo,rg=Math.max(1,VID.hi-L0);for(let k=0,j=0;k<p.length;k+=4,j++){const l=(.3*p[k]+.59*p[k+1]+.11*p[k+2]-L0)/rg;dst[j]=Math.min(1,Math.max(0,(l-.1)/.55))}}
+function alphaOf(p,W,H,o,dst){if(!o||o.m=='none'){dst.fill(1);return}if(o.m=='lum'){lumA(p,dst);return}const a=bgMask(p,W,H,{...o,key:o.key||[0,0,0]});dst.set(a)}
+/* un cuadro: imagen con su alfa y mapa de brillo, en las dos primeras franjas del atlas (el contorno y el revelado salen del cuadro de muestra) */
+function vidFrame(){const v=VID.el,r=VID.rec,W=r.w,H=r.h,cp=IMG.cpx;if(!cp||cp.id!==r.id||cp.w!==W||cp.h!==4*H+6||!IMG.glw)return;
+ if(!VID.cv){VID.cv=document.createElement('canvas')}const c=VID.cv;if(c.width!==W||c.height!==H){c.width=W;c.height=H;VID.cx=c.getContext('2d',{willReadFrequently:true})}const x=VID.cx;
+ x.clearRect(0,0,W,H);x.drawImage(v,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data,N=W*H,a=new Float32Array(N);
+ if(!r.op){for(let k=0;k<N;k++)a[k]=p[k*4+3]/255}else{const now=performance.now(),q=VID.bgPrev&&now-VID.bgT<650?Math.min(1,(now-VID.bgT)/650):1;
+  if(q<1){const p0=new Uint8ClampedArray(p),a0=new Float32Array(N);alphaOf(p0,W,H,VID.bgPrev,a0);alphaOf(p,W,H,r.bg,a);const e=q*q*(3-2*q);for(let k=0;k<N;k++){a[k]=a0[k]+(a[k]-a0[k])*e;for(let c2=0;c2<3;c2++)p[k*4+c2]=p0[k*4+c2]+(p[k*4+c2]-p0[k*4+c2])*e}}
+  else{VID.bgPrev=null;alphaOf(p,W,H,r.bg,a)}for(let k=0;k<N;k++)p[k*4+3]=Math.round(255*a[k])}
+ const e=new Float32Array(N);for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const k=y*W+X,gx=(a[k-W+1]+2*a[k+1]+a[k+W+1])-(a[k-W-1]+2*a[k-1]+a[k+W-1]),gy=(a[k+W-1]+2*a[k+W]+a[k+W+1])-(a[k-W-1]+2*a[k-W]+a[k-W+1]);e[k]=Math.min(1,Math.hypot(gx,gy)*.5)}
+ const sh=blur7(e,W,H,1),hr=Math.max(3,Math.round(Math.max(W,H)/40)),ha=blur7(blur7(e,W,H,hr),W,H,hr);let mh=1e-3,ms=1e-3;for(let k=0;k<N;k++){if(ha[k]>mh)mh=ha[k];if(sh[k]>ms)ms=sh[k]}
+ VID.mh=VID.mh?VID.mh+(mh-VID.mh)*.15:mh;VID.ms=VID.ms?VID.ms+(ms-VID.ms)*.15:ms;
+ const o=new ImageData(W,H),od=o.data;for(let k=0;k<N;k++){const l=(.3*p[k*4]+.59*p[k*4+1]+.11*p[k*4+2])/255;od[k*4]=Math.min(255,255*sh[k]/VID.ms*1.15);od[k*4+1]=Math.min(255,255*ha[k]/VID.mh*1.3);od[k*4+2]=255*l*a[k];od[k*4+3]=255}
+ gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,IMG.tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+ gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.texSubImage2D(gl.TEXTURE_2D,0,0,H+2,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.activeTexture(gl.TEXTURE0)}
+/* reproducción: recorte, velocidad suave y, si se pide, el bucle encaja con los compases */
+window.vidTick=function(){const cur=IMG.has?IMG.cur:null;if(cur!==VID.cur)vidSet(cur);const v=VID.el,r=VID.rec;if(!v||!r)return;
+ const now=performance.now(),dt=Math.min(.1,Math.max(0,(now-(VID.t||now))/1000));VID.t=now;if(v.readyState<1)return;
+ const dur=isFinite(v.duration)&&v.duration>0?v.duration:(r.dur||0);if(!dur)return;const s=r.vs,A=Math.min(dur-.05,Math.max(0,s.a*dur)),B=Math.max(A+.1,Math.min(dur,s.b*dur)),len=B-A;
+ const vis=IMT.p>0&&MA['Imagen']!==false;if(!vis||!s.pl){if(!v.paused)v.pause()}else if(v.paused&&!v.seeking)v.play().catch(()=>{});
+ let tg=s.sp,ph=-1;if(s.sy){const bars=s.sy,k=kcClock(),T=bars*4*k.per/1000;tg=len/T;ph=((k.el/1000)%T)/T}
+ const t=v.currentTime;if(ph>=0&&!v.seeking){let er=ph-(t-A)/len;er-=Math.round(er);if(Math.abs(er)>.25&&now-VID.seekAt>1500){VID.seekAt=now;try{v.currentTime=A+ph*len}catch(x){}}else tg*=1+Math.max(-.12,Math.min(.12,er*1.5))}
+ VID.rate+=(tg-VID.rate)*Math.min(1,dt/.4);const rt=Math.max(.0625,Math.min(16,VID.rate));if(Math.abs(v.playbackRate-rt)>.003)try{v.playbackRate=rt}catch(x){}
+ if(!v.seeking&&(v.ended||t>=B-.03||t<A-.05)){VID.seekAt=now;try{v.currentTime=ph>=0?A+ph*len:A}catch(x){}if(s.pl&&vis)v.play().catch(()=>{})}
+ if(v.readyState>=2&&!v.seeking&&t!==VID.lt&&now-VID.lp>=28){VID.lt=t;VID.lp=now;try{vidFrame()}catch(x){if(!VID.err){VID.err=1;console.error(x)}}}};
+{const o=imU;imU=function(){o.apply(this,arguments);try{vidTick()}catch(e){if(!VID.err2){VID.err2=1;console.error(e)}}}}
+/* al cambiar el fondo, el video funde del recorte anterior al nuevo */
+{const o=bgApply;bgApply=async function(id,patch){const was=VID.rec&&VID.rec.id===id?{...(VID.rec.bg||BGD)}:null;const r=await o.apply(this,arguments);if(was&&VID.rec&&VID.rec.id===id){const n=await imgGet(id);if(n&&n.bg){VID.bgPrev=was;VID.bgT=performance.now();VID.rec.bg=n.bg}}return r}}
+/* con video, el fundido del atlas solo toca el contorno y el revelado: la imagen y el brillo ya los pone cada cuadro */
+{const o=imUp;window.imUp=imUp=function(c,x){if(!(VID.rec&&VID.rec.id===IMG.cur&&VID.el&&IMG.tw))return o.apply(this,arguments);const tw=IMG.tw;IMG.tw=false;try{const old=IMG.cpx,H=VID.rec.h,y0=2*H+4;o.call(this,c,x);const nw=IMG.cpx;
+  if(old&&nw&&old.w===nw.w&&old.h===nw.h&&old.id===nw.id){const w=nw.w,from=old.d.slice(y0*w*4),to=nw.d.slice(y0*w*4),rows=nw.h-y0,cur=new ImageData(w,rows),cd=cur.data,t0=performance.now();
+   const put=()=>{gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,IMG.tex);gl.texSubImage2D(gl.TEXTURE_2D,0,0,y0,gl.RGBA,gl.UNSIGNED_BYTE,cur);gl.activeTexture(gl.TEXTURE0)};
+   const f=()=>{if(IMG.cur!==nw.id)return;const u=Math.min(1,(performance.now()-t0)/650),e=u*u*(3-2*u);for(let i=0;i<cd.length;i++)cd[i]=from[i]+(to[i]-from[i])*e;put();if(u<1)requestAnimationFrame(f)};f()}}finally{IMG.tw=tw}}}
+
+/* panel «Video»: solo aparece con un video cargado */
+function vidBox(){const bx=document.querySelector('.imbx');if(!bx||$('#vd40'))return;const d=document.createElement('div');d.id='vd40';
+ d.innerHTML=`<div class="k">VIDEO</div><div class="vr40"><button id="vdpl"></button><span id="vdtm"></span></div><div class="sm2" id="vdmiss"></div>
+ <label>${L('Inicio','Start')}<input type="range" id="vda" min="0" max="1" step="0.001"><span id="vdav"></span></label>
+ <label>${L('Fin','End')}<input type="range" id="vdb" min="0" max="1" step="0.001"><span id="vdbv"></span></label>
+ <label>${L('Velocidad','Speed')}<input type="range" id="vdsp" min="0.25" max="2" step="0.05"><span id="vdspv"></span></label>
+ <div class="k2">${L('Sincronizar con el tempo (compases)','Sync to tempo (bars)')}</div><div class="seg7 vsy40">${[0,1,2,4,8].map(n=>`<button data-n="${n}">${n||L('No','Off')}</button>`).join('')}</div><div class="sm2" id="vdi40"></div>`;
+ const bg=$('#bg30');if(bg)bg.before(d);else{const rc=$('#imgrc');if(rc)rc.after(d);else bx.appendChild(d)}
+ $('#vdpl').onclick=()=>{const r=VID.rec;if(!r)return;r.vs.pl=r.vs.pl?0:1;vidSave();vidUI()};
+ const sl=(el,k,fx)=>{el.oninput=()=>{const r=VID.rec;if(!r)return;let v=+el.value;if(k=='a')v=Math.min(v,r.vs.b-.01);if(k=='b')v=Math.max(v,r.vs.a+.01);r.vs[k]=v;if(fx)fx(v);clearTimeout(el._t);el._t=setTimeout(vidSave,300);vidUI(true)}};
+ sl($('#vda'),'a',v=>{const e=VID.el,r=VID.rec;if(e&&r&&r.dur)try{e.currentTime=v*r.dur}catch(x){}});sl($('#vdb'),'b');sl($('#vdsp'),'sp');
+ d.querySelectorAll('.vsy40 button').forEach(b=>b.onclick=()=>{const r=VID.rec;if(!r)return;r.vs.sy=+b.dataset.n;vidSave();vidUI()});
+ bx.addEventListener('dragover',e=>{if([...(e.dataTransfer.types||[])].includes('Files')){e.preventDefault();e.stopPropagation()}});
+ bx.addEventListener('drop',e=>{const f=[...(e.dataTransfer.files||[])][0];if(!f)return;e.preventDefault();e.stopPropagation();imgFile(f)})}
+window.vidUI=function(live){vidBox();const d=$('#vd40');if(!d)return;const r=VID.rec;d.style.display=r?'':'none';if(!r)return;const s=r.vs,dur=r.dur||0;
+ $('#vdpl').textContent=s.pl?L('❚❚ Pausa','❚❚ Pause'):L('▶ Reproducir','▶ Play');$('#vdpl').disabled=VID.miss;
+ $('#vdtm').textContent=dur?L('Dura ','Length ')+fmt(dur)+' · '+L('bucle ','loop ')+fmt((s.b-s.a)*dur):'';
+ const m=$('#vdmiss');m.innerHTML='';if(VID.miss){m.append(L('Este video no está enlazado en esta sesión: se ve quieto. ','This video isn’t linked in this session: it shows still. '));const b=document.createElement('button');b.className='pri';b.textContent=L('Ubicar «'+r.name+'»…','Locate “'+r.name+'”…');b.onclick=vidRelink;m.append(b)}
+ for(const k of['a','b','sp']){const el=$('#vd'+k);if(!live||document.activeElement!==el)el.value=s[k]}
+ $('#vdav').textContent=fmt(s.a*dur);$('#vdbv').textContent=fmt(s.b*dur);$('#vdspv').textContent='×'+(+s.sp).toFixed(2);$('#vdsp').disabled=!!s.sy;$('#vdsp').closest('label').classList.toggle('off40',!!s.sy);
+ d.querySelectorAll('.vsy40 button').forEach(b=>b.classList.toggle('sel30',+b.dataset.n===s.sy));
+ $('#vdi40').textContent=s.sy?L('La velocidad se ajusta sola para que el bucle dure justo '+s.sy+(s.sy==1?' compás':' compases')+' y empiece con el compás. El contorno se dibuja sobre el cuadro de muestra.','Speed adjusts itself so the loop lasts exactly '+s.sy+(s.sy==1?' bar':' bars')+' and starts on the bar. The contour is drawn over the sample frame.'):L('El video se repite entre Inicio y Fin, sin sonido. El contorno se dibuja sobre el cuadro de muestra. Para cambiarlo usa «Cargar…» o arrástralo sobre este panel (sobre la salida, un video se usa como canción).','The video loops between Start and End, without sound. The contour is drawn over the sample frame. To change it use “Load…” or drag it onto this panel (on the output, a video is used as a song).')};
+{const o=imgUI;imgUI=function(){const r=o.apply(this,arguments);try{vidUI(true);
+ const f=$('#imgfi');if(f&&!/video/.test(f.accept))f.accept='image/*,video/*,.mov,.mkv,.m4v';
+ const ii=$('#imgin');if(ii&&VID.rec&&IMG.has&&VID.rec.id===IMG.cur){const t0=L('Video','Video')+(VID.miss?L(' · sin enlazar',' · not linked'):'');if(!ii.textContent.startsWith(t0))ii.textContent=t0+(VID.rec.op?' · '+ii.textContent:'')}
+ const rc=$('#imgrc');if(rc)rc.querySelectorAll('.rb').forEach((b,k)=>{const o2=IMG.rec[k];b.classList.toggle('vd40',!!(o2&&o2.kind==='v'))})}catch(e){}return r}}
+document.head.insertAdjacentHTML('beforeend',`<style>
+#vd40{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+#vd40 .vr40{display:flex;align-items:center;gap:8px}#vd40 .vr40 button{min-width:96px}#vd40 .vr40 span{font:10.5px var(--bvm,ui-monospace,monospace);color:#8fa0ad}
+#vd40 label{display:grid;grid-template-columns:90px 1fr 44px;align-items:center;gap:6px;font-size:11.5px;color:#b9c7d2}
+#vd40 label span{font:10.5px var(--bvm,ui-monospace,monospace);color:#8fa0ad;text-align:right}
+#vd40 label.off40{opacity:.4}
+#vd40 .k2{font-size:11.5px;color:#b9c7d2;margin-top:2px}
+#vd40 .vsy40{display:flex}#vd40 .vsy40 button{flex:1;font-size:11px!important;padding:5px 2px!important;white-space:nowrap}
+#vd40 .vsy40 button.sel30{background:#eceff1!important;color:#000!important;font-weight:600}
+#vd40 #vdmiss button{margin-left:4px}
+#imgrc .rb.vd40{position:relative}#imgrc .rb.vd40::after{content:'▶';position:absolute;right:3px;bottom:2px;font-size:8px;color:#fff;text-shadow:0 0 3px #000}
+</style>`);
+setTimeout(()=>{try{imgUI()}catch(e){}},1300);
+}
 
 </script>
 </body></html>
