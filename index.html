@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.42</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.43</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.42</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.43</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -611,7 +611,7 @@ const VS=`attribute vec2 a;uniform sampler2D t;uniform float hd,R,H,ang,tilt,zoo
 float irv(vec2 uv){if(iRv>=1.)return 1.;if(iRv<=0.)return 0.;float p=iRv,e=p*p*(3.-2.*p);if(iSt<.5||(iSt>1.5&&iSt<2.5))return e;if(iSt<1.5){float d=length(uv-.5)/.71;return smoothstep(d,d+.3,p*1.3);}if(iSt<3.5)return smoothstep(uv.x,uv.x+.25,p*1.25);return iFl;}
 uniform vec4 iBox;uniform float iRvlV,iRaV,iRtV,iCmV,iAm;uniform vec4 iW1V,iCtV;uniform vec3 iW2V;
 vec2 cFldV(vec2 uv){vec2 q=vec2((uv.x-iCtV.x)*iCtV.w,uv.y-iCtV.y);return vec2(fract(atan(q.x,-q.y)/6.28318+1.),clamp(length(q)/max(iCtV.z,.02),0.,1.));}float hsV(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}float revV(vec2 uv){if(iRvlV<.5)return 1.;vec4 rv=texture2D(im,vec2(uv.x,iRaV+uv.y*iAt));float o=0.;if(iW1V.x>.001)o+=iW1V.x*smoothstep(rv.r,rv.r+.06,iRtV);if(iW1V.y>.001){float fd=clamp(iRtV/.46,0.,1.)*1.1-.04,fe=clamp((iRtV-.5)/.44,0.,1.)*1.1-.04;o+=iW1V.y*smoothstep(-.03,.03,fd-uv.x)*(1.-smoothstep(-.03,.03,fe-uv.x))*(1.-smoothstep(.93,.985,iRtV));}if(iW1V.z>.001){vec3 c=texture2D(im,vec2(uv.x,uv.y*iAt)).rgb;float r=(1.-dot(c,vec3(.3,.59,.11)))*.7;o+=iW1V.z*smoothstep(r,r+.25,iRtV);}if(iW1V.w>.001||iW2V.x>.001){vec2 f=cFldV(uv);o+=iW1V.w*smoothstep(f.x*.9,f.x*.9+.06,iRtV)+iW2V.x*smoothstep(f.y*.9,f.y*.9+.06,iRtV);}if(iW2V.y>.001){float r=rv.g*.9;o+=iW2V.y*smoothstep(r,r+.06,iRtV);}if(iW2V.z>.001){float r=hsV(floor(uv*24.))*.85;o+=iW2V.z*smoothstep(r,r+.1,iRtV);}return o;}
-vec4 imS(vec2 q){vec2 uv=(vec2(q.x,1.-fract(q.y-iScr))-iBox.xy)/iBox.zw;if(imOn<.5||uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);vec4 c=texture2D(im,vec2(uv.x,uv.y*iAt));c.a*=smoothstep(0.,.02,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)))*irv(uv)*revV(uv);return c;}
+uniform float iVkV,iVlV,iVrV;vec4 imS(vec2 q){vec2 uv=(vec2(q.x,1.-fract(q.y-iScr))-iBox.xy)/iBox.zw;if(imOn<.5||uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);vec4 c=texture2D(im,vec2(uv.x,uv.y*iAt));if(iVkV>.001)c.a=mix(c.a,clamp(((dot(c.rgb,vec3(.3,.59,.11))-iVlV)/max(iVrV,.004)-.1)/.55,0.,1.),iVkV);c.a*=smoothstep(0.,.02,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)))*irv(uv)*revV(uv);return c;}
 uniform float iInv,iSm;
 float imL(vec2 q){vec4 m=imS(q);float l=dot(m.rgb,vec3(.3,.59,.11));return m.a*(.55+.45*mix(l,1.-l,iInv));}
 float hgt(vec2 q){float tv=fract((hd-q.y*(len-1.)+.5)/R);float b=texture2D(t,vec2(q.x,tv)).r*smoothstep(0.,.17,q.x)*smoothstep(1.,.83,q.x);if(iAm>.001)b*=mix(1.,imS(q).a,iAm);if(iRel>0.){float h=imL(q);if(iSm>.001){float r=iSm*.028;vec2 o=vec2(r,0.),p=vec2(r*.7071,r*.7071);h=(h*3.+imL(q+o)+imL(q-o)+imL(q+o.yx)+imL(q-o.yx)+imL(q+p)+imL(q-p)+imL(q+vec2(p.x,-p.y))+imL(q-vec2(p.x,-p.y)))/11.;}b+=iRel*h;}return b;}
@@ -638,7 +638,7 @@ uniform vec4 iBoxF;uniform sampler2D im;uniform float lfs,lext,kM,kR,kL,kC,wk,tL
 vec3 hoHue0(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}vec3 hoHue(float h){if(hoPl<.5)return hoHue0(h);float t=fract(h)*3.;return t<1.?mix(hp0,hp1,t):t<2.?mix(hp1,hp2,t-1.):mix(hp2,hp0,t-2.);}float hoH2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec3 trT(vec3 c){float l=smoothstep(.02,.92,dot(c,vec3(.299,.587,.114)));if(uTr==1.)return vec3(l);if(uTr==2.)return 1.-c;if(uTr==3.)return vec3(1.-l);if(uTr==4.){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));return vec3(mx+mn)-c;}return c;}
 uniform float iRvl,iRa,iRt,iCm,iTk,iHl;uniform vec4 iW1,iCt;uniform vec3 iW2;vec2 cFld(vec2 uv){vec2 q=vec2((uv.x-iCt.x)*iCt.w,uv.y-iCt.y);return vec2(fract(atan(q.x,-q.y)/6.28318+1.),clamp(length(q)/max(iCt.z,.02),0.,1.));}float hs(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}float revF(vec2 uv){if(iRvl<.5)return 1.;vec4 rv=texture2D(im,vec2(uv.x,iRa+uv.y*iAtF));float o=0.;if(iW1.x>.001)o+=iW1.x*smoothstep(rv.r,rv.r+.06,iRt);if(iW1.y>.001){float fd=clamp(iRt/.46,0.,1.)*1.1-.04,fe=clamp((iRt-.5)/.44,0.,1.)*1.1-.04;o+=iW1.y*smoothstep(-.03,.03,fd-uv.x)*(1.-smoothstep(-.03,.03,fe-uv.x))*(1.-smoothstep(.93,.985,iRt));}if(iW1.z>.001){vec3 c=texture2D(im,vec2(uv.x,uv.y*iAtF)).rgb;float r=(1.-dot(c,vec3(.3,.59,.11)))*.7;o+=iW1.z*smoothstep(r,r+.25,iRt);}if(iW1.w>.001||iW2.x>.001){vec2 f=cFld(uv);o+=iW1.w*smoothstep(f.x*.9,f.x*.9+.06,iRt)+iW2.x*smoothstep(f.y*.9,f.y*.9+.06,iRt);}if(iW2.y>.001){float r=rv.g*.9;o+=iW2.y*smoothstep(r,r+.06,iRt);}if(iW2.z>.001){float r=hs(floor(uv*24.))*.85;o+=iW2.z*smoothstep(r,r+.1,iRt);}return o;}
-vec2 iUV=vec2(-1.);vec4 imF(){if(imOnF<.5)return vec4(0.);vec2 uv=(vec2(vU,1.-fract(vD-iScrF))-iBoxF.xy)/iBoxF.zw;iUV=uv;if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);vec4 c=texture2D(im,vec2(uv.x,uv.y*iAtF));c.a*=smoothstep(0.,.02,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)))*irvF(uv)*revF(uv);return c;}uniform float iCn,iCi,iCa,iCw;uniform vec3 iCc;
+uniform float iVk,iVl,iVr;vec2 iUV=vec2(-1.);vec4 imF(){if(imOnF<.5)return vec4(0.);vec2 uv=(vec2(vU,1.-fract(vD-iScrF))-iBoxF.xy)/iBoxF.zw;iUV=uv;if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);vec4 c=texture2D(im,vec2(uv.x,uv.y*iAtF));if(iVk>.001)c.a=mix(c.a,clamp(((dot(c.rgb,vec3(.3,.59,.11))-iVl)/max(iVr,.004)-.1)/.55,0.,1.),iVk);c.a*=smoothstep(0.,.02,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)))*irvF(uv)*revF(uv);return c;}uniform float iCn,iCi,iCa,iCw;uniform vec3 iCc;
 void acc(float w,float t,inout vec3 a){float d=iCn-t;a+=w*vec3(smoothstep(-.006,0.,d),iCn<.999?exp(-max(d,0.)*70.):0.,.5+.5*exp(-max(d,0.)*9.));}vec3 imCont(){if(iCi<=0.||imOnF<.5||iUV.x<0.||iUV.y<0.||iUV.x>1.||iUV.y>1.)return vec3(0.);vec4 g=texture2D(im,vec2(iUV.x,iCa+iUV.y*iAtF));if(g.r<.004)return vec3(0.);float dd=1.-g.r,wd=iTk,m=1.-smoothstep(wd-.045,wd+.035,dd),msk=max(m,exp(-dd/(wd*.7+.035))*iHl);if(msk<.004)return vec3(0.);float k=smoothstep(iCw-.06,iCw+.06,g.b);vec3 a=vec3(0.);if(iW1.x>.001)acc(iW1.x,g.g/(iRvl>.5?1.:.7),a);if(iW1.y>.001){float x=iUV.x,fd=clamp(iCn/.46,0.,1.)*1.1-.04,fe=clamp((iCn-.5)/.44,0.,1.)*1.1-.04,db=fd-x;a+=iW1.y*vec3(smoothstep(-.015,0.,db)*(1.-smoothstep(-.015,0.,fe-x))*(1.-smoothstep(.93,.985,iCn)),iCn<.46?exp(-max(db,0.)*60.):0.,.5+.5*exp(-max(db,0.)*6.));}if(iW1.z>.001)acc(iW1.z,(1.-g.b)*.9,a);if(iW1.w>.001||iW2.x>.001){vec2 f=cFld(iUV);if(iW1.w>.001)acc(iW1.w,f.x*.92,a);if(iW2.x>.001)acc(iW2.x,f.y*.92,a);}if(iW2.y>.001)acc(iW2.y,texture2D(im,vec2(iUV.x,iRa+iUV.y*iAtF)).g*.92,a);if(iW2.z>.001)acc(iW2.z,mix(hs(floor(iUV*56.)),1.-g.b,.25)*.9,a);float lit=a.x,fr=a.y,tr=a.z;if(lit<=0.)return vec3(0.);float v=msk*k*lit*iCi*smoothstep(0.,.015,min(min(iUV.x,1.-iUV.x),min(iUV.y,1.-iUV.y)));float core=1.-smoothstep(0.,wd*.4,dd);return (iCc*(.55+.45*v)*v*(tr+fr*1.5)+vec3(1.)*core*v*(.5*tr+fr*1.2))*1.25;}
 vec3 imGlow(vec4 M){if(iGl<=0.||imOnF<.5||iUV.x<0.||iUV.y<0.||iUV.x>1.||iUV.y>1.)return vec3(0.);vec4 g=texture2D(im,vec2(iUV.x,iAo+iUV.y*iAtF));float r=irvF(iUV)*revF(iUV)*smoothstep(0.,.015,min(min(iUV.x,1.-iUV.x),min(iUV.y,1.-iUV.y)));vec3 o=vec3(0.);if(iBm<.5||iBm>1.5)o+=iEc*(g.r*1.7+g.g*.8);if(iBm>.5){float f=smoothstep(iTh,iTh+.18,g.b);o+=(iFm>.5?iFc:min(M.rgb*1.25+.06,vec3(1.)))*f*.85;}return o*iGl*r;}
 #ifdef DER
@@ -1241,7 +1241,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.42 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.43 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3574,7 +3574,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.42',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.43',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -5318,7 +5318,7 @@ try{Object.assign(TIP,{
 setTimeout(()=>{try{for(const id of['icr','icn','icd','icb','iinv','ism','ifh','ifv','ibm','imb']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}}catch(e){}},900);
 
 
-/* ────────── 0.6.42 · contorno: velocidad y barrido · audio solo en la imagen ────────── */
+/* ────────── 0.6.43 · contorno: velocidad y barrido · audio solo en la imagen ────────── */
 try{Object.assign(SEG7,{icm:[L('Recorrido','Path'),L('Barrido','Sweep')]})}catch(e){}
 try{Object.assign(TIP,{
  icm:L('Recorrido: una chispa sigue los bordes, primero la silueta y luego lo interior. Barrido: de 0 a 50 % el contorno se traza de izquierda a derecha; de 50 a 100 % se borra en la misma dirección. Al cambiar de modo, uno se funde en el otro.','Path: a spark follows the edges, the silhouette first and then the inside. Sweep: from 0 to 50 % the contour is drawn left to right; from 50 to 100 % it is erased in the same direction. Switching modes blends one into the other.'),
@@ -5330,7 +5330,7 @@ try{Object.assign(TIP,{
 try{delete M.ipl}catch(e){}
 setTimeout(()=>{try{for(const id of['icm','ics','icd','icb','imc','iam']){const r=$('#i_'+id),row=r&&r.closest('.s')&&r.closest('.s').parentElement;if(row&&TIP[id])row.title=TIP[id]}}catch(e){}},950);
 
-/* ────────── 0.6.42 · video en el canal Imagen: cada cuadro llega al relieve, al color y a la silueta ────────── */
+/* ────────── 0.6.43 · video en el canal Imagen: cada cuadro llega al relieve, al color y a la silueta ────────── */
 {
 window.VID={urls:{},cur:null,rec:null,el:null,miss:false,lt:-1,lp:0,rate:1,t:0,lo:0,hi:255,bgPrev:null,bgT:0,cv:null,cx:null,seekAt:0};
 const isVid=f=>f&&(/^video\//.test(f.type)||/\.(mp4|m4v|webm|mov|mkv|ogv)$/i.test(f.name||''));
@@ -5340,7 +5340,7 @@ const VSD={a:0,b:1,sp:1,sy:0,pl:1};
 const blur7=(src,w,h,r)=>{const tmp=new Float32Array(w*h),out=new Float32Array(w*h),n=2*r+1;for(let y=0;y<h;y++){let s=0;const o=y*w;for(let x=-r;x<=r;x++)s+=src[o+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){tmp[o+x]=s/n;s+=src[o+Math.min(w-1,x+r+1)]-src[o+Math.max(0,x-r)]}}
  for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=tmp[Math.min(h-1,Math.max(0,y))*w+x];for(let y=0;y<h;y++){out[y*w+x]=s/n;s+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x]}}return out};
 const wait=(el,ev,ms)=>new Promise((res,rej)=>{let t=0;const ok=()=>{clearTimeout(t);el.removeEventListener(ev,ok);el.removeEventListener('error',ko);res()},ko=()=>{clearTimeout(t);el.removeEventListener(ev,ok);el.removeEventListener('error',ko);rej(new Error('err'))};el.addEventListener(ev,ok);el.addEventListener('error',ko);t=setTimeout(()=>{el.removeEventListener(ev,ok);el.removeEventListener('error',ko);rej(new Error('timeout'))},ms)});
-const mkEl=url=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.loop=false;v.crossOrigin='anonymous';v.src=url;return v};
+const mkEl=url=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.loop=false;v.crossOrigin='anonymous';v.setAttribute('aria-hidden','true');v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';v.src=url;return v};
 const BAD=()=>note(L('Ese video no se puede abrir aquí. Funcionan MP4 (H.264) y WebM; MOV solo si por dentro es H.264. ProRes o HEVC: conviértelo antes a MP4 H.264.','That video can’t be opened here. MP4 (H.264) and WebM work; MOV only if it is H.264 inside. ProRes or HEVC: convert it to MP4 H.264 first.'));
 
 /* cargar: se guarda un cuadro de muestra (para recientes, el cuentagotas y el contorno); el archivo en sí no se guarda en el navegador */
@@ -5353,7 +5353,7 @@ window.vidFile=async function(f,relink){let url='';try{url=URL.createObjectURL(f
  const old=relink&&await imgGet(relink),id=old?old.id:'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name=f.name||L('video','video');
  let rec=old?{...old,name,w:W,h:H,op,dur,src,t:Date.now()}:{id,kind:'v',name,w:W,h:H,op,dur,t:Date.now(),vs:{...VSD},src};
  if(op){const st=bgStats(p,W,H);rec.bg={...BGD,...(old&&old.bg||{m:'lum'}),key:(old&&old.bg&&old.bg.key)||st.key};rec.data=await bgRender(rec)}else{rec.data=src;delete rec.bg}
- v.removeAttribute('src');try{v.load()}catch(e){}
+ try{v.remove()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}
  VID.urls[id]=url;await imgPut(rec);if(old&&VID.cur===id){VID.cur=null}
  await imgUse(id);note(L('Video cargado en la malla: cada cuadro mueve el relieve y el color. Ajusta inicio, fin, velocidad y tempo en «Video».','Video loaded into the mesh: every frame moves the relief and the colour. Set start, end, speed and tempo under “Video”.')+(op?L(' Sin transparencias: se recorta por luminosidad; con fondo liso prueba «Quitar fondo».',' No transparency: cut by brightness; with a plain background try “Remove background”.'):''))}
  catch(e){if(url)URL.revokeObjectURL(url);BAD()}};
@@ -5361,9 +5361,9 @@ window.vidFile=async function(f,relink){let url='';try{url=URL.createObjectURL(f
 window.vidRelink=function(){VID.relink=VID.cur;setTimeout(()=>{VID.relink=null},120000);const f=$('#imgfi');if(f){f.value='';f.click()}};
 
 /* el elemento de video sigue a la imagen en uso, venga de donde venga (recientes, presets, escenas) */
-function vidSet(id){try{vidEdgesReset41()}catch(x){}const e=VID.el;if(e){try{e.pause();e.removeAttribute('src');e.load()}catch(x){}}VID.el=null;VID.rec=null;VID.miss=false;VID.cur=id;VID.lt=-1;VID.bgPrev=null;
+function vidSet(id){try{vidEdgesReset41()}catch(x){}const e=VID.el;if(e){try{e.pause();e.removeAttribute('src');e.load();e.remove()}catch(x){}}VID.el=null;VID.rec=null;VID.miss=false;VID.cur=id;VID.lt=-1;VID.bgPrev=null;
  if(!id){vidUI();return}imgGet(id).then(r=>{if(VID.cur!==id)return;if(!r||r.kind!=='v'){vidUI();return}r.vs={...VSD,...(r.vs||{})};VID.rec=r;setTimeout(()=>{try{imgUI()}catch(x){}},0);VID.lo=0;VID.hi=255;const u=VID.urls[id];
-  if(!u){VID.miss=true;vidUI();return}const v=mkEl(u);VID.el=v;VID.rate=r.vs.sy?1:r.vs.sp;v.addEventListener('loadedmetadata',()=>{if(isFinite(v.duration)&&v.duration>0&&r.dur!==v.duration){r.dur=v.duration}try{v.currentTime=Math.max(0,(r.vs.a||0)*(r.dur||0))}catch(x){}});
+  if(!u){VID.miss=true;vidUI();return}const v=mkEl(u);document.body.appendChild(v);VID.el=v;VID.rate=r.vs.sy?1:r.vs.sp;v.addEventListener('loadedmetadata',()=>{if(isFinite(v.duration)&&v.duration>0&&r.dur!==v.duration){r.dur=v.duration}try{v.currentTime=Math.max(0,(r.vs.a||0)*(r.dur||0))}catch(x){}});
   v.play().catch(()=>{});vidUI()})}
 async function vidSave(){const r=VID.rec;if(!r)return;const o=await imgGet(r.id);if(o){o.vs={...r.vs};await imgPut(o)}}
 function lumA(p,dst){let lo=255,hi=0;for(let k=0;k<p.length;k+=4){const l=.3*p[k]+.59*p[k+1]+.11*p[k+2];if(l<lo)lo=l;if(l>hi)hi=l}
@@ -5431,7 +5431,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 setTimeout(()=>{try{imgUI()}catch(e){}},1300);
 }
 
-/* ────────── 0.6.42 · contorno: grosor, cinco animaciones nuevas, contorno vivo en video; canal Imagen / Video ────────── */
+/* ────────── 0.6.43 · contorno: grosor, cinco animaciones nuevas, contorno vivo en video; canal Imagen / Video ────────── */
 try{Object.assign(SEG7,{icm:[L('Recorrido','Path'),L('Barrido','Sweep'),L('Revelado','Develop'),L('Giro','Orbit'),L('Eclosión','Bloom'),L('Talla','Carve'),L('Polvo','Dust')]})}catch(e){}
 try{Object.assign(I18D,{'Contorno: grosor':'Contour: thickness','Imagen / Video':'Image / Video','IMAGEN / VIDEO':'IMAGE / VIDEO'})}catch(e){}
 try{Object.assign(TIP,{
@@ -5490,7 +5490,7 @@ window.vidEdgesReset41=()=>{ST.fresh=true};
    const sm=bx.querySelector(':scope>.sm2');if(sm){const t5=L('También puedes soltar una imagen sobre la salida, o una imagen o un video sobre este panel.','You can also drop an image onto the output, or an image or a video onto this panel.');if(sm.textContent!==t5)sm.textContent=t5}}}catch(e){}};
  {const o=imgUI;imgUI=function(){const r=o.apply(this,arguments);fix();return r}}setInterval(fix,700);setTimeout(fix,1400)}
 
-/* ────────── 0.6.42 · video fluido (proceso aparte), contorno refinado, bucle del contorno con el tempo ────────── */
+/* ────────── 0.6.43 · video fluido (proceso aparte), contorno refinado, bucle del contorno con el tempo ────────── */
 {
 /* ---- todo el trabajo de cada cuadro: corre en un Worker; si no se puede, aquí mismo ---- */
 function procMain(){
@@ -5540,7 +5540,7 @@ function procMain(){
  /* un cuadro completo */
  function proc(m){const {W,H}=m,p=m.buf,N=W*H,a=buf('a',N,Float32Array);if(m.reset){S.fresh=true;S.lo=0;S.hi=255;S.mh=0;S.ms=0}
   if(!m.op){for(let k=0;k<N;k++)a[k]=p[k*4+3]/255}else{if(m.q<1&&m.bgPrev){const p0=new Uint8ClampedArray(p),a0=buf('a0',N,Float32Array);alphaOf(p0,W,H,m.bgPrev,a0);alphaOf(p,W,H,m.bg,a);const e=m.q*m.q*(3-2*m.q);for(let k=0;k<N;k++){a[k]=a0[k]+(a[k]-a0[k])*e;for(let c=0;c<3;c++)p[k*4+c]=p0[k*4+c]+(p[k*4+c]-p0[k*4+c])*e}}else alphaOf(p,W,H,m.bg,a);for(let k=0;k<N;k++)p[k*4+3]=Math.round(255*a[k])}
-  const out={buf:p,W,H,maps:null,o:null,rv:null,ct:null},tr=[p.buffer];
+  const out={buf:m.img?p:null,W,H,maps:null,o:null,rv:null,ct:null,lo:S.lo,hi:S.hi},tr=m.img?[p.buffer]:[];
   /* el mapa de brillo (bordes y halo) solo lo usa «Brillo»: si está en 0 no se calcula */
   if(m.maps){const e=buf('e',N,Float32Array);e.fill(0);for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const k=y*W+X,gx=(a[k-W+1]+2*a[k+1]+a[k+W+1])-(a[k-W-1]+2*a[k-1]+a[k+W-1]),gy=(a[k+W-1]+2*a[k+W]+a[k+W+1])-(a[k-W-1]+2*a[k-W]+a[k-W+1]);e[k]=Math.min(1,Math.sqrt(gx*gx+gy*gy)*.5)}
    const sh=bl(e,W,H,1,buf('sh',N,Float32Array)),hr=Math.max(3,Math.round(Math.max(W,H)/40)),ha=bl(bl(e,W,H,hr,buf('h1',N,Float32Array)),W,H,hr,buf('h2',N,Float32Array));let mh=1e-3,ms=1e-3;for(let k=0;k<N;k++){if(ha[k]>mh)mh=ha[k];if(sh[k]>ms)ms=sh[k]}
@@ -5554,19 +5554,30 @@ let WK=null,WOK=false;try{WK=new Worker(URL.createObjectURL(new Blob([SRC],{type
 const PROC=WK?null:(window.bgMask=bgMask,procMain());
 VID.busy=false;VID.wk=!!WK;
 const upload=(r,H,W)=>{gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,IMG.tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);const u8=b=>new Uint8Array(b.buffer||b);
- gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,u8(r.buf));if(r.maps)gl.texSubImage2D(gl.TEXTURE_2D,0,0,H+2,W,H,gl.RGBA,gl.UNSIGNED_BYTE,u8(r.maps));
+ if(r.buf&&!VID.gpu)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,u8(r.buf));if(r.lo!=null){VID.lo=r.lo;VID.hi=r.hi}if(r.maps)gl.texSubImage2D(gl.TEXTURE_2D,0,0,H+2,W,H,gl.RGBA,gl.UNSIGNED_BYTE,u8(r.maps));
  if(r.o){gl.texSubImage2D(gl.TEXTURE_2D,0,0,2*H+4,W,H,gl.RGBA,gl.UNSIGNED_BYTE,u8(r.o));gl.texSubImage2D(gl.TEXTURE_2D,0,0,3*H+6,W,H,gl.RGBA,gl.UNSIGNED_BYTE,u8(r.rv));IMG.ct=r.ct}gl.activeTexture(gl.TEXTURE0)};
 let job=null;
 if(WK){WK.onmessage=e=>{VID.busy=false;const r=e.data,j=job;job=null;if(r.err){if(!VID.werr){VID.werr=1;console.error(r.err)}return}const cp=IMG.cpx;if(!j||!VID.rec||VID.rec.id!==j.id||!cp||cp.id!==j.id||cp.w!==r.W||cp.h!==4*r.H+6)return;try{upload(r,r.H,r.W)}catch(x){}VID.wt=performance.now()-j.t0};
  WK.onerror=e=>{VID.busy=false;if(!VID.werr){VID.werr=1;console.error(e.message||e)}}}
 window.vidFrame42=function(){const v=VID.el,r=VID.rec,W=r.w,H=r.h,cp=IMG.cpx;if(!cp||cp.id!==r.id||cp.w!==W||cp.h!==4*H+6||!IMG.glw)return;
- if(VID.busy){if(performance.now()-VID.bt<1500)return;VID.busy=false}
- if(!VID.cv)VID.cv=document.createElement('canvas');const c=VID.cv;if(c.width!==W||c.height!==H){c.width=W;c.height=H;VID.cx=c.getContext('2d',{willReadFrequently:true})}const x=VID.cx;
- x.clearRect(0,0,W,H);x.drawImage(v,0,0,W,H);const d=x.getImageData(0,0,W,H);
  const now=performance.now(),q=VID.bgPrev&&now-VID.bgT<650?Math.min(1,(now-VID.bgT)/650):1;if(q>=1)VID.bgPrev=null;
- const ed=((IMG.cn||0)>.002&&(E.icb??V.icb??.7)>.001)||(E.icr??V.icr??0)>=.5;
- const m={buf:d.data,W,H,op:!!r.op,bg:r.bg||null,bgPrev:VID.bgPrev,q,maps:(E.imb??V.imb??0)>.001,edges:ed,rf:Math.max(0,Math.min(1,E.icf??V.icf??.7)),rvOn:(E.icr??V.icr??0)>=.5,reset:VID.rs42!==r.id};VID.rs42=r.id;
+ /* el cuadro se escala en la tarjeta gráfica (lienzo acelerado) y sube directo a la textura: el video se mueve a su ritmo real */
+ if(!VID.gc)VID.gc=document.createElement('canvas');const g=VID.gc;if(g.width!==W||g.height!==H){g.width=W;g.height=H;VID.gx=g.getContext('2d')}const gx=VID.gx;gx.clearRect(0,0,W,H);gx.drawImage(v,0,0,W,H);
+ const md=r.op?((r.bg&&r.bg.m)||'lum'):'alpha',gpu=md!=='edge'&&!(VID.bgPrev&&VID.bgPrev.m==='edge');VID.gpu=gpu;VID.lum=gpu&&md==='lum';
+ if(gpu){gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,IMG.tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  if(md==='lum'||md==='none'){/* sin alfa propio: el recorte lo decide la tarjeta gráfica (por luminosidad) o no hay recorte */}
+  gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,g);gl.activeTexture(gl.TEXTURE0)}
+ /* el proceso aparte solo trabaja si hace falta: «quitar fondo», brillo, contorno, o (cada pocos cuadros) la luminosidad de referencia */
+ const ed=((IMG.cn||0)>.002&&(E.icb??V.icb??.7)>.001)||(E.icr??V.icr??0)>=.5,maps=(E.imb??V.imb??0)>.001;VID.sc=(VID.sc||0)+1;
+ const need=!gpu||ed||maps||(VID.lum&&VID.sc%4==0)||VID.rs42!==r.id;if(!need)return;
+ if(VID.busy){if(now-VID.bt<1500)return;VID.busy=false}
+ if(!VID.cv)VID.cv=document.createElement('canvas');const c=VID.cv;if(c.width!==W||c.height!==H){c.width=W;c.height=H;VID.cx=c.getContext('2d',{willReadFrequently:true})}const x=VID.cx;
+ x.clearRect(0,0,W,H);x.drawImage(g,0,0);const d=x.getImageData(0,0,W,H);
+ const m={buf:d.data,W,H,op:!!r.op,bg:r.bg||null,bgPrev:VID.bgPrev,q,maps,edges:ed,img:!gpu,rf:Math.max(0,Math.min(1,E.icf??V.icf??.7)),rvOn:(E.icr??V.icr??0)>=.5,reset:VID.rs42!==r.id};VID.rs42=r.id;
  if(WK){VID.busy=true;VID.bt=now;job={id:r.id,t0:now};WK.postMessage(m,[m.buf.buffer])}else{const t0=performance.now();const o=PROC(m);upload(o.out,H,W);VID.wt=performance.now()-t0}};
+/* uniformes del recorte en la tarjeta gráfica (se funde al cambiar entre «por luminosidad» y «sin recorte») */
+{const o=imU;imU=function(){o.apply(this,arguments);try{const live=!!(VID.rec&&VID.el&&VID.rec.id===IMG.cur&&IMG.has),n=performance.now(),dt=Math.min(.1,(n-(VID.ut||n))/1000);VID.ut=n;
+ let k=imEase('vk',live&&VID.lum?1:0,dt);if(live&&!VID.gpu){IMG.ez.vk.l=0;k=0}const lo=(VID.lo??0)/255,rg=Math.max(1,(VID.hi??255)-(VID.lo??0))/255;U('iVk',k);U('iVkV',k);U('iVl',lo);U('iVlV',lo);U('iVr',rg);U('iVrV',rg)}catch(e){}}}
 }
 
 /* ---- parámetros nuevos: refinamiento, bucle y su duración ---- */
