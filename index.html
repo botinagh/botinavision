@@ -279,7 +279,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 
 </script></head><body>
 <div id="bvsplash" aria-hidden="true"><div class="logo"></div></div><canvas id="c"></canvas><div id="cs"></div><div id="chud"></div><div id="ckeys"></div>
-<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.34</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
+<div id="hint"><div class="logo" role="img" aria-label="Botinavision"></div><div>versión 0.6.35</div><div>Carga o arrastra un archivo de audio (mp3, WAV, AIFF, mp4)</div></div>
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" style="display:none"><div class="lb"><h2 id="lict">Licencia</h2>
 <p><b>Botinavision 2.0</b> © 2026 Botina. Se distribuye gratis bajo la licencia <b>Creative Commons Atribución‑NoComercial‑CompartirIgual 4.0 Internacional (CC BY‑NC‑SA 4.0)</b>.</p>
 <p class="lt">Puedes</p><ul><li>Usarlo, copiarlo y compartirlo libremente.</li><li>Modificarlo y crear versiones propias.</li></ul>
@@ -287,7 +287,7 @@ addEventListener('keydown',e=>{if(NUMPAD!=='scn'||!e.code||!e.code.startsWith('N
 <p class="lt">Lo que creas es tuyo</p><p>Los visuales, capturas y videos que generes con Botinavision te pertenecen y puedes usarlos con cualquier fin, también comercial.</p>
 <div class="row"><a class="fb" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Texto completo de la licencia</a><button id="licx">Cerrar</button></div></div></div><div id="cd"></div><div id="fpsv" style="position:fixed;right:52px;top:calc(12px + env(safe-area-inset-top,0px));display:none;color:var(--mu);font-size:11px;background:var(--pn);padding:3px 7px;border-radius:6px;border:1px solid var(--ln);z-index:4"></div><button id="tg">☰</button>
 <div id="p">
-<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.34</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
+<div class="logo" role="img" aria-label="Botinavision"></div><div class="ver">versión 0.6.35</div><div class="row" style="margin:0 0 8px"><button id="dmode" style="flex:1" title="Panel compacto para tocar en vivo: controles maestros, módulos, presets y canciones">▶ Modo directo</button><button id="und" title="Deshacer el último cambio (Ctrl+Z / Cmd+Z)">↶ Deshacer</button></div><div class="row" style="margin:-4px 0 8px"><button id="mapb" style="flex:1" title="Modo de asignación (Ctrl+M): toca cualquier control en pantalla y mueve un knob, fader o botón de tu controlador">🎛 Asignar MIDI</button></div><div class="lk"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">botina.co</a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">@botina06</a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">@Botina</a><a href="#" id="licl">licencia</a></div>
 <div class="s"><select id="si" style="flex:1;max-width:none" title="Fuente de audio"><option value="file">Fuente: archivo de audio</option><option value="sys">Fuente: audio del sistema / pestaña</option><option value="mic">Fuente: micrófono / entrada de audio</option></select><button id="sr" title="Buscar entradas de audio">↻</button></div><label class="fb">Abrir archivo<input type="file" id="f" accept="audio/*,video/*,.aif,.aiff,.mp3,.wav,.mp4" hidden></label>
 <div id="fn">Sin archivo</div>
 <audio id="au" controls></audio>
@@ -637,7 +637,7 @@ uniform vec4 iBoxF;uniform sampler2D im;uniform float lfs,lext,kM,kR,kL,kC,wk,tL
 vec3 hoHue0(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}vec3 hoHue(float h){if(hoPl<.5)return hoHue0(h);float t=fract(h)*3.;return t<1.?mix(hp0,hp1,t):t<2.?mix(hp1,hp2,t-1.):mix(hp2,hp0,t-2.);}float hoH2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec3 trT(vec3 c){float l=smoothstep(.02,.92,dot(c,vec3(.299,.587,.114)));if(uTr==1.)return vec3(l);if(uTr==2.)return 1.-c;if(uTr==3.)return vec3(1.-l);if(uTr==4.){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));return vec3(mx+mn)-c;}return c;}
 vec2 iUV=vec2(-1.);vec4 imF(){if(imOnF<.5)return vec4(0.);vec2 uv=(vec2(vU,1.-fract(vD-iScrF))-iBoxF.xy)/iBoxF.zw;iUV=uv;if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);vec4 c=texture2D(im,vec2(uv.x,uv.y*iAtF));c.a*=smoothstep(0.,.02,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)))*irvF(uv);return c;}uniform float iCn,iCi,iCa,iCw;uniform vec3 iCc;
-vec3 imCont(){if(iCi<=0.||imOnF<.5||iUV.x<0.||iUV.y<0.||iUV.x>1.||iUV.y>1.)return vec3(0.);vec4 g=texture2D(im,vec2(iUV.x,iCa+iUV.y*iAtF));if(g.r<.004)return vec3(0.);float k=smoothstep(iCw-.06,iCw+.06,g.b),d=iCn-g.g,lit=smoothstep(-.006,0.,d);if(lit<=0.)return vec3(0.);float fr=iCn<.999?exp(-max(d,0.)*70.):0.,tr=.5+.5*exp(-max(d,0.)*9.);float v=g.r*k*lit*iCi*smoothstep(0.,.015,min(min(iUV.x,1.-iUV.x),min(iUV.y,1.-iUV.y)));return iCc*v*(tr+fr*1.4)+vec3(.9)*v*fr*.8;}
+vec3 imCont(){if(iCi<=0.||imOnF<.5||iUV.x<0.||iUV.y<0.||iUV.x>1.||iUV.y>1.)return vec3(0.);vec4 g=texture2D(im,vec2(iUV.x,iCa+iUV.y*iAtF));if(g.r<.004)return vec3(0.);float k=smoothstep(iCw-.06,iCw+.06,g.b),d=iCn-g.g,lit=smoothstep(-.006,0.,d);if(lit<=0.)return vec3(0.);float fr=iCn<.999?exp(-max(d,0.)*70.):0.,tr=.5+.5*exp(-max(d,0.)*9.);float v=g.r*k*lit*iCi*smoothstep(0.,.015,min(min(iUV.x,1.-iUV.x),min(iUV.y,1.-iUV.y)));float core=smoothstep(.55,1.,g.r);return (iCc*(.55+.45*v)*v*(tr+fr*1.5)+vec3(1.)*core*v*(.5*tr+fr*1.2))*1.25;}
 vec3 imGlow(vec4 M){if(iGl<=0.||imOnF<.5||iUV.x<0.||iUV.y<0.||iUV.x>1.||iUV.y>1.)return vec3(0.);vec4 g=texture2D(im,vec2(iUV.x,iAo+iUV.y*iAtF));float r=irvF(iUV)*smoothstep(0.,.015,min(min(iUV.x,1.-iUV.x),min(iUV.y,1.-iUV.y)));vec3 o=vec3(0.);if(iBm<.5||iBm>1.5)o+=iEc*(g.r*1.7+g.g*.8);if(iBm>.5){float f=smoothstep(iTh,iTh+.18,g.b);o+=(iFm>.5?iFc:min(M.rgb*1.25+.06,vec3(1.)))*f*.85;}return o*iGl*r;}
 #ifdef DER
 float lw0(float q){return max(lth,fwidth(q)*.8);}
@@ -1239,7 +1239,7 @@ else if(SETTAB=='midi'){h=midiTab()}
 else if(SETTAB=='man'){h=manTab()}
 else if(SETTAB=='data'){h=dataTab()}
 else if(SETTAB=='help'){h=`<h3>Ayudas</h3><div class="card"><div class="ck"><i>💬</i><span>Explicaciones al pasar el ratón por un control</span></div><div class="seg3"><button data-tt="1" class="${TT.on?'on':''}">Mostrar</button><button data-tt="0" class="${TT.on?'':'on'}">Ocultar</button></div></div><div class="card"><div class="ck"><i>💡</i><span>Consejos de uso al abrir el programa</span></div><div class="seg3"><button data-tip="1" class="${TIPON?'on':''}">Mostrar</button><button data-tip="0" class="${TIPON?'':'on'}">No mostrar</button></div><div class="row"><button id="tipnow">Ver un consejo ahora</button></div></div><div class="card"><div class="ck"><i>⌨</i><span>Atajos de teclado y plantilla para tocar sin controlador</span></div><div class="row"><button id="hkeys">Ver atajos</button></div></div>`}
-else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.34 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
+else{h=`<div class="logo2" role="img" aria-label="Botinavision"></div><p>versión 0.6.35 · visualizador de audio para actuar en vivo</p><div class="lk2"><a href="https://botina.co" target="_blank" rel="noopener noreferrer">🌐 Página web<span>botina.co</span></a><a href="https://instagram.com/botina06" target="_blank" rel="noopener noreferrer">📷 Instagram<span>@botina06</span></a><a href="https://x.com/Botina" target="_blank" rel="noopener noreferrer">✕ X<span>@Botina</span></a><a href="#" id="licl2">📄 Licencia<span>ver el texto</span></a></div>`}
 o.innerHTML=`<div class="w"><nav><b>Ajustes</b>${T.map(([k,n])=>`<button data-t="${k}" class="${SETTAB==k?'on':''}">${n}</button>`).join('')}<div class="sp"></div><button class="adv" id="sadv" title="El panel completo con todos los controles y opciones avanzadas (MIDI, audio, cámara…)">Todos los ajustes (panel completo)</button></nav><div class="bd"><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button>${h}</div></div>`;
 o.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{SETTAB=b.dataset.t;setRender()});o.querySelector('.x').onclick=setClose;o.querySelector('#sadv').onclick=()=>{setClose();$('#p').classList.remove('h')};
 o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PERF.mode=b.dataset.pm;const l=PERF.mode=='auto'?(PERF.bench?PERF.bench.lvl:0):{alto:0,equilibrado:1,ligero:2}[PERF.mode];perfSave();const nm=PLV().nmax;PERF.lvl=l;perfSave();if(PLV().nmax!==nm)build();setRender()});
@@ -3572,7 +3572,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ────────── módulo: 0.6.9 · llevar Botinavision contigo ────────── */
 /* ===================== 0.6.9 · LLEVAR BOTINAVISION CONTIGO =====================
    instalar como app (PWA) · descargar el archivo · respaldo de presets · aviso de versión nueva */
-const BVVER='0.6.34',BVSITE='https://vision.botina.co/';
+const BVVER='0.6.35',BVSITE='https://vision.botina.co/';
 const BVWEB=location.protocol==='https:'&&!/claude\.ai|claudeusercontent|anthropic|claude\.site/.test(location.host),BVFILE=location.protocol==='file:';
 var BVINST=null,BVNEW=null;
 if(BVWEB){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}}catch(e){}
@@ -4374,17 +4374,17 @@ window.imContour=function(d,a,w,h){const N=w*h,L=new Float32Array(N);for(let k=0
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!E[i]||seen[i])continue;seen[i]=1;const p=walk(x,y,1,0).reverse().concat([[x,y]],walk(x,y,-1,0));if(p.length<10)continue;
   let sa=0,sm=0;for(const q of p){const k=q[1]*w+q[0];sa+=isA[k];sm+=M[k]}const sil=sa/p.length>.5,mean=sm/p.length;
   const str=sil?1:Math.min(.95,mean*Math.sqrt(Math.min(1,p.length/(w*.18))));if(!sil&&str<.08)continue;
-  let q=rdp(p,.7);q=chk(chk(q));ch.push({q,sil,str,len:p.length})}
+  let q=rdp(p,.7);q=chk(chk(q));const qq=[q[0]];for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));for(let t=1;t<=n;t++)qq.push([a[0]+(b[0]-a[0])*t/n,a[1]+(b[1]-a[1])*t/n])}ch.push({q:qq,sil,str,len:p.length})}
  /* primero la silueta (lo más largo primero) y luego los bordes interiores, de más fuertes a más débiles */
  ch.sort((A,B)=>(B.sil-A.sil)||(B.str*B.len-A.str*A.len));let W=0;for(const c of ch){c.wt=c.len*(c.sil?1:.35+.65*c.str);W+=c.wt}
- const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineCap=x.lineJoin='round';x.lineWidth=Math.max(1.2,w/300);
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineCap=x.lineJoin='round';x.lineWidth=Math.max(2.5,Math.max(w,h)/110);
  const SG=new Float32Array(N).fill(2),SB=new Float32Array(N);let cum=0;
  for(const c of ch){const q=c.q;x.beginPath();x.moveTo(q[0][0]+.5,q[0][1]+.5);for(let i=1;i<q.length;i++)x.lineTo(q[i][0]+.5,q[i][1]+.5);x.stroke();
   let tot=0;for(let i=1;i<q.length;i++)tot+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);let run=0;
   for(let i=0;i<q.length;i++){if(i)run+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);const s=(cum+c.wt*run/Math.max(1,tot))/Math.max(1,W),cx=Math.round(q[i][0]),cy=Math.round(q[i][1]);
-   for(let oy=-4;oy<=4;oy++)for(let ox=-4;ox<=4;ox++){const X=cx+ox,Y=cy+oy;if(X<0||Y<0||X>=w||Y>=h||ox*ox+oy*oy>18)continue;const k=Y*w+X;if(s<SG[k])SG[k]=s;if(c.str>SB[k])SB[k]=c.str}}cum+=c.wt}
- const ln=x.getImageData(0,0,w,h).data,R=new Float32Array(N);for(let i=0;i<N;i++)R[i]=ln[i*4]/255;const hl=bl(R,w,h,2);
- const o=new ImageData(w,h),od=o.data;for(let i=0;i<N;i++){od[i*4]=Math.min(255,255*Math.max(R[i],hl[i]*.45));od[i*4+1]=SG[i]>1?255:Math.round(SG[i]*255);od[i*4+2]=Math.round(SB[i]*255);od[i*4+3]=255}
+   const RR=Math.max(5,Math.round(Math.max(w,h)/45));for(let oy=-RR;oy<=RR;oy++)for(let ox=-RR;ox<=RR;ox++){const X=cx+ox,Y=cy+oy;if(X<0||Y<0||X>=w||Y>=h||ox*ox+oy*oy>RR*RR)continue;const k=Y*w+X;if(s<SG[k])SG[k]=s;if(c.str>SB[k])SB[k]=c.str}}cum+=c.wt}
+ const ln=x.getImageData(0,0,w,h).data,R=new Float32Array(N);for(let i=0;i<N;i++)R[i]=ln[i*4]/255;const hl=bl(bl(R,w,h,Math.max(2,Math.round(Math.max(w,h)/90))),w,h,Math.max(2,Math.round(Math.max(w,h)/90)));let hm=1e-3;for(let i=0;i<N;i++)if(hl[i]>hm)hm=hl[i];for(let i=0;i<N;i++)hl[i]/=hm;
+ const o=new ImageData(w,h),od=o.data;for(let i=0;i<N;i++){od[i*4]=Math.min(255,255*Math.max(R[i],hl[i]*.5));od[i*4+1]=SG[i]>1?255:Math.round(SG[i]*255);od[i*4+2]=Math.round(SB[i]*255);od[i*4+3]=255}
  IMG.cnN=ch.length;return o};
 }
 
@@ -4410,7 +4410,7 @@ imU=function(){if(!IMG.tex)return;imStep();const p=IMT.p,on=IMG.has&&p>0&&!IMG.t
  {const tg=Math.max(0,Math.min(1,E.icn??V.icn??0));let c=IMG.cn??tg;const mv=(tg-c)*Math.min(1,dt*.9),mn=dt*.06;c+=Math.abs(mv)<mn?Math.sign(tg-c)*Math.min(Math.abs(tg-c),mn):mv;IMG.cn=c;
   const ci=(E.icb??V.icb??.7)*a*(IMG.glw&&IMG.ac?1:0);
   if(c>.0005&&ci>.001){const ee=(typeof ENR!='undefined'&&ENR&&ENR.on)?ENR.e:.5,pk=typeof PUN!='undefined'?PUN:0,MON=!!(window.MONO&&MONO.on),lc=MON&&MONO.lc?MONO.lc:hsl(V.lhue,100,68);
-   U('iCn',c*e);U('iCi',ci*1.6*(.8+.45*pk*Math.min(1,ee*1.6)));U('iCa',IMG.ac);U('iCw',(1-(E.icd??V.icd??.3))*.94);U('iCc',...lc)}else U('iCi',0)}
+   U('iCn',c*e);U('iCi',ci*2.2*(.8+.45*pk*Math.min(1,ee*1.6)));U('iCa',IMG.ac);U('iCw',(1-(E.icd??V.icd??.3))*.94);U('iCc',...lc)}else U('iCi',0)}
  const gb=E.imb??V.imb??0;if(gb>.001&&IMG.glw){const ee=(typeof ENR!='undefined'&&ENR&&ENR.on)?ENR.e:.5,pk=typeof PUN!='undefined'?PUN:0,pul=1+(E.ipl??V.ipl??.5)*.9*(pk*Math.min(1,ee*1.6)-.3);
   const MON=!!(window.MONO&&MONO.on),har=MON&&MONO.c2?MONO.c2:hsl(V.hB+(V.chs||0),100,68),lin=MON&&MONO.lc?MONO.lc:hsl(V.lhue,100,68),ec=Math.round(V.iec??0),fc=Math.round(V.ifc??0);
   U('iGl',gb*a*1.5*Math.max(.15,pul));U('iBm',Math.round(V.ibm??0));U('iTh',V.ith??.45);U('iEc',...(ec==1?har:ec==2?lin:hsl(V.ieh??300,100,62)));U('iFm',fc>0?1:0);U('iFc',...(fc==1?har:lin))}else U('iGl',0)};
